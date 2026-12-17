@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>74 / DownDraft nozzle camera</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{font:15px system-ui,sans-serif;background:#f8f9f8;color:#172d3c;display:flex;flex-direction:column}header,footer{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:16px 23px;flex-wrap:wrap}h1{font-size:23px;line-height:1.15;margin:0;letter-spacing:-.7px}small{display:block;color:#176c68;text-transform:uppercase;font-weight:750;font-size:11px;letter-spacing:1.6px;margin-bottom:6px}button{padding:10px 15px;font:600 14px system-ui;color:#294152;cursor:pointer;border:1px solid #bfced0;border-radius:8px;background:white}button.on{background:#123945;color:white;border-color:#123945}button:hover{border-color:#008377}#app{position:relative;background:linear-gradient(#e3e9ec,#f1f5f6);flex:1;min-height:0;overflow:hidden;border-block:1px solid #d3dfdf}canvas{display:block;touch-action:none}nav,div.group{display:flex;flex-wrap:wrap;gap:6px}nav{padding:10px 23px;background:#f8f9f8}#desc{max-width:580px;line-height:1.45;font-size:14px}label{display:flex;gap:14px;align-items:center;font-weight:650}input{accent-color:#006d67;max-width:46vw}#error{position:absolute;inset:45% 0;text-align:center}#hint{color:#5b7481;font-size:13px;position:absolute;pointer-events:none;bottom:12px;right:18px}#key{display:flex;gap:18px;align-items:center;flex-wrap:wrap;color:#455a64;font-size:13px;margin:0 23px 14px}i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%}
+@media(max-width:850px){header,footer,nav{padding:9px 11px}header{gap:9px}h1{font-size:19px}small{font-size:10px}button{padding:6px 10px;font-size:12px}#desc{font-size:13px}#hint{font-size:11px}#key{display:none}#app{min-height:125px}body{overflow:auto}label{font-size:13px}nav{gap:4px}}
+</style>
+<header><div><small>Trident R2 250 &nbsp;/&nbsp; DownDraft &nbsp; 74</small><h1>Nozzle camera and clamp</h1></div>
+<div class=group id=heads><button data-head=cpap class=on>CPAP</button><button data-head=dual>Dual 4010</button></div></header>
+<main id=app><span id=error>Loading the model…</span><span id=hint>Drag to rotate · Scroll to zoom · Right drag to pan</span></main>
+<nav id=modes><button data-mode=lens class=on>Lens and tip</button><button data-mode=front>Front clamp</button><button data-mode=lip>Cover fit</button><button data-mode=wire>Wire exit</button><button data-mode=explode>Exploded</button><button data-mode=module>Module only</button></nav>
+<footer><div id=desc></div><label>Separate parts<input type=range min=0 max=100 value=0 id=slide><output id=percent>0%</output></label></footer>
+<div id=key><span><i style="background:#cf412a"></i>Original cover</span><span><i style="background:#37495c"></i>Printed mount</span><span><i style="background:#998441"></i>Lacing</span><span>Geometry study · Camera details and wire exit are estimates</span></div>
+<script>/* LICENSE_TEXT */</script><script>THREE_LIB</script><script>
+const {EventDispatcher,MOUSE,Quaternion,Spherical,TOUCH,Vector2,Vector3,Plane,Ray,MathUtils}=THREE;
+ORBIT_SOURCE
+const $=id=>document.getElementById(id),V=THREE.Vector3,s=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,900),app=$('app')
+function raw(st){return Uint8Array.from(atob(st),c=>c.charCodeAt(0))}
+let head='cpap',mode='lens',r,controls,size,all=[],amt=0
+const views={
+ lens:[[26,96,-154],[0,-15,12],58,40,'The module sits between the two ducts. Its six built-in LEDs surround the lens, aimed 33.3° down toward the tip.'],
+ front:[[18,-123,-32],[0,-19,16],74,46,'Two M2 × 8 screws pull the cradle against the back of the cover. The outer rings leave both M3 sockets accessible.'],
+ lip:[[89,-39,-32],[0,-23,15],52,35,'Only the cover and its lower screws are shown with the camera. Rotate to see the lip between the printed parts.'],
+ wire:[[79,53,109],[2,-22,16],39,32,'Two turns of lacing secure the short lead on the right. The remaining cable to the USB host is omitted.'],
+ explode:[[90,60,-43],[0,-30,13],72,40,'From left to right, the two screws, front clamp, angled cradle, captive nuts and camera. Wiring is hidden while separated.'],
+ module:[[-90,65,-70],[0,-20,13],14,14,'5 mm EZON reference with its integrated ring. Confirm the barrel and board sizes on a sample before printing.']
+}
+function light(x,y,z,power){const l=new THREE.DirectionalLight(0xffffff,power);l.position.set(x,y,z);s.add(l)}
+function draw(){r.render(s,cam)}
+function layout(){
+ let w=app.clientWidth,h=app.clientHeight,aspect=w/h,half=Math.max(size[0]/aspect,size[1])/2
+ r.setSize(w,h);cam.top=half;cam.bottom=-half;cam.left=-half*aspect;cam.right=half*aspect;cam.updateProjectionMatrix();draw()
+}
+function update(){
+ for(let m of all){
+ let {n,k,d}=m.userData,lead=/^(Flex|Lacing|Lead)/.test(n)
+ m.visible=mode=='module'?n.startsWith('EZON'):mode=='explode'||mode=='wire'?k=='mount'&&(!lead||amt==0):k=='mount'||k=='cover'||(mode!='lip'&&(k==head||k=='fixed'))
+ m.position.copy(d).multiplyScalar(amt)
+ }
+ $('slide').value=Math.round(amt*100);$('percent').textContent=$('slide').value+'%'
+ document.querySelectorAll('[data-mode]').forEach(e=>e.classList.toggle('on',e.dataset.mode==mode))
+ document.querySelectorAll('[data-head]').forEach(e=>e.classList.toggle('on',e.dataset.head==head))
+ draw()
+}
+function go(k,amount){
+ mode=k;amt=amount??(k=='explode'?1:0)
+ let [a,t,w,h,label]=views[k];size=[w,h];$('desc').textContent=label
+ controls.target.fromArray(t);cam.position.fromArray(a).add(controls.target);cam.zoom=1;controls.update();update();layout()
+}
+async function main(){
+ r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio));app.appendChild(r.domElement)
+ cam.up.set(0,0,1);controls=new OrbitControls(cam,r.domElement);controls.addEventListener('change',draw)
+ s.add(new THREE.HemisphereLight(0xf7ffff,0xece5e1,1.55));light(4,-4,7,1.95);light(-3,2,-4,1.8);light(4,6,0,.6)
+ let stream=new Blob([raw('CAD_DATA')]).stream().pipeThrough(new DecompressionStream('gzip'))
+ let data=await new Response(stream).json()
+ for(let [n,k,delta,hex,v,f] of data){
+  let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(raw(v).buffer),3))
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(raw(f).buffer),1))
+  let mat=new THREE.MeshStandardMaterial({color:'#'+hex,flatShading:true,roughness:.53,metalness:n.startsWith('M2')?.36:.08,side:THREE.DoubleSide})
+  if(n.startsWith('EZON Phosphor'))mat.emissive.setHex(0xffba35)
+  let m=new THREE.Mesh(g,mat);m.userData={n,k,d:new V(...delta)};all.push(m);s.add(m)
+ }
+ $('error').remove()
+ document.querySelectorAll('[data-mode]').forEach(e=>e.onclick=()=>go(e.dataset.mode))
+ document.querySelectorAll('[data-head]').forEach(e=>e.onclick=()=>{head=e.dataset.head;go(['front','lens'].includes(mode)?mode:'lens')})
+ $('slide').oninput=()=>{let a=+$('slide').value/100;if(mode!='explode')go('explode',a);else{amt=a;update()}}
+ window.addEventListener('resize',layout);go('lens')
+}
+main().catch(e=>{if($('error'))$('error').textContent='Use a current WebGL browser to open this file or view Mounted camera.jpg.';console.error(e)})
+</script></html>

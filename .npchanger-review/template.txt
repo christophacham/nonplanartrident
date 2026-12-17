@@ -1,0 +1,62 @@
+<div id="r2-tool-review">
+  <style>
+    #r2-tool-review .stage {display:grid;place-items:center;position:relative;background:color-mix(in srgb,var(--secondary) 65%,var(--background));border-radius:12px;overflow:hidden;margin:12px 0}
+    #r2-tool-review .stage img {display:block;object-fit:contain;width:100%;height:clamp(258px,56cqi,414px);filter:drop-shadow(0 5px 8px color-mix(in srgb,var(--foreground) 9%,transparent))}
+    #r2-tool-review {container-type:inline-size}
+    #r2-tool-review .legend {display:flex;flex-wrap:wrap;column-gap:16px;row-gap:6px;align-items:center;justify-content:space-between}
+    #r2-tool-review .viz-controls {padding-inline-end:50px}
+    @container (max-width:560px){#r2-tool-review .viz-controls{padding-inline-end:0}}
+  </style>
+  <div class="viz-controls" role="group" aria-label="R2 concept views">
+    <button type="button" class="btn" aria-pressed="true">H2 cartridge</button>
+    <button type="button" class="btn" aria-pressed="false">Wiring</button>
+    <button type="button" class="btn" aria-pressed="false">A · Lift</button>
+    <button type="button" class="btn" aria-pressed="false">B · Slide</button>
+    <button type="button" class="btn" aria-pressed="false">Two tools</button>
+  </div>
+  <div class="stage">
+    <img alt="H2 cartridge pulled forward from the carriage between two fixed CPAP outlets" src="data:image/webp;base64,DATA_AWAY">
+  </div>
+  <div class="legend" aria-live="polite"><span class="name">H2S / H2D · Released</span><span class="text-small detail">Teal PTFE · Amber loom · Grey CPAP</span></div>
+  <div class="viz-row" style="margin-top:10px">
+    <button type="button" class="btn" id="r2-position">Show seated</button>
+  </div>
+  <script>
+  (() => {
+    const root = document.getElementById('r2-tool-review')
+    const el = s => root.querySelector(s)
+    const controls = Array.from(root.querySelectorAll('.viz-controls button'))
+    const image = el('img')
+    const pos = el('#r2-position')
+    const first = image.src
+    const views = [
+      [[first,'H2S / H2D · Released','Teal PTFE · Amber loom · Grey CPAP',image.alt],['DATA_TOGETHER','H2S / H2D · Seated','Shared motor and 15 mm CPAP inlet','Red H2 tool seated in the dark twin cooling ducts']],
+      [['DATA_LOOM','H2 heater and thermistor','Lower cable turn · Side channel · Strain relief','Rear oblique view of the H2 leads rising from below the heater into the cable loom']],
+      [['DATA_UPLIFT','A · Lift parked','198 mm stroke · 144 mm above frame','Raised rack with four tools above the active H2 in the R2 frame'],['DATA_PICKUP','A · Rack lowered','Five bays · 60 mm pitch','Five dock receivers lowered to the handoff height']],
+      [['DATA_UPTRAY','B · Slide parked','64 mm stroke · 133 mm in front of frame','Front drawer retracted outside the printing area'],['DATA_SLIDEIN','B · Slide presented','Pickup at Y 32 mm','Drawer extended inward for the H2 handoff']],
+      [['DATA_TWO','First pair · H2 and TZ-V6 v2','Three spare positions','Two tools using the first bays on the proposed front slide']]
+    ]
+    let current = 0
+    let step = 0
+    function draw(v, p, save) {
+      current = Number.isInteger(v) && v >= 0 && v < views.length ? v : 0
+      step = p === 1 && views[current].length === 2 ? 1 : 0
+      const [url, name, detail, alt] = views[current][step]
+      image.src = url === first ? first : 'data:image/webp;base64,' + url
+      image.alt = alt
+      controls.forEach((b,i) => b.setAttribute('aria-pressed', String(i === current)))
+      el('.name').textContent = name
+      el('.detail').textContent = detail
+      pos.parentElement.hidden = views[current].length === 1
+      pos.hidden = views[current].length === 1
+      pos.textContent = current === 0 ? (step ? 'Show released' : 'Show seated') : (step ? 'Show parked' : 'Show handoff')
+      if (save && window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{view:name},privateContent:{current,step}}).catch(()=>{})
+    }
+    controls.forEach((b,i) => b.onclick = () => draw(i,0,true))
+    pos.onclick = () => draw(current,1-step,true)
+    const restore = state => draw(state?.privateContent?.current,state?.privateContent?.step,false)
+    restore(window.openai?.widgetState)
+    window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals && 'widgetState' in e.detail.globals)restore(e.detail.globals.widgetState)})
+  })()
+  </script>
+</div>

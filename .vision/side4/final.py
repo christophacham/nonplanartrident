@@ -1,0 +1,20 @@
+exec(open('side4/views.py').read().split('for i,view in')[0])
+from PIL import ImageDraw
+def panel(cam):return ray.render(cam,1440,810).resize((896,504),Image.Resampling.LANCZOS)
+im=Image.new('RGB',(1900,1390),'#f1f5f6');pen=ImageDraw.Draw(im)
+def label(x,y,msg,n=24,b=False,c='#173347'):pen.text((x,y),msg,font=font(n,'Bold' if b else 'SemiBold'),fill=c)
+label(40,15,'Fourth IMX415    /    Looking across the right cooler',45,True)
+label(42,85,'Rear-right 2020 upright    •    CPAP model    /    3.4 mm lens setting    /    42° toward the front from straight across, 3° down',25)
+def frame(j,title,view):
+ x=40+j%2*925;y=149+j//2*568
+ label(x,y,title,27,True);im.paste(panel(view),(x,y+44))
+frame(0,'01    Fixed bracket on the open right side',views[5])
+frame(1,'02    Bed level    /    Head centred',eyeG)
+ray.init(np.array([250,250]))
+frame(2,'03    Rear-right limit    /    Gantry crosses the view',eyeG)
+exec(open('side4/views.py').read().split('for i,xy in enumerate')[1].split('exec(')[1].split('ray.render(eyeG')[0].strip()[:-1] if False else open('side4/views.py').read().split('exec(Path(')[1].split('ray.render(eyeG')[0].strip().join(['exec(Path(','']))
+frame(3,'04    Centred print    /    120 × 120 × 100 mm',eyeG)
+label(43,1306,'The cooler hides part of the lower left. The nozzle area remains visible through the slot beneath the carriage.',25)
+label(43,1347,'CAD study    /    Ideal perspective. The bracket and camera dimensions still need a physical fit check.',22)
+im.save(out/'Side camera mockup.jpg',quality=96,subsampling=0)
+im.thumbnail((1120,900));im.save('side4/final.jpg',quality=94)

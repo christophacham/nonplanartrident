@@ -1,0 +1,10 @@
+from pathlib import Path
+p=Path('scene39.py')
+s=p.read_text().replace('lineTo(2.4,4)','lineTo(2.4,3.80)').replace("refs.ref('44'),graph","refs.ref('44').cut(refs.ref('49')).clean(),graph")
+p.write_text(s)
+p=Path('board.py');p.write_text(p.read_text().replace("PASSIVE DRIVE    •    CONCEPT","39     /     PASSIVE PROTOTYPE").replace("One slide, driven by the toolhead","Crossbow with a spring return"))
+p=Path('movie.py');p.write_text(p.read_text().replace("TRIDENT  250     /     PASSIVE CROSSBOW","TRIDENT  250     /     39   PASSIVE CROSSBOW").replace("The bracket carries the load.","The slide bears against its guide."))
+p=Path('sceneP.py')
+s=p.read_text().replace('2*pi*17,17*20+1','2*pi*18,18*20+1').replace('4.15','4.0').replace('2.41*','2.4*').replace('.205)','.20)').replace("np.linspace(3.72,2*pi,22)","np.linspace(2.498,2*pi,24)").replace("np.linspace(0,2.57,22)","np.linspace(0,3.785,24)")
+p.write_text(s)
+p=Path('panel.html');s=p.read_text().replace('0.65 mm','0.76 mm').replace('20.1 to 38.5','18.38 to 36.77').replace('The slot, studs and spring in the STEP model show the concept. Insert seats, threads, spring hooks, wear surfaces and final preload still need detailing.','The STEP shows occupied seats and nominal hardware. Use the Parts folder for heat-set pilots. Check the actual spring hooks and preload, the 0.17 mm side gap and the 0.25 mm stop allowance on a bench print.');p.write_text(s)

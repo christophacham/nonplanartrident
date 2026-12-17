@@ -1,0 +1,4 @@
+p='fit.py';s=open(p).read().replace('np.array([a,np.cross(n,a),n])','np.array([a,np.cross(n,a),n])*np.array([[-1],[-1],[1]]) if i=="L" else np.array([a,np.cross(n,a),n])').replace('d*1.27+.005*e','d*1.27-.005*e').replace("pad('L',-1)","pad('L',1)").replace('z=-52+d*1.15','z=-56-d*1.15').replace('[6,16,z],[-1,-16,z]','[5,22,z],[15,14,z],[15,-16,z]')
+s=s[:s.index('[[6,310')]+'''[[6,316,z],[6,366,z],[15,372,z],[15,390-d*1.4,-72],[15,390-d*1.4,-467],[15,370-d*1.4,-478],[-18+d*1.4,370-d*1.4,-478],[-18+d*1.4,373,-541],[-52,350,-544-d*1.3],[-65,308,-544-d*1.3],[-158,306,-544-d*1.3],[-191,270,-547-d*1.3],[-191,213,-553-d*1.3],[-180,202.57,-553-d*1.3],[-168.346+1.35*d,202.57,-553-d*1.3],[-168.346+1.35*d,202.57,-535.6]]'''+s[s.index('\n return {k:'):]
+s=s.replace("for k,p in R.items():","for k,p in R.items():").replace("print(k,'pair min',","print(k,q[cKDTree(pts(R[k[:-1]+('P' if k[-1]=='N'else 'N')])).query(q)[0].argmin()].round(2),'pair min',")
+open(p,'w').write(s)

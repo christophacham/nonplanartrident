@@ -1,0 +1,87 @@
+Wire ID,Circuit,Function,From,From pin,To,To pin,Existing tie IDs,Guide length mm,Smallest CAD radius mm,Verification
+A01,Input and bed,IEC to switch L,INLET,L,SWITCH,IN,Free,69.91,7.0,Confirm terminal and protection
+A02,Input and bed,Switched L to distribution,SWITCH,OUT,J5L,IN,HX495,167.43,4.66,Confirm terminal and protection
+A03,Input and bed,IEC N to distribution,INLET,N,J5N,IN,HX494,119.48,3.77,Confirm terminal and protection
+A04,Input and bed,IEC PE to bonding point,INLET,PE,J5P,IN,Free,127.65,5.07,Confirm terminal and protection
+A10,Input and bed,LRS200 L,J5L,MAIN,PS24,L,Free,65.78,4.6,Confirm terminal and protection
+A11,Input and bed,LRS200 N,J5N,MAIN,PS24,N,Free,65.92,5.0,Confirm terminal and protection
+A12,Input and bed,LRS200 PE,J5P,MAIN,PS24,PE,Free,68.4,4.54,Confirm terminal and protection
+A20,Input and bed,RS25 L,J5L,AUX,PS5,L,HX475 HX357 HX187 HX055,393.6,5.72,Confirm terminal and protection
+A21,Input and bed,RS25 N,J5N,AUX,PS5,N,HX475 HX357 HX187 HX055,379.97,5.97,Confirm terminal and protection
+A22,Input and bed,RS25 PE,J5P,AUX,PS5,PE,HX475 HX357 HX187 HX055,379.81,4.48,Confirm terminal and protection
+A31,Input and bed,SSR load supply,J5L,HEAT,SSR,LOADIN,HX490,301.21,3.9,Confirm terminal and protection
+A32,Input and bed,SSR switched bed to thermal cutoff,BED,L,SSR,LOADOUT,HX490,301.47,2.22,Confirm terminal and protection
+A33,Input and bed,Bed neutral return,BED,N,J5N,HEAT,Free,78.77,2.32,Confirm terminal and protection
+A34,Input and bed,Bed plate PE,BED,PE,J5P,BED,Free,81.66,2.33,Confirm terminal and protection
+A35,Input and bed,Chassis bonding,J5P,FRAME,J6,PE,Free,41.95,3.3,Confirm terminal and protection
+A36,Input and bed,SSR metalwork bond,J5P,PLATE,J7,PE,HX490,235.73,5.74,Confirm terminal and protection
+D01,DC and sensors,Octopus PWR +24V,PS24,V1,OCTPWR,V,TD276 TD130,455.4,5.86,Terminal numbering and distribution provisional
+D02,DC and sensors,Octopus PWR 0V,PS24,G1,OCTPWR,G,TD276 TD130,455.88,5.52,Terminal numbering and distribution provisional
+D03,DC and sensors,Octopus motor +24V,PS24,V2,OCTMOT,V,TD276 TD130,484.27,6.0,Terminal numbering and distribution provisional
+D04,DC and sensors,Octopus motor 0V,PS24,G2,OCTMOT,G,TD276 TD130,458.45,5.43,Terminal numbering and distribution provisional
+D10,DC and sensors,Auxiliary distribution +24V,PS24,V3,J1,VIN,Free,126.51,6.42,Terminal numbering and distribution provisional
+D11,DC and sensors,Auxiliary distribution 0V,PS24,G3,J1,GIN,Free,120.31,7.0,Terminal numbering and distribution provisional
+D12,DC and sensors,Supply 0V common link,J8,GCOM,J1,GCOM,TD130 TD276,310.72,4.96,Terminal numbering and distribution provisional
+C01,DC and sensors,SSR control HE1 positive,HE1,V,SSR,CTRLP,TD276,265.53,3.12,Verify relay markings or sensor plug
+C02,DC and sensors,SSR control HE1 switched return,HE1,SW,SSR,CTRLN,TD276 HX484,276.05,2.77,Verify relay markings or sensor plug
+B01,DC and sensors,Bed thermistor TB 1,BED,TA,TB,A,HX442,303.85,3.09,Verify relay markings or sensor plug
+B02,DC and sensors,Bed thermistor TB 2,BED,TB,TB,B,HX442,300.87,3.78,Verify relay markings or sensor plug
+P01,Pi and display,RS25 to GPIO 5V,J8,PIV,PI5,P2,HX011,179.65,5.5,Header feed envelope and current sharing require verification
+P02,Pi and display,RS25 to GPIO 0V,J8,PIG,PI5,P6,HX011,176.91,6.0,Header feed envelope and current sharing require verification
+P03,Pi and display,Display J1 5V,DISPLAY,V,J8,LCDV,HX011,179.73,3.88,Header feed envelope and current sharing require verification
+P04,Pi and display,Display J1 0V,DISPLAY,G,J8,LCDG,HX011,180.69,2.76,Header feed envelope and current sharing require verification
+P05,Pi and display,DSI flex centerline,LCDDSI,FLEX,PIDSI,FLEX,Free,85.99,4.0,Preterminated flex envelope
+USB1,Pi and display,Pi to Octopus USB data,PIUSB,REST,OCTUSB,DATA,HX076 HX344 HX378,468.08,3.67,Cable continuation from USB 1 in studio 52
+M0A1,Motion,DRIVEB A1,DRIVEB,A1,MOTOR0,A1,R1 R3 R5 HX456 HX400 HX321 HX313 HX296,891.87,3.38,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M0A2,Motion,DRIVEB A2,DRIVEB,A2,MOTOR0,A2,R1 R3 R5 HX456 HX400 HX321 HX313 HX296,891.36,2.64,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M0B1,Motion,DRIVEB B1,DRIVEB,B1,MOTOR0,B1,R1 R3 R5 HX456 HX400 HX321 HX313 HX296,890.18,3.38,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M0B2,Motion,DRIVEB B2,DRIVEB,B2,MOTOR0,B2,R1 R3 R5 HX456 HX400 HX321 HX313 HX296,889.67,2.64,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M1A1,Motion,DRIVEA A1,DRIVEA,A1,MOTOR1,A1,R2 R4 R6 HX370 HX201,666.8,4.62,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M1A2,Motion,DRIVEA A2,DRIVEA,A2,MOTOR1,A2,R2 R4 R6 HX370 HX201,655.29,3.29,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M1B1,Motion,DRIVEA B1,DRIVEA,B1,MOTOR1,B1,R2 R4 R6 HX370 HX201,667.31,4.62,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M1B2,Motion,DRIVEA B2,DRIVEA,B2,MOTOR1,B2,R2 R4 R6 HX370 HX201,655.64,3.29,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M2A1,Motion,ZLEFT A1,ZLEFT,A1,MOTOR2A,A1,HX151 HX133,462.96,4.5,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M2A2,Motion,ZLEFT A2,ZLEFT,A2,MOTOR2A,A2,HX151 HX133,455.44,3.18,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M2B1,Motion,ZLEFT B1,ZLEFT,B1,MOTOR2A,B1,HX151 HX133,466.05,4.5,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M2B2,Motion,ZLEFT B2,ZLEFT,B2,MOTOR2A,B2,HX151 HX133,458.54,3.18,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M3A1,Motion,ZREAR A1,ZREAR,A1,MOTOR3,A1,HX470 HX436 HX338,314.6,4.41,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M3A2,Motion,ZREAR A2,ZREAR,A2,MOTOR3,A2,HX470 HX436 HX338,305.62,3.33,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M3B1,Motion,ZREAR B1,ZREAR,B1,MOTOR3,B1,HX470 HX436 HX338,311.9,4.41,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M3B2,Motion,ZREAR B2,ZREAR,B2,MOTOR3,B2,HX470 HX436 HX338,302.92,3.33,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M4A1,Motion,ZRIGHT A1,ZRIGHT,A1,MOTOR4,A1,HX090 HX162,281.75,4.48,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M4A2,Motion,ZRIGHT A2,ZRIGHT,A2,MOTOR4,A2,HX090 HX162,273.66,4.73,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M4B1,Motion,ZRIGHT B1,ZRIGHT,B1,MOTOR4,B1,HX090 HX162,284.07,4.05,Logical phase labels only. Confirm actual motor coil pairing and plug order
+M4B2,Motion,ZRIGHT B2,ZRIGHT,B2,MOTOR4,B2,HX090 HX162,275.98,4.29,Logical phase labels only. Confirm actual motor coil pairing and plug order
+EXA1,Toolhead local,NEBULA A1,NEBULA,A1,SHTMOT,A1,Free,78.71,4.0,Logical phase labels only. Confirm actual motor coil pairing and plug order
+EXA2,Toolhead local,NEBULA A2,NEBULA,A2,SHTMOT,A2,Free,77.17,4.0,Logical phase labels only. Confirm actual motor coil pairing and plug order
+EXB1,Toolhead local,NEBULA B1,NEBULA,B1,SHTMOT,B1,Free,74.87,4.0,Logical phase labels only. Confirm actual motor coil pairing and plug order
+EXB2,Toolhead local,NEBULA B2,NEBULA,B2,SHTMOT,B2,Free,73.33,4.0,Logical phase labels only. Confirm actual motor coil pairing and plug order
+V01,Bay fans,Manual knob 24V red,J1,BAYV,BAY,V,HX347 HX262 HX102 HX046,316.29,7.0,Manual controller footprint only
+V02,Bay fans,Manual knob 24V black,J1,BAYG,BAY,G,HX347 HX262 HX102 HX046,311.6,7.0,Manual controller footprint only
+FL1,Bay fans,Left exhaust rear positive,BAYLR,P,BAY,L1,TLF1 TLF2 HX022 HX017 HX007 HX001,540.72,4.0,Confirm actual controller outputs
+FL2,Bay fans,Left exhaust rear return,BAYLR,N,BAY,L2,TLF1 TLF2 HX022 HX017 HX007 HX001,534.75,4.0,Confirm actual controller outputs
+FL3,Bay fans,Left exhaust front positive,BAYLF,P,BAY,L3,TLF2 HX022 HX017 HX007 HX001,460.03,2.92,Confirm actual controller outputs
+FL4,Bay fans,Left exhaust front return,BAYLF,N,BAY,L4,TLF2 HX022 HX017 HX007 HX001,453.85,2.92,Confirm actual controller outputs
+FR1,Bay fans,Right intake rear positive,BAYRR,P,BAY,R1,HX330 HX157,195.97,6.0,Confirm actual controller outputs
+FR2,Bay fans,Right intake rear return,BAYRR,N,BAY,R2,HX330 HX157,191.68,6.0,Confirm actual controller outputs
+FR3,Bay fans,Right intake front positive,BAYRF,P,BAY,R3,HX157,114.98,6.0,Confirm actual controller outputs
+FR4,Bay fans,Right intake front return,BAYRF,N,BAY,R4,HX157,111.33,6.0,Confirm actual controller outputs
+LP,Cooling,Left 12032 P,LEFT12032,P,FAN1,P,HX453 HX398 HX390,628.28,4.57,24 V two-wire. Header provisional pending running and startup current
+LN,Cooling,Left 12032 N,LEFT12032,N,FAN1,N,HX453 HX398 HX390,627.63,4.58,24 V two-wire. Header provisional pending running and startup current
+RP,Cooling,Right 12032 P,RIGHT12032,P,FAN2,P,HX441,581.9,5.0,24 V two-wire. Header provisional pending running and startup current
+RN,Cooling,Right 12032 N,RIGHT12032,N,FAN2,N,HX441,567.57,4.95,24 V two-wire. Header provisional pending running and startup current
+EC1,Cooling,Eco fan control P,ECOIN,P,FAN0,P,HX405 HX415,491.82,1.02,Eco onboard driver. Check polarity and connector order
+EC2,Cooling,Eco fan control N,ECOIN,N,FAN0,N,HX405 HX415,491.62,1.81,Eco onboard driver. Check polarity and connector order
+EV1,Cooling,Eco 24 V input P,ECODC,P,J1,ECOP,Free,400.51,4.61,Eco onboard driver. Check polarity and connector order
+EV2,Cooling,Eco 24 V input N,ECODC,N,J1,ECON,Free,389.61,5.62,Eco onboard driver. Check polarity and connector order
+K02,Toolhead CAN,CAN H to Octopus RJ11,CAN42,H,OCTCAN,H,HX485 HX458 HX441,423.25,3.36,Fixed segment at 42. Verify CAN continuity and RJ11 pin order
+K03,Toolhead CAN,CAN L to Octopus RJ11,CAN42,L,OCTCAN,L,HX485 HX458 HX441,422.33,3.48,Fixed segment at 42. Verify CAN continuity and RJ11 pin order
+K04,Toolhead CAN,SHT36 24V feed +,CAN42,V,J1,THV,HX485 HX458 HX415,467.15,5.5,Fixed segment at 42. Verify CAN continuity and RJ11 pin order
+K05,Toolhead CAN,SHT36 24V feed 0V,CAN42,G,J1,THG,HX485 HX458 HX415,467.62,5.5,Fixed segment at 42. Verify CAN continuity and RJ11 pin order
+H01,Toolhead local,Heater A,HEATER,A,SHTHE,A,Free,95.47,2.67,Confirm toolboard revision and keyed connector
+H02,Toolhead local,Heater B,HEATER,B,SHTHE,B,Free,93.4,2.35,Confirm toolboard revision and keyed connector
+H04,Toolhead local,2510 hotend fan +,HOTFAN,P,SHTFAN,P,Free,109.65,1.59,Confirm toolboard revision and keyed connector
+H05,Toolhead local,2510 hotend fan return,HOTFAN,N,SHTFAN,N,Free,107.97,0.87,Confirm toolboard revision and keyed connector
+H06,Toolhead local,Carriage sensor envelope,PROBE,LEAD,SHTPROBE,LEAD,Free,40.48,2.5,Verify sensor model and pinout. Jacket envelope
+H03A,Toolhead local,Hotend sensor A,HOTNTC,A,SHTTEMP,A,Free,93.49,2.29,Paired conductors inside sensor envelope
+H03B,Toolhead local,Hotend sensor B,HOTNTC,B,SHTTEMP,B,Free,93.37,2.31,Paired conductors inside sensor envelope

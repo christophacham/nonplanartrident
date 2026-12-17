@@ -1,0 +1,13 @@
+from pathlib import Path
+p=Path('../cells/images.py').read_text().replace("f'V{k}","f'K{k}").replace("view(k,'V')","view(k,'K')").replace('kit/','kitK/').replace("('cross',0)","('cross',9.0)").replace('53 if k==0 else 61','57 if k==0 else 65').replace("(-8,0,-11),32","(-6,0,-10),39").replace("(18,0,-13),32","(5,0,-10),42").replace("(-15,-1,-11),39","(-15,-1,-10),42")
+p=p.replace('for n in [\'half1\'',""" one(g.cut(box(-170,70,-54,54,-9.8,40))).exportStl(f'open{k}.stl',.012,.11,relative=False)
+ one(g.cut(box(-170,70,-54,-.1,-54,40))).exportStl(f'long{k}.stl',.012,.11,relative=False)
+for n in ['half1'""")
+p=p.replace(' view(k,\'K\')',""" ren.RemoveAllViewProps()
+ draw('long'+str(k),(.29,.32,.35),.13)
+ image('longview'+str(k),(.19,-1.,.40),(-25 if k==0 else -37,2,-10),39 if k==0 else 43,(1540,696))
+ ren.RemoveAllViewProps()
+ draw('open'+str(k),(.29,.32,.35),.13)
+ image('openview'+str(k),(.38,-.5,1.5),(-25 if k==0 else -37,-3,-17),53 if k==0 else 61,(1540,954))
+ view(k,'K')""")
+Path('images.py').write_text(p)

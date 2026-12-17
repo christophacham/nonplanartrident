@@ -1,0 +1,18 @@
+from comparison import *
+def show():
+ a=donor('cx',[(j,c)for j,c in [(0,steel),(1,gold),(4,gray),(5,silver),(10,silver),(23,teal),(35,gray),(36,'B37447'),(37,white),(45,gray),(46,steel),(75,red),(79,gold),(57,black),(50,gray)]],[19.95,-23.25,-17.7],-90)
+ draw('cxdrive',a,[.34,-1,.28],[3,0,4],70,1390,1140)
+ r=donor('sherpa',[(j,c) for j,c in [(0,steel),(1,gray),(3,gold),(4,steel),(5,silver),(6,black),(10,gray),(18,gold),(19,steel),(17,black),(16,red),(42,gray),(47,gray),(48,gray),(49,silver)]+[(i,gray)for i in range(20,36)]],[4.30,0,6],-90)
+ r.Z('strand',teal,0,0,-17,.875,39)
+ draw('sherpaarm',r,[.25,-1,.22],[9.5,0,0],45,1530,1130)
+ p=donor('sherpa',[(j,c) for j,c in [(1,gray),(3,gold),(4,steel),(5,silver),(6,black),(10,gray),(18,gold),(19,steel)]+[(i,gray)for i in range(20,36)]],[4.30,0,6],-90)
+ p.Z('strand',teal,0,0,-18,.875,36)
+ p.Y('Sample 5 mm drive shaft',steel,-4.3,-6.5,0,2.5,21)
+ p.Y('Bearing 1',gray,-4.3,-5.8,0,4,2.5)
+ p.Y('Bearing 1',gray,-4.3,-5.89,0,3.55,.08)
+ p.Y('Bearing 1',steel,-4.3,-6.1,0,2.81,.2)
+ x=cq.Solid.makeCylinder(5.6,2.8,(-4.3,14.5,0),(0,1,0)).cut(cq.Workplane('XZ',origin=(-4.3,15.25,0)).polygon(6,8.9).extrude(-2.5).val())
+ p.put('Custom extension',gray,x)
+ draw('proto',p,[.74,-1,.28],[0,3,0],30,1480,1060)
+ draw('protoback',p,[1,.76,.35],[0,3,0],31,1450,1050)
+if __name__=='__main__':show()

@@ -1,0 +1,14 @@
+def leadparts():
+ # Local breakout. Terminate the reference lead at the open side of the saddle.
+ rad=.135
+ for i,(x,s,c,z1,ye) in enumerate([(-1.5,1,'cb5044',20.34,-24.12),(-.5,1,'ddac48',19.80,-24.10),(-1.31,-1,'f0eee8',20.36,-24.62),(0,-1,'249580',19.98,-24.7),(1.31,-1,'333742',19.62,-24.53)]):
+  l=P+x*X+s*.51*U
+  p=l+D*10.32
+  y=-25.66 if s<0 else -24.80
+  pts=[l+D*9.12,l+D*9.85,p,[x,y,p[2]+.66],[x,y,17.54],[x+.27,y,18.7],[x+.98,ye+(y-ye)*.61,z1-.22],[3.1,ye,z1],[4.3,ye,z1],[5.02,ye,z1]]
+  yield 'Flex core '+str(i+1),wires(pts,rad),c
+ # Dark grey sleeve, right exit
+ yield 'Lead jacket',cyl([4.65,-24.32,20.00],X,.86,5.68).cut(cyl([4.6,-24.32,20],X,.69,.87)),'26343c'
+ for k,x in enumerate([6.31,7.01]):
+  w=cq.Workplane(plane([x,0,0],Y,X)).moveTo(-25.87,18.02).lineTo(-21.52,18.02).radiusArc((-20.94,18.60),-.58).lineTo(-20.94,20.49).radiusArc((-21.52,21.07),-.58).lineTo(-25.87,21.07).radiusArc((-26.45,20.49),-.58).lineTo(-26.45,18.60).radiusArc((-25.87,18.02),-.58).wire().val()
+  yield 'Lacing pass '+str(k+1),cq.Workplane(plane([x,-25.87,18.02],X,Y)).circle(.20).sweep(w,isFrenet=True).val(),'b18445'

@@ -1,0 +1,60 @@
+<div id="r2-drive-sections">
+ <style>
+ #r2-drive-sections {container-type:inline-size}
+ #r2-drive-sections .part {margin:10px 0;border-radius:12px;background:color-mix(in srgb,var(--secondary) 87%,var(--background));overflow:hidden}
+ #r2-drive-sections img {display:block;width:100%;height:clamp(235px,53cqi,395px);object-fit:contain;filter:drop-shadow(0 5px 8px color-mix(in srgb,var(--foreground) 10%,transparent))}
+ #r2-drive-sections .strip {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+ #r2-drive-sections .viz-controls{padding-inline-end:56px}
+ @container (max-width:580px){#r2-drive-sections .viz-controls{padding-inline-end:0}}
+ </style>
+ <div class="viz-controls" role="group" aria-label="Inside the extruder">
+  <button class="btn" type="button" aria-pressed="true">V25 drive</button>
+  <button class="btn" type="button" aria-pressed="false">Filament grip</button>
+  <button class="btn" type="button" aria-pressed="false">Hex key</button>
+  <button class="btn" type="button" aria-pressed="false">Other changers</button>
+  <button class="btn" type="button" aria-pressed="false">BMG trial</button>
+ </div>
+ <div class="part"><img src="data:image/webp;base64,DATA_SYSTEM" alt="Exploded V25 drive from the black motor envelope on the right through the spring key and socket to the feed wheels on the left"></div>
+ <div class="strip">
+   <div aria-live="polite"><div class="name">V25 · Exploded drive</div><div class="detail text-small">Feed wheels · Socket · Sliding key · Motor envelope</div></div>
+   <button type="button" class="btn" id="change-drive">Isolate coupling</button>
+ </div>
+ <script>
+ (() => {
+ const root=document.getElementById('r2-drive-sections')
+ const elem=s=>root.querySelector(s)
+ const buttons=Array.from(root.querySelectorAll('.viz-controls button'))
+ const img=elem('img'),toggle=elem('#change-drive'),initial=img.src
+ const pairs=[
+ [[initial,'V25 · Exploded drive','Feed wheels · Socket · Sliding key · Motor envelope','Isolate coupling',img.alt],
+ ['DATA_DC','V25 · Cartridge separated','Teal filament · Gold socket and key · Grey sleeve','Show motor','The socket on the removable cartridge faces the hex key on the carriage']],
+ [['DATA_GRIP','V25 · Smooth wheel placeholders','1.77 mm opening · 1.75 mm filament · No preload','Compare real hobs','Two smooth feed cylinders straddle the filament with a nominal 0.01 mm gap per side'],
+ ['DATA_PROTO','Proposed test · BMG-style hobs','Sherpa Mini CAD reference · Housing omitted','Show V25','Two hobbed gears on different shaft diameters, with the filament between toothed grooves']],
+ [['DATA_ENGAGED','V25 · Key seated in section','1.77 mm axial engagement including the chamfer','Retract 2.1 mm','Spring behind the captive hex key pushes it toward the shallow gold socket at left'],
+ ['DATA_PAUSED','V25 · Key retracted','0.33 mm nominal separation from the socket','Seat key','Compressed axial spring with a clear gap between the male key and the female socket']],
+ [['DATA_CXDRIVE','CxChanger · Opening feed path','Red swing arm · Shared HGX gears · CAD by cx330-TXY','Show Chimera','CxChanger feed gears and spring-loaded swing arm which the dock opens'],
+ ['DATA_HG','Chimera · Captive feed path','Teal motor pinion · Cartridge gears · CAD by rilmar','Show CxChanger','Chimera motor pinion meshing with the geared assembly on the removable tool']],
+ [['DATA_SHERPAARM','Donor example · Sherpa Mini','ANNEX Engineering · Pivoting idler and tension spring','Show shaft concept','The red pivoting arm supports the second hob, with a thumbscrew and spring controlling pressure'],
+ ['DATA_PROTOBACK','Proposed test · Custom shaft end','BMG donor gears · Illustrative rear drive socket','Show idler','A proposed flanged drive shaft with an input socket, shown without the idler arm or housing']]
+ ]
+ let index=0,phase=0
+ function show(n,k,save){
+ index=Number.isInteger(n)&&n>=0&&n<pairs.length?n:0
+ phase=k===1?1:0
+ const [url,t,d,action,alt]=pairs[index][phase]
+ img.src=url===initial?initial:'data:image/webp;base64,'+url
+ img.alt=alt
+ elem('.name').textContent=t
+ elem('.detail').textContent=d
+ toggle.textContent=action
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+ if(save && window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{view:t},privateContent:{index,phase}}).catch(()=>{})
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>show(i,0,true))
+ toggle.onclick=()=>show(index,1-phase,true)
+ const restore=v=>show(v?.privateContent?.index,v?.privateContent?.phase,false)
+ restore(window.openai?.widgetState)
+ window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals&&'widgetState' in e.detail.globals)restore(e.detail.globals.widgetState)})
+ })()
+ </script>
+</div>

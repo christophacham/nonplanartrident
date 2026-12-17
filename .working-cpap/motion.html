@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DownDraft · Hose travel and airflow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff2f4;color:#132537;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1190px;margin:auto;padding:32px 5vw 55px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bdc9cf;padding-bottom:12px;margin-bottom:25px}header b,.cap{font-size:11px;font-weight:740;letter-spacing:.13em;text-transform:uppercase}header b{color:#344c63}a{color:#006969;text-decoration:underline;text-underline-offset:3px}h1,h2{font-size:clamp(26px,3.15vw,38px);line-height:1.18;letter-spacing:-.04em;margin:10px 0 14px}h2{font-size:25px}p{max-width:800px;margin:8px 0 18px;color:#475e70}.layout{display:grid;grid-template-columns:1.48fr 1fr;overflow:hidden;background:white;border:1px solid #d4dde4;border-radius:16px;margin:22px 0}#pane{background:#152a3c;color:white;display:flex;flex-direction:column;justify-content:center;position:relative;min-width:0;padding:5px 12px 18px;}#pane svg{width:100%;max-height:560px;touch-action:none;user-select:none}aside{padding:23px clamp(15px,2vw,30px)}button{font:inherit;cursor:pointer;color:#1f3749;background:white;border:1px solid #cbd5dc;padding:7px 10px;border-radius:8px;font-size:13px;font-weight:620}button:hover{background:#f1f6f7}button.sel{color:#fff;background:#007269;border-color:#007269}button:focus-visible{outline:3px solid #f9b734}.row{display:flex;gap:7px;flex-wrap:wrap}.legend{display:flex;align-items:center;justify-content:center;gap:16px;font-size:12px}.legend b:before{content:"";display:inline-block;width:17px;height:4px;border-radius:5px;background:var(--clr);margin:0 6px 3px 0}.ctrl{display:flex;align-items:center;gap:12px;margin:15px 0}.ctrl b{width:70px;text-align:right}.ctrl input{accent-color:#057971;min-width:40px;flex:1;width:50%}.cap{color:#147067}.note{font-size:13px;line-height:1.52;margin-bottom:5px}.stats{display:grid;grid-template-columns:1fr 1fr;margin:22px 0 15px;gap:12px;font-size:12px;color:#4c6072}.stats div{border-top:1px solid #d5dfe3;padding-top:9px}.stats b{display:block;font-size:21px;letter-spacing:-.03em;color:#1a354e}.mini{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:22px;background:white;border:1px solid #d4dde4;border-radius:14px;overflow:hidden;margin:25px 0}.mini div{padding:0 0 0 25px}img{width:100%;display:block}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #d5dfe4;padding:9px 4px;text-align:right}td:first-child,th:first-child{text-align:left}section{margin:36px 0}strong{color:#14293a}#flow{border-radius:13px;border:1px solid #d5dfe4}#pos{font-size:15px;fill:#edf5fb;font-weight:600}svg text{font-family:system-ui,sans-serif}@media(max-width:770px){body{font-size:14px}main{padding:20px 13px}.layout,.mini{grid-template-columns:1fr}.mini div{padding:18px}.mini img{max-height:350px;object-fit:contain}header{gap:10px;font-size:12px}.legend{gap:10px;font-size:11px}aside{padding:20px}.row{gap:4px}button{font-size:12px;padding:6px 8px}}
+</style>
+<main>
+<header><b>Trident R2 250 &nbsp; / &nbsp; DownDraft V8</b><a href="https://cad.onshape.com/documents/12806493c3a87c66acf6a985/w/50bfee4ff83561fb71b0054a/e/e1fc7d536dc0dd2fdafa8b66">Open Onshape ↗</a></header>
+<div class="cap">Mellow 15 mm &nbsp; / &nbsp; Eco Turbo 24 V</div><h1>Hose travel across the bed</h1>
+<p>Pick a dot or move the sliders to inspect a modeled route at each of 121 positions. The hose has the same free length in every pose. The cable can slide through the clips.</p>
+<div class="layout"><div id="pane"><svg viewBox="0 0 480 477" id="travel" role="img" aria-label="Hose and cable routes"></svg><div class="legend"><b style="--clr:#faf6ec">Hose</b><b style="--clr:#49dfcc">SHT36 cable</b><b style="--clr:#ff6559">Nozzle</b><b style="--clr:#ffce75">Rear clip</b></div></div>
+<aside><div class="row"><button id="plan" class="sel">Top</button><button id="side">Side</button><button id="persp">Isometric</button></div>
+<label class="ctrl">X <input type="range" id="x" min="0" max="10" step="1" value="5"><b id="xx"></b></label><label class="ctrl">Y <input type="range" id="y" min="0" max="10" step="1" value="5"><b id="yy"></b></label>
+<div class="row" id="presets"><button data-p="0,10">Rear left</button><button data-p="10,10">Rear right</button><button data-p="0,0">Front left</button><button data-p="10,0">Front right</button><button data-p="5,5">Center</button></div>
+<div class="stats"><div>Hose bend radius, min<b id="r"></b></div><div>Gap to top rails, min<b id="g"></b></div><div>Cable path, free<b id="l"></b></div><div>Cable bend radius, min<b id="cr"></b></div></div>
+<p class="note">The top view shows the bed grid from above, with the rear at the top. The other views show how the loop dips below the rails. The gray dashed line connects the nozzle to the inlet.</p>
+<p class="note">The solver finds each path independently. It does not predict motion between poses, sag, clip rotation or a kink. Reported rail gaps apply to the 19 mm hose envelope alone.</p></aside></div>
+<div class="mini"><div><div class="cap">Cut guide &nbsp; / &nbsp; ribbed section</div><h2>Start at 750 mm. Aim for 707 mm.</h2><table><tr><td>Blower cuff transition → rear clip center</td><td>201.1 mm</td></tr><tr><td>Rear clip → mouth of the toolhead boot</td><td>496.4 mm</td></tr><tr><td>Inside the boot</td><td>9.0 mm</td></tr><tr><td><strong>Nominal relaxed length</strong></td><td><strong>706.5 mm</strong></td></tr></table><p class="note">Keep the blower cuff. Mark 505 mm from the rear clip toward the toolhead. Check the installed route at all four corners and along every edge before trimming.</p><p class="note">Reserve 550 mm of cable from the SHT36 boot to the rear datum. Allow another 324 mm to the modeled tail, plus the length to the controller.</p></div><img src="ROUTE_IMAGE" alt="Hose, service cable and Eco Turbo assembly"></div>
+<section><div class="cap">OpenFOAM &nbsp; / &nbsp; Bambu 0.4 mm</div><h2>Where the air lands</h2><p>The splitter divides the flow nearly evenly. At 110 L/min the near-nozzle ring averages 7.06 m/s, with stronger flow on the sides than directly in front or behind. The input rates are simulation cases. Actual output needs a blower curve or measurement.</p><img id="flow" src="CFD_IMAGE" alt="Three simulations showing air speed around the nozzle"></section>
+<script>
+const poses=DATA_HERE,$=id=>document.getElementById(id),svg=$('travel'),X=$('x'),Y=$('y');let view='plan';
+function proj([x,y,z]){let xx=x+195,yy=y-195;
+if(view=='side')return [240+yy,105-z*1.05];
+if(view=='persp')return [240+.79*xx+.38*yy,176-.45*yy+.21*xx-.67*z];
+return [240+xx,240-yy]}
+function line(points,col,w,more=''){return '<polyline points="'+points.map(k=>proj(k).map(v=>v.toFixed(1)).join(',')).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" '+more+'/>'}
+function dot(p,r,color){let a=proj(p);return '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+color+'"/>'}
+function label(x,y,l){return '<text x="'+x+'" y="'+y+'" fill="#c6d7de" font-size="12" font-weight="600" text-anchor="middle">'+l+'</text>'}
+function draw(){let m=+X.value,n=+Y.value,p=poses[11*m+n],b=[-320+p.x,30.8+p.y,-205.45];let s='';
+let ring=z=>[[-390,0,z],[0,0,z],[0,390,z],[-390,390,z],[-390,0,z]];
+s+=line(ring(-30),'#395365',16);
+if(view=='plan'){
+s+=label(240,22,'REAR')+label(240,463,'FRONT');
+s+='<rect x="115" y="154.2" width="250" height="250" fill="#213e51" stroke="#7191a4"/>';
+for(let k of poses)s+=dot([-320+k.x,30.8+k.y,-205],2.1,'#78909e')
+}else{
+for(let i=0;i<4;i++)s+=line([ring(-30)[i],ring(-250)[i]],'#334e63',9);
+s+=line([[-320,30.8,-206],[-70,30.8,-206],[-70,280.8,-206],[-320,280.8,-206],[-320,30.8,-206]],'#6c8798',3)
+if(view=='side')s+=label(56,101,'FRONT')+label(419,101,'REAR');
+}
+s+=line([b,p.h[0]],'#b2c2cc',1.7,'stroke-dasharray="4 4"');
+s+=line(p.h,'#0a1d2c',20)+line(p.h,'#e5e3d9',16)+line(p.h,'#a0b1b4',15,'stroke-dasharray="0.3 4"');
+s+=line(p.w,'#0c3641',7)+line(p.w,'#48ddc8',4.7);
+s+=dot(p.h.at(-1),6.4,'#ffce75')+dot(p.h[0],6,'#263c4f')+dot(b,10,'#202d3a')+dot(b,7,'#ff685e')+dot(b,2,'white');
+svg.innerHTML=s;for(const [id,v] of Object.entries({xx:p.x,yy:p.y,r:p.r,g:p.g,l:p.l,cr:p.c}))$(id).textContent=v+' mm';
+for(let a of document.querySelectorAll('[data-p]'))a.classList.toggle('sel',a.dataset.p==m+','+n);
+for(let mode of ['plan','persp','side'])$(mode).classList.toggle('sel',view==mode);
+}
+for(let k of ['plan','persp','side'])$(k).onclick=()=>{view=k;draw()};
+for(let btn of document.querySelectorAll('[data-p]'))btn.onclick=()=>{let p=btn.dataset.p.split(',');X.value=p[0];Y.value=p[1];draw()};
+function pick(e){if(view!='plan')return;let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());X.value=Math.round((p.x-115)/25);Y.value=Math.round((404.2-p.y)/25);draw()}
+svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);pick(e)};svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))pick(e)};X.oninput=Y.oninput=draw;draw();
+</script></main></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang=en><head><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>R2 · Four-wall truss arms</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f3f5f6;color:#18202a;font:15px/1.48 system-ui,sans-serif;margin:0}
+main{max-width:1350px;margin:auto;padding:clamp(14px,3vw,50px)}
+header,nav,.row,.line,.stat,.actions,.which{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+header,.line,.row,.stat{justify-content:space-between}
+h1{margin:0;font-size:clamp(25px,3vw,42px);font-weight:650;letter-spacing:-.055em;line-height:1.2}
+h2,.label{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#51606c}
+.label{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.label:before{content:"";width:26px;height:4px;background:#e4282b;border-radius:5px}
+nav{margin:26px 0 12px}button{font:inherit;font-weight:530;font-size:14px;background:white;color:#354453;padding:9px 15px;border:1px solid #d5dce1;border-radius:8px;cursor:pointer}
+button:hover{border-color:#8695a3}button:disabled{opacity:.48;cursor:default}button[aria-pressed=true]{color:white;background:#242c34;border-color:#242c34}nav button[aria-pressed=true]{background:#b91922;border-color:#b91922}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:14px}
+.stagewrap,aside{border:1px solid #d6dfe6;border-radius:16px;background:white;overflow:hidden}
+.stagewrap{display:flex;flex-direction:column}.row{padding:12px 16px;background:#fafbfc}
+#stage{position:relative;width:100%;min-height:385px;flex:1;background:linear-gradient(#fafbfc,#e8edf0);cursor:grab;touch-action:none}
+#stage:active{cursor:grabbing}canvas,#fallback{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{font-size:15px;font-weight:610}.actions button{font-size:13px;padding:6px 12px}
+#linebar{padding:13px 18px;display:grid;grid-template-columns:auto 1fr 73px;gap:15px;align-items:center;font-size:13px}
+#flat{background:#e8edf0;cursor:default;padding:2%}#pos{font-variant-numeric:tabular-nums;text-align:right}
+input{accent-color:#c51b26;width:100%;cursor:pointer}
+aside{padding:20px 22px}aside h2{margin:0 0 10px}
+#note{min-height:116px;line-height:1.55; margin-top:8px}
+.stat{font-size:13px;color:#50606c;border-top:1px solid #e1e5ea;padding:9px 0}
+.stat strong{font-size:18px;color:#182531;font-weight:600;font-variant-numeric:tabular-nums}
+small,footer{display:block;color:#566775;font-size:13px;line-height:1.6}small{margin:10px 0 0}
+footer{max-width:990px;margin:16px 0 0}footer b{color:#29333a}
+@media(max-width:910px){.grid{grid-template-columns:1fr}#note{min-height:0}header{align-items:start;gap:16px}button{font-size:13px;padding:8px 10px}#stage{min-height:clamp(233px,42vw,360px)}nav{margin-top:16px}.row{gap:9px}#linebar{gap:8px;padding:10px 14px}aside{padding:16px}}
+</style></head><body><main>
+<header><div><div class=label>Trident R2 250 &nbsp; / &nbsp; Nonplanar</div><h1>Four-wall bed arms</h1></div>
+<div class=which role=group aria-label="Mount"><button data-arm=0>Front left</button><button data-arm=1>Front right</button><button data-arm=2>Rear</button></div></header>
+<nav aria-label="Inspection view"><button data-mode=K>Assembly</button><button data-mode=long>Long section</button><button data-mode=cross>Rod seats</button><button data-mode=web>Cross-rib</button><button data-mode=layer>Print layers</button></nav>
+<section class=grid>
+<div class=stagewrap><div class=row><span id=caption>Preparing geometry…</span><div class=actions><button id=metal>Hardware</button><button id=reset>Reset view</button></div></div>
+<div id=stage><canvas id=flat width=890 height=320 hidden style="display:none"></canvas><img id=fallback alt="Left truss arm with ball seat and short cap" src="data:image/png;base64,FALLBACK_PNG"></div>
+<div id=linebar><label id=legend for=travel>Ball position</label><input id=travel type=range min="-8.25" max="27.97" step=".01" value="0"><output id=pos>0 mm</output></div></div>
+<aside><h2>Inside the arm</h2><p id=note></p>
+<div class=stat><span>Material</span><strong>ASA</strong></div>
+<div class=stat><span>Wall loops</span><strong>4</strong></div>
+<div class=stat><span>Layer height</span><strong>0.20 mm</strong></div>
+<div class=stat><span>Line width</span><strong>0.40 mm</strong></div>
+<div class=stat><span>Sparse infill</span><strong>0%</strong></div>
+<div class=stat><span>All three arms</span><strong>243.6 g</strong></div>
+<small>H2S · 10 h 14 min estimated. Supports off. Check the horizontal screw recesses in Preview before printing.</small></aside></section>
+<footer><b>Drag to orbit, scroll to zoom.</b> Select Print layers to scrub the exported plate. The three-dimensional cuts show the CAD envelope. The layer view reconstructs deposited paths at 0.20 mm resolution without the brim.<br><b>Fit prototype.</b> The ball seats are open. Keep the bed independently supported during cold checks. Load capacity and heat resistance remain untested.</footer>
+</main>
+<!-- VENDOR_LICENSE -->
+<script id=payload type=application/octet-stream>CAD_PAYLOAD</script>
+<script>VIEWER_JS</script></body></html>

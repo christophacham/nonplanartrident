@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trident 250 · Passive Crossbow</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:1.2rem 2vw 3rem;max-width:1200px;background:#f9fbfc;color:#173244;font:16px/1.46 system-ui,sans-serif}button,input{cursor:pointer}main{max-width: min(100%, 122vh);margin:auto}#view{width:100%;display:block;aspect-ratio:1500/856;background:#ebf2f6}.row{display:flex;align-items:center;gap:12px;padding:10px 2%}button{letter-spacing:.01em;font:inherit;line-height:1.3;color:#174050;border:1px solid #ccdbe3;border-radius:7px;background:#fff;padding:.58em .85em}button:hover{border-color:#13726e}button[aria-pressed=true],#play{background:#105854;color:white;border-color:#105854}#play{min-width:88px}#seek{flex:1;min-width:45px;accent-color:#116b66}#steps{display:grid;grid-template-columns:repeat(6,1fr);gap:.48em;padding:0 2% 20px}h2{font-size:1.42rem;letter-spacing:-.025em;margin:0 0 9px}p{margin:.7em 0}a{color:#00675e;text-underline-offset:3px}section{padding:1.3rem 2%;border-top:1px solid #d1dfe6}.plan{display:grid;grid-template-columns:36% 1fr;gap:4%;align-items:center}svg{width:100%;height:auto}svg text{font:14px system-ui;fill:#233c50}strong{font-weight:650}.fine{font-size:.93rem;color:#4a6373}@media(max-width:720px){body{padding:0}#steps{grid-template-columns:repeat(3,1fr)}button{font-size:14px}.plan{display:block}svg{max-width:380px;display:block;margin:auto}section{padding:1.3rem 5%}}
+</style><main>
+<img id="view" alt="Cutter drive viewed from the rear and the corresponding top view of the original lever">
+<div class="row"><button id="play">Play</button><input id="seek" aria-label="Move through the cutting cycle" type="range" min="0" value="0" step="1"><output id="number"></output></div>
+<div id="steps"></div>
+<section class="plan"><svg viewBox="0 0 339 278" role="img" aria-label="Front left corner. Enter along X from the right. Press toward the rear and reverse the route. Do not enter from the rear.">
+<defs><marker id="end" orient="auto" markerWidth="6" markerHeight="6" refX="4.8" refY="3"><path d="M0 0L6 3L0 6Z" fill="#007e74"/></marker></defs>
+<rect width="313" height="227" x="12" y="20" fill="#e2ecf1"/><rect width="121" height="198" x="12" y="49" fill="#ffe0db" stroke="#c13f37" stroke-dasharray="5 3"/>
+<path d="M12 20V247H325" stroke-width="2.8" stroke="#405a6a" fill="none"/>
+<text x="24" y="84">Reserve</text><text x="24" y="104">19 × 31 mm</text>
+<text x="145" y="41">Rear ↑</text><text x="18" y="269">Front edge</text>
+<text x="148" y="207">Enter from right</text>
+<path d="M295 234H26 V172" fill="none" stroke="#007e74" stroke-width="4" marker-end="url(#end)"/><path d="M172 234H115" stroke="#007e74" stroke-width="4" marker-end="url(#end)"/>
+<text x="44" y="172">Press</text>
+<path d="M26 133V27" stroke="#b33834" stroke-width="2" stroke-dasharray="6 5"/><path d="M19 129L33 143M33 129L19 143" stroke="#b33834" stroke-width="3"/>
+<text x="153" y="93">Normal print area</text><circle id="dot" cx="145" cy="234" r="6" fill="#fff" stroke="#0c4445" stroke-width="3"/></svg>
+<div><h2>The same head motion deploys and releases the pin</h2><p>The gold rib is part of a proposed replacement upper cutter plate. With the toolhead moving left, the rib pushes the roller. Two shoulder screws in a 45° slot keep the red slide parallel. The pin follows the head sideways while it drops. Its tip stays aligned with the narrow gap next to the original lever.</p>
+<p>Holding X keeps the roller against the rib. The rib slides past the roller along Y while the bracket resists the cutting force. Come forward to unload the pin before releasing X. The spring then pulls the slide up and right. The slide stays down if the head is holding it, even after power loss.</p>
+<p><strong>Enter only from the right.</strong> The parked slide and the new rib collide on some approaches from the rear. Reserve the marked corner for all motion, including homing, travel and recovery. The route sketch exaggerates offsets from the edges.</p></div></section>
+<section><h2>What the model supports</h2>
+<p>For the local V21 head, 13 mm of leftward motion gives 13 mm of drop and 18.38 mm of diagonal travel. The 85 sampled approach positions give about 0.72 mm minimum pin clearance and 0.76 mm minimum slide clearance. The lever meets the pin after about 1.20 mm of rearward movement. The 19° trial ends at 10.33 mm total rearward travel. The pin is in intentional contact during the press.</p>
+<p>The conservative parked sweep outside the proposed corner gave about 0.63 mm at the CPAP bridge. It covers the modeled rigid head and proposed strike face. It omits flexible services, assembly errors, deformation and thermal movement. These are study dimensions, not firmware coordinates.</p>
+<p><strong>Prototype checks</strong> — Start with the slide, roller and return spring. The spring eyes move from about 18.38 to 36.77 mm apart. Check actual rated extension, preload, return and side load. Measure the force needed when warm and with printing debris present. Check that the rib never forces the slide beyond its hard stop. Add an adjustable contact face or a small amount of compliance for final fit. The STEP shows occupied seats and nominal hardware. Use the Parts folder for heat-set pilots. Check the actual spring hooks and preload, the 0.17 mm side gap and the 0.25 mm stop allowance on a bench print.</p>
+<p>Test interrupted moves and stalled return by hand before a powered trial. Require the cutter lever to release, the pin to return fully and homing to stay clear. A single stuck return can obstruct the next move. An optional parked-position switch can check retraction without driving the mechanism.</p></section>
+<section class="fine"><h2>Design precedents</h2>
+<p><a href="https://github.com/sorted01/Filametrix">Filametrix</a> uses an adjustable depressor. <a href="https://github.com/DW-Tas/EMU/issues/43">The Crossbow discussion</a> describes trading corner space for a fixed pin. <a href="https://github.com/jlas1/Klicky-Probe/blob/main/Printers/Voron/v1.8_v2.4_Legacy_Trident/README.md">Klicky</a> uses separate approach and release directions for probe docking. <a href="https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt6.html">Carnegie Mellon’s cam notes</a> describe dwell and spring return. The diagonal slide shown here is a new proposal for this printer.</p></section></main>
+<script>
+const [starts,images]=FRAMES_DATA;
+const steps=['Approach','Lower','Hold','Press','Release','Exit'];
+const get=id=>document.getElementById(id), slider=get('seek'),play=get('play'),view=get('view');
+const end=images.length-1;slider.max=end;let timer=null;
+const marks=starts.map((n,j)=>(starts[j+1]||images.length)-1);
+const controls=steps.map((name,j)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{stop();show(marks[j])};get('steps').append(b);return b});
+function show(k){
+ slider.value=k;view.src='data:image/webp;base64,'+images[k];let j=marks.findIndex(m=>m>=k);
+ get('number').textContent=(j+1)+' / 6';controls.forEach((b,z)=>b.setAttribute('aria-pressed',j===z?'true':'false'));
+ let t=(k-starts[j])/(marks[j]-starts[j]);t=t*t*(3-2*t);
+ const x=[21-8*t,13*(1-t),0,0,0,21*t][j],y=[0,0,1.19778*t,1.19778+9.12940*t,10.32718*(1-t),0][j];get('dot').setAttribute('cx',26+6.4*x);get('dot').setAttribute('cy',234-6.4*y);
+}
+function stop(){clearTimeout(timer);timer=null;play.textContent='Play'}
+function tick(){let k=+slider.value;if(k===end){stop();return}show(k+1);timer=setTimeout(tick,marks.includes(k+1)?860:64)}
+slider.oninput=()=>{stop();show(+slider.value)};play.onclick=()=>{if(timer!==null){stop();return}if(+slider.value===end)show(0);play.textContent='Pause';tick()};show(0)
+</script></html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Front skirt study · Trident R2 250</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5f3;color:#191b1f;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1220px;margin:0 auto;padding:clamp(16px,3vw,45px)}header,.bar,nav,.switch{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header,.bar{justify-content:space-between}header{border-bottom:1px solid #c8c9c8;padding-bottom:14px;font:600 12px system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#474d55}
+header b{color:#171a20;border-left:5px solid #db2226;padding-left:12px}
+h1,h2{font-weight:650;letter-spacing:-.04em;line-height:1.1}h1{font-size:clamp(26px,4vw,48px);margin:25px 0 12px}h2{font-size:26px;margin:0 0 12px}
+p{color:#51575a;max-width:790px;margin:0 0 24px}button{font:600 14px system-ui;border-radius:6px;color:#40464a;border:1px solid #c8cbcd;background:transparent;padding:9px 13px;cursor:pointer}
+button:hover{background:#e5e5e4}button[aria-pressed=true]{background:#202326;color:white;border-color:#202326}
+.switch button[aria-pressed=true]{background:#af171e;border-color:#af171e}
+.bar{margin:16px 0 12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0}img{display:block;width:100%}#stage{background:#dddfe1;border-radius:9px;overflow:hidden}
+#stage img{max-height:70vh;object-fit:contain;background:#e4e6e8}
+figcaption{padding:10px 0;font-weight:600;font-size:14px}section{margin-top:22px;border-top:1px solid #c8c9c8;padding-top:22px}
+.pair img{border-radius:7px}section p{margin-bottom:16px}footer{margin-top:20px;color:#555b60;font-size:14px}
+@media(max-width:650px){.pair{grid-template-columns:1fr}button{padding:8px 10px;font-size:13px}nav,.switch{gap:5px}}
+</style>
+<main>
+<header><b>Trident R2 &nbsp; / &nbsp; 250</b><span>Selected front skirt</span></header>
+<h1>Carry the honeycomb around the corners</h1>
+<p>The last half-hex fits into each front foot just as it does on the sides. The grilles curve forward to meet the 35° screen, with one red line below the glass.</p>
+<div class="bar">
+<nav aria-label="View"><button data-k="view">Overview</button><button data-k="face">Straight on</button><button data-k="joint">Corner detail</button></nav>
+<div class="switch" role="group" aria-label="Design"><button data-v="old">Current</button><button data-v="new">Selected</button></div>
+</div>
+<figure><div id="stage"><img id="hero" alt=""></div><figcaption aria-live="polite" id="cap"></figcaption></figure>
+<section><h2>Existing side skirts</h2><p>The two side grilles use matching 25 mm honeycomb and a shaped joint at the front foot. Both side skirts, the red pads and the rubber feet stay in place.</p>
+<div class="pair"><figure><img id="left" alt="Left side grille at the front foot"><figcaption>Left side</figcaption></figure><figure><img id="right" alt="Right side grille at the front foot"><figcaption>Right side</figcaption></figure></div>
+</section>
+<section><h2>Behind the left grille</h2><p>A black liner hides the four USB leads. With the existing paths for 5 mm cables, the nearest jacket clears the proposed liner by 2.4 mm. The closest plug clears the display surround by 1.7 mm.</p><p>The tray clears the liner by 4.8 mm. The final design still needs to join the tray, cable rest and plug saddle to the skirt. Check access to the foot screws and test the 0.20 mm corner gap before printing.</p></section>
+<footer>CAD concept review · The live Onshape assembly is unchanged.</footer></main>
+<script>
+const shots=RENDER_DATA;
+let k='view',v='new';
+const caps={oldview:'Current front with the raised USB cover and long red strips.',newview:'Selected front with a concealed cable route and a single red line below the screen.',oldjoint:'The front grille ends beside a deep rounded recess.',newjoint:'Matching half-hex joints on the front and side of the new corner body.',oldface:'Current front with a solid section beside the screen.',newface:'Both grilles use the same pattern and meet the screen at the same angle.'};
+const el=s=>document.getElementById(s);
+el('left').src=shots.refL;el('right').src=shots.refR;
+const buttons=Array.from(document.querySelectorAll('button'));
+function paint(){
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.k===k||b.dataset.v===v));
+ el('hero').src=shots[v+k];el('cap').textContent=el('hero').alt=caps[v+k];
+}
+for(const b of buttons)b.onclick=()=>{k=b.dataset.k||k;v=b.dataset.v||v;paint()};paint()
+</script></html>

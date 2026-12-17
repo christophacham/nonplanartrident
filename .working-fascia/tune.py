@@ -1,0 +1,2 @@
+s=open('wires0.py').read().replace('Y=16.5','Y=18.25').replace('l=u*L','l=u*(L+8)').replace('f=np.maximum(0,(l-(x-cx))/R)','f=np.clip((l-(x-cx))/R,0,pi/2)').replace('e=np.clip((l-2)/(L-2),0,1)','e=np.clip(l/(L+8),0,1)').replace('y+R*(1-np.cos(f)),z+(-571.6-z)*e**2*(3-2*e)','y+R*(1-np.cos(f))+np.maximum(0,l-L),z+(-571.9-z)*np.where(e<0.5,2*e**2,1-2*(1-e)**2)').replace('np.linspace(16.6,42,100)','np.linspace(26.4,41,100)').replace('np.linspace(0,1,240)','np.linspace(0,1,240)')
+open('wires.py','w').write(s)

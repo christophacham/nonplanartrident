@@ -1,0 +1,83 @@
+<div id="trident-bow-dock">
+  <style>
+    #trident-bow-dock {container-type:inline-size}
+    #trident-bow-dock .dock-views {display:grid;grid-template-columns:34fr 66fr;gap:calc(var(--font-size-base)*.5);align-items:center}
+    #trident-bow-dock .dock-location {position:relative}
+    #trident-bow-dock .dock-location svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    #trident-bow-dock img {display:block;width:100%;height:auto}
+    #trident-bow-dock .dock-read {display:flex;justify-content:space-between;flex-wrap:wrap;gap:calc(var(--font-size-base)*.25);margin-block:calc(var(--font-size-base)*.65) calc(var(--font-size-base)*.25)}
+    #trident-bow-dock .dock-controls {display:flex;align-items:center;gap:var(--font-size-base)}
+    #trident-bow-dock .dock-controls label {flex:1;display:flex;align-items:center;min-width:0}
+    #trident-bow-dock .dock-legend {display:flex;gap:calc(var(--font-size-base)*.4) var(--font-size-base);flex-wrap:wrap;margin-bottom:calc(var(--font-size-base)*.5)}
+    #trident-bow-dock .dock-legend span {display:inline-flex;align-items:center;gap:calc(var(--font-size-base)*.34)}
+    #trident-bow-dock .dock-legend i {display:inline-block;width:calc(var(--font-size-base)*.72);height:calc(var(--font-size-base)*.72);border-radius:50%}
+    @container(max-width:500px) {
+      #trident-bow-dock .dock-views {grid-template-columns:1fr}
+      #trident-bow-dock .dock-location {width:54%;margin:auto}
+    }
+  </style>
+  <div class="dock-legend">
+    <span><i style="background:var(--green)"></i>Fixed pad</span>
+    <span><i style="background:var(--orange)"></i>Lever shoe</span>
+    <span><i style="background:var(--red)"></i>Crossbow arm</span>
+  </div>
+  <div class="dock-views">
+    <div class="dock-location">
+      <img width="970" height="1260" alt="Full Trident at first contact. The dock sits inside the front-left upright just above the belt idler."/>
+      <svg viewBox="0 0 970 1260" aria-hidden="true"><circle cx="158" cy="411" r="67" fill="none" stroke="var(--yellow)" stroke-width="8"/></svg>
+    </div>
+    <img class="dock-detail" width="1280" height="864" alt="Close-up from above. The orange shoe reaches the fixed pad as the red lever turns toward the front of the printer."/>
+  </div>
+  <div class="dock-read"><span class="dock-step" aria-live="polite">First contact</span><span class="dock-value tabular-nums"></span></div>
+  <div class="dock-controls">
+    <button class="btn btn-primary" type="button">Play cycle</button>
+    <label><span class="sr-only">Cutter sequence</span><input class="form-range" type="range" min="0" max="96" value="22" step="1"/></label>
+  </div>
+  <script type="application/json" id="bow-images">@@IMAGES@@</script>
+  <script>
+    (()=>{
+      const r=document.getElementById("trident-bow-dock"), q=s=>r.querySelector(s);
+      const photo=JSON.parse(q("#bow-images").textContent);
+      q(".dock-location img").src=photo.full;
+      const current=q(".dock-detail"), range=q("input"), play=q("button"), stage=q(".dock-step"), val=q(".dock-value");
+      const stills=photo.frames.map(data=>{const img=new Image();img.src=data;return img});
+      let timer=0,paused=false;
+      function render(k) {
+        k=Math.round(Math.max(0,Math.min(96,k)));
+        const f=Math.min(k,96-k),a=Math.max(0,(f-22)*19/26);
+        range.value=k;
+        const label=k<14?"Align from right":k<22?"Move rearward":k===22?"First contact":k<48?"Press forward":k===48?"Trial stroke":k<74?"Release lever":k<83?"Clear the pad":"Exit right";
+        if(stage.textContent!==label)stage.textContent=label;
+        val.textContent=a.toFixed(1)+"° lever";
+        range.setAttribute("aria-valuetext",label+", "+a.toFixed(1)+" degrees");
+        current.src=stills[f].src;
+      }
+      function remember(){
+        if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:null,privateContent:{cutterStep:Number(range.value)}}).catch(()=>{});
+      }
+      function stop(pause=false){
+        clearTimeout(timer);timer=0;paused=pause;play.textContent=pause?"Resume":"Play cycle";
+      }
+      function restore(s){
+        stop();const x=s?.privateContent?.cutterStep??s?.cutterStep;
+        render(Number.isFinite(x)?x:22);
+      }
+      restore(window.openai?.widgetState);
+      window.addEventListener("openai:set_globals",e=>{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState)});
+      range.addEventListener("input",()=>{stop(true);render(Number(range.value));if(Number(range.value)===96)stop();if(reduced)play.textContent="Next stage"});
+      range.addEventListener("change",remember);
+      function tick(k){
+        render(k);
+        if(k>=96){stop();remember();return}
+        timer=setTimeout(()=>tick(k+1),k===22||k===48?830:k===0?470:72);
+      }
+      const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(reduced)play.textContent="Next stage";
+      play.addEventListener("click",()=>{
+        if(reduced){stop();render([0,14,22,48,74,82,96].find(k=>k>Number(range.value))??0);play.textContent="Next stage";remember();return}
+        if(timer){stop(true);remember();return}
+        play.textContent="Pause";tick(paused?Number(range.value):0);
+      });
+    })();
+  </script>
+</div>

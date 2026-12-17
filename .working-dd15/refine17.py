@@ -1,0 +1,5 @@
+src=open('v3_17.py').read().replace('20.64,23.42','20.64,20.64').replace('10.6,23.42','10.6,20.64').replace('8,20.88','8,20.64')
+src=src.replace('(10.6,20.64),(8,20.64),(-8,20.64),(-10.6,20.64),','')
+src=src.replace('x=C+16.23*s','x=C+16.28*s').replace('19.445','19.448396')
+src=src.replace('b17v3','b17v4').replace('m17v3','m17v4')
+open('v4_17.py','w').write(src)

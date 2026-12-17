@@ -1,0 +1,1 @@
+"$PY" name.py && "$PY" "$HC/Source/guide.py" && mkdir -p check && pdftoppm -scale-to 570 -png "$HC"/5E*.pdf check/p && montage check/p-*.png -tile 4x3 -geometry 344x453+2+3 -background '#ddd' proof.jpg

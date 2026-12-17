@@ -1,0 +1,71 @@
+<div id="hc4-lift-review">
+ <style>
+ #hc4-lift-review {container-type:inline-size}
+ #hc4-lift-review .views {margin:10px 0;border-radius:12px;background:color-mix(in srgb,var(--secondary) 80%,var(--background));overflow:hidden}
+ #hc4-lift-review img {display:block;width:100%;height:clamp(260px,59cqi,440px);object-fit:contain;filter:drop-shadow(0 4px 9px color-mix(in srgb,var(--foreground) 9%,transparent))}
+ #hc4-lift-review .control-line {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+ #hc4-lift-review .viz-controls {padding-inline-end:60px}
+ @container (max-width:600px){#hc4-lift-review .viz-controls{padding-inline-end:0}}
+ </style>
+ <div class="viz-controls" role="group" aria-label="HeatCore ALPS design views">
+  <button type="button" class="btn" aria-pressed="true">Front lift</button>
+  <button type="button" class="btn" aria-pressed="false">Cartridge</button>
+  <button type="button" class="btn" aria-pressed="false">ALPS</button>
+  <button type="button" class="btn" aria-pressed="false">Probing</button>
+  <button type="button" class="btn" aria-pressed="false">Slope</button>
+  <button type="button" class="btn" aria-pressed="false">Take-up</button>
+ </div>
+ <div class="views">
+  <img src="data:image/webp;base64,DATA_PARK" alt="Raised front rack with four parked HeatCore tools and the active tool below it on the R2 gantry">
+ </div>
+ <div class="control-line">
+  <div aria-live="polite">
+   <div class="name">Lift parked · 198 mm above transfer</div>
+   <div class="detail text-small">Five bays · 60 mm pitch</div>
+  </div>
+  <button type="button" class="btn" id="hc4-next">Lower rack</button>
+ </div>
+ <script>
+ (() => {
+   const root = document.getElementById('hc4-lift-review')
+   const select = s => root.querySelector(s)
+   const buttons = Array.from(root.querySelectorAll('.viz-controls button'))
+   const image = select('img')
+   const next = select('#hc4-next')
+   const initial = image.src
+   const array = [
+    [[initial,'Lift parked · 198 mm above transfer','Five bays · 60 mm pitch','Lower rack',image.alt],
+     ['DATA_LOW','Lift lowered · handoff at Y 64 mm','Two guides · One drive shaft','Raise rack','All five HeatCore cartridges on the lowered front bar with the head at the middle bay']],
+    [['DATA_REMOVE','Cartridge released','Teal PTFE · Amber loom · Grey CPAP','Show seated','Detached cartridge, shared motor and CPAP ducts with open front'],
+     ['DATA_SEAT','Cartridge seated · 24.85° nominal','0.75 mm rim convention · Duct limited','Show released','HeatCore tool captured between the two ducts, with its own fan and sensor electronics']],
+    [['DATA_UNIT','HeatCore 4 UHF Lite · 65 mm','Upper adapter · Force ring · Controller envelope','Show wiring','Exploded upper adapter and screws above the actual ALPS ring and hotend'],
+     ['DATA_WIRE','ALPS signal path','Service loop · Fixed upper strain relief','Show stack','Cutaway of the wiring rising past the sensor and into the separate tool loom']],
+    [['DATA_DETAIL','Parked nozzle · 2 mm tray gap','Probe disabled during wiping','Show bed contact','Copper-coloured drip tray below the nozzle and two compliant wipe fins at the exit'],
+     ['DATA_PROBE','Nozzle contact · Level bed','Probe armed only after a verified pickup','Show wiper','Active HeatCore nozzle touching the centre of the level build plate']],
+    [['DATA_GRADE20','20° slope · 0.20 mm tip gap','2.52 mm vertically at the critical duct corner','Show contact limit','A sloped surface rises toward the right CPAP outlet with a gap below the duct'],
+     ['DATA_GRADE24','24.60° · First duct contact','Ideal plane · No operating margin','Return to 20°','The tilted reference surface now just touches the far corner of the right duct']],
+    [['DATA_LOOPREST','Optional return wheel · Tool parked','144 mm below the guide · R45 bend','Show far corner','One overhead return wheel holding extra PTFE and cable with the tool high in the rack'],
+     ['DATA_LOOPDRAW','Optional return wheel · Far corner','482 mm below the guide · 169 mm wheel travel','Show parked','The same routing concept draws out the extra line by moving the wheel along the rail']]
+   ]
+   let index = 0
+   let phase = 0
+   function set(i,p,save){
+     index = Number.isInteger(i) && i>=0 && i<array.length ? i : 0
+     phase = p===1 ? 1 : 0
+     const [url,title,detail,action,alt] = array[index][phase]
+     image.src = url === initial ? initial : 'data:image/webp;base64,' + url
+     image.alt = alt
+     select('.name').textContent = title
+     select('.detail').textContent = detail
+     next.textContent = action
+     buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)))
+     if(save && window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{view:title},privateContent:{index,phase}}).catch(()=>{})
+   }
+   buttons.forEach((b,i)=>b.onclick=()=>set(i,0,true))
+   next.onclick=()=>set(index,1-phase,true)
+   const restore=s=>set(s?.privateContent?.index,s?.privateContent?.phase,false)
+   restore(window.openai?.widgetState)
+   window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals && 'widgetState' in e.detail.globals)restore(e.detail.globals.widgetState)})
+ })()
+ </script>
+</div>

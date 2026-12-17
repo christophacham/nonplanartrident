@@ -1,0 +1,5 @@
+from pathlib import Path
+p=Path('sheet.py');s=p.read_text().replace('if gap<125:continue','if gap<125 and knots:continue').replace("if zone=='Rear returns': msg+=","if not knots:zone='Untied leads';msg+='No tie assigned between the two endpoints. Check the actual terminal positions.'\n  elif zone=='Rear returns': msg+=").replace("color='#db4b2b' if zone","color='#9b46c3' if not knots else '#db4b2b' if zone").replace("'Other long spans','Through existing fixtures'","'Other long spans','Untied leads','Through existing fixtures'").replace("chain[0].startswith('M') and v not in","chain[0].startswith('M') and u in ('R5','R6','Start') and v not in")
+p.write_text(s)
+p=Path('vis.py');s=p.read_text().replace('Green ties use existing slots. Red and amber trace intervals of 125 mm or more without another tie.','Green ties use existing slots. Purple leads have no tie. Red and amber mark spans of at least 125 mm.').replace('The threshold is a review aid.','The threshold is a review aid.').replace('s=s.replace("if(controls)controls.dispose();"','s=s.replace("if(controls)controls.dispose();"')
+p.write_text(s)

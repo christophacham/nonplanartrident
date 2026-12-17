@@ -1,0 +1,72 @@
+c.setPageSize(A4)
+j=h.rsplit('/',1)[0]+'/7502569fbf999146dbcbd62d'
+k=h.rsplit('/',1)[0]+'/2ae46e7f4ccfd71ca12e2a6e'
+header(8,'HUB ASSEMBLY','One machined hub, three side bolts','Each arm seats against the roof and the drilled wall of its channel. The opposite side has 0.35 mm nominal clearance. The three 2020 lengths and the six top bolt locations stay the same.')
+image(views/'Y clamp.png',L,128,248,183,u['A'])
+image(views/'Clamp assembly.png',L+261,128,262,183,u['C'])
+text(L,327,'Underside   /   6 mm web, 17 mm walls',9.4,True,teal)
+text(L+264,327,'Side screws   /   profiles cut short for clarity',9.4,True,teal)
+table(347,['M5 CENTRES FROM OUTER END','TWO ON TOP','ONE ON SIDE','SIDE LOCATION'],[
+('Front left and front right','117 and 144','132','Mirrored, see 5A'),
+('Rear','99 and 115','107','Printer right')],[44,232,334,433],25)
+block(L,445,B,'The side axes sit 10 mm below the top of the profile. Use the Ø5.5 clearance holes in the hub. All nine screws engage M5 nuts in the existing 6 mm slots. No drilling in the profile is required.',10,14,maxrows=3)
+sub(L,503,'Assembly sequence')
+for i,(name,s) in enumerate([
+('01    Check the stock','Use machined 6061-T6 for the prototype. Check the actual profile width, inside corner relief and seating faces before cutting all three channels. Refer to Hub.step.'),
+('02    Start the bolts','Load three M5 slot nuts per arm. Fit nine M5 × 12 buttons, each with a 1 mm thick, Ø10 washer. Check thread engagement and make sure no screw bottoms out.'),
+('03    Align the frame','Seat each rail profile against the top face. Snug the side screw into its slot nut. Check the mounting triangle, then tighten progressively to the hardware supplier’s specification.')]):
+    y=530+i*53;text(L,y,name,9.6,True,teal);block(160,y,B-124,s,9.45,12.8,maxrows=4)
+box(L,692,B,83,wash)
+text(L+12,713,'Check the tightest clearances on the real build',10.6,True,teal)
+block(L+12,733,B-24,'Nominal CAD gaps are 1.14 mm at the rear wiring holder, 1.60 mm at the accessory bar and 3.42 mm to each inner stop. Confirm the washer is fully supported and each screw is accessible.',9.55,13,maxrows=3)
+link(L,795,'5A   Installed frame',u['A'],9);link(R,795,'5C   Exploded hardware',u['C'],9,True)
+c.showPage()
+header(9,'ONSHAPE SIMULATION','Bending the hub at equal load','In Onshape, open 5K and choose the case in Simulation. Each run loads one fixture. A is the existing flat plate on the left. B is the revised side clamp on the right.')
+image(views/'Onshape Sides.jpg',L,123,B,256,k)
+link(L,398,'5J   Fixture geometry',j,9.8);link(R,398,'5K   Native simulation cases',k,9.8,True)
+table(418,['DESIGN','PAD FORCE','MOMENT','MAX. TRAVEL','PEAK VON MISES'],[
+('A   Flat plate','100 N','10.0 N·m','0.6970 mm','776 MPa *'),
+('B   Side clamp','100 N','10.0 N·m','0.0367 mm','43.8 MPa'),
+('B   Side clamp','48 N','4.8 N·m','0.0176 mm','21.0 MPa'),
+('B   Side clamp','134 N','13.4 N·m','0.0492 mm','58.7 MPa')],[44,171,258,347,454],23)
+block(L,554,B,'* The flat plate has a local peak above the material yield range near a constrained edge. Linear elasticity is unreliable there. Use the numerical maxima from each case because Onshape can clip the colour scale.',9.4,13,mut,4)
+sub(L,614,'What the fixture measures')
+block(L,635,B,'Both front bars form a fixed support. Pressure acts down on a 10 × 10 mm rear pad, 100 mm from centre. The 6061 bars use contact lands in place of the detailed extrusion. Onshape bonds touching faces. There is no preload, slip, opening, heat or fatigue in this model.',9.8,13.7,maxrows=4)
+box(L,700,B,77,wash)
+text(L+12,721,'94.7% less pad movement at 100 N',11,True,teal)
+block(L+12,741,B-24,'The test favours the deeper side walls. The fixture displacement includes the rear bar. Bed surface accuracy and payload capacity still depend on the assembled machine.',9.5,13,maxrows=3)
+link(L,795,'Onshape simulation assumptions','https://cad.onshape.com/help/Content/Assembly/simulation.htm',9)
+link(R,795,'6061-T6 material reference','https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA6061T6',9,True)
+c.showPage()
+header(10,'SECOND MODEL','How much does the joint matter?','A second calculation loads only the six top bolt locations. This tests how the channel shape affects bending when the model gives the new side screws no credit.')
+image(views/'Flat.png',L,128,248,154)
+image(views/'Y clamp.png',L+263,128,255,154)
+text(L+11,299,'A   /   61 g bare',10,True,teal)
+text(L+276,299,'B   /   177 g bare',10,True,teal)
+block(L,328,B,'The local tetrahedral model fixes four Ø11 mm bearing regions at the front. Two distributed rear forces give 100 N net downward and 10 N·m of bending. The table shows equivalent movement from external work divided by 100 N. Stress is the volume-weighted 99th percentile.',9.7,13.6,maxrows=4)
+table(387,['MESH SIZE','A MOVEMENT','B MOVEMENT','A STRESS','B STRESS'],[
+ (str(size)+' mm',*[f'{item["work_Nmm"]/100:.3f} mm' for item in row],*[f'{item["vm99_MPa"]:.1f} MPa' for item in row])
+ for size in (1.65,1.2,.95)
+ for row in [[json.loads((p/'Checks'/f'hub{q}-base-{size}.json').read_text())for q in 'AB']]], [44,148,268,388,478],24)
+sub(L,516,'Both support assumptions favour the clamp')
+block(L,537,B,'At the finest mesh the clamp reduces equivalent movement by 86.4%. The mesh still affects the local peak stress, especially near the roots of the channels. Neither model establishes a failure load or a safety factor. The independent model uses E = 68.9 GPa and Poisson’s ratio 0.33.',9.8,13.7,maxrows=4)
+sub(L,614,'Where to measure on the prototype')
+block(L,635,B,'Support the frame at its normal mounting points. With the drives isolated, use a dial indicator to compare the hub and the end of each arm. Increase load gradually within verified component limits. Repeat after unloading. Check for residual movement and witness marks shifting at the joints.',9.75,13.5,maxrows=4)
+box(L,702,B,76,ochre)
+text(L+12,723,'The material matters',10.7,True,red)
+block(L+12,743,B-24,'The new hub and hardware add about 132 g. The simulations assume aluminium. A printed hub would need separate tests for layer strength, clamp relaxation and creep at temperature.',9.55,13,red,3)
+c.showPage()
+header(11,'PRINT LOADS','What a large print adds','Gravity estimates for a 250 × 250 × 200 mm example envelope. The 256 CAD bodies give about 3.22 kg carried by the joints and 3.81 kg moving in total, before the print. Weigh the actual build.')
+table(135,['CENTRED PETG PRINT','PRINT MASS','MOVING TOTAL','LEVEL *','30° TILT *'],[
+('Empty bed','0 kg','3.81 kg','14.5 N','19.2 N'),
+('125 × 100 × 80 at 25%','0.39 kg','4.21 kg','16.3 N','21.6 N'),
+('Full envelope at 25%','4.39 kg','8.20 kg','34.3 N','48.8 N'),
+('Full envelope, solid','15.88 kg','19.69 kg','86.0 N','134.2 N')],[44,214,313,424,494],26)
+block(L,285,B,'* Largest reaction magnitude at one support, across headings in 1° steps. The calculation uses ideal joints and free sliding, with 1.27 g/cm³ PETG, 1.6 mm walls and 1 mm top and bottom skins on the 25% examples. The actual part and slicer determine the mass.',9.7,13.7,maxrows=4)
+sub(L,362,'Use the forces as a scale for comparison')
+block(L,384,B,'The rear support carries the largest resultant in these examples. The 48 and 134 N cases are round test values applied to the bench. A support reaction is different from the internal load at the hub. A solid fill of the whole box is a theoretical bound for that material and volume.',9.8,13.7,maxrows=4)
+image(views/'Onshape Stress B48.jpg',L,449,B,238,k)
+box(L,704,B,80,ochre)
+text(L+12,725,'Check retention as well as stiffness',10.8,True,red)
+block(L+12,745,B-24,'At 30° the full 25% example can pull up at one support by about 5 N. The solid example reaches 23 N of uplift. Verify the complete captive joint and bed mounting before attempting large tilts.',9.6,13.2,red,3)
+c.showPage()

@@ -1,0 +1,18 @@
+from base import *
+from PIL import ImageDraw
+exec('def panel('+Path('side4/final.py').read_text().split("def panel(")[1].split("label(40,15")[0])
+exec("def frame("+open('side4/final.py').read().split('def frame(')[1].split('frame(0,')[0])
+label(40,15,'Right cooler camera    /    Two mounting positions',44,True)
+label(42,85,'Same lens setting in both columns    •    4.35 mm    /    3° down    /    Head at X125 Y125    /    CPAP motion model',25)
+ray.init(np.array([125,125]))
+a=eye(21,362,-203,-134,3,4.35);b=eye(25,353,-203.5,-132,3,4.35)
+frame(0,'Inset    /    Previous position',a)
+frame(1,'Forward    /    More room above the nozzle',b)
+exec("exec(Path("+open('snug/views.py').read().split('exec(Path(')[1].split('ray.render(eyeG')[0].strip())
+a=eye(21,362,-203,-134,3,4.35);b=eye(25,353,-203.5,-132,3,4.35)
+frame(2,'Inset    /    Centred 120 × 120 × 100 mm print',a)
+frame(3,'Forward    /    Same print',b)
+label(42,1306,'Forward moves the lens 9 mm toward the front, 4 mm outward and 0.5 mm lower. The cooler covers more of the left edge.',24)
+label(42,1347,'Simulated images. The lens, head geometry and real travel limits need a physical check.',22)
+im.save(out/'Comparison.jpg',quality=96,subsampling=0)
+im.thumbnail((1010,820));im.save('tune/compare.jpg',quality=93)

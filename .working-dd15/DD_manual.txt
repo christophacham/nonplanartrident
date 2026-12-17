@@ -1,0 +1,1237 @@
+DOWNDRAFT ASSEMBLY
+   We build space shuttles with gardening tools
+so anyone can have a space shuttle of their own.
+                             VERSION 2026-08-15
+INTRODUCTION                                                                                               VORONDESIGN.COM
+
+
+
+
+               Before you begin on your journey, a word of caution:
+
+
+               You are about to assemble a robot in the comfort of your own home. This machine
+               can maim, burn, and electrocute you if you are not careful. Please do not become
+               the ﬁrst VORON fatality. There is no special Reddit ﬂair for that.
+
+
+               Please read the entire manual before you start assembly. As you begin wrenching,
+               please check our Discord channels for any tips and questions that may halt your progress.
+
+
+
+               Most of all, good luck!
+
+               THE VORON TEAM
+
+
+
+
+2                                                                                                                            2
+TABLE OF CONTENTS                                                             VORONDESIGN.COM
+
+
+
+
+                    Introduction         04   Hotend Mount               26
+
+                    Hardware Reference   07   Extruder Mounting          29
+
+                    Overview             10   Toolhead Mounting          30
+
+                    Toolhead Assembly    13   Toolhead Optional Mounts   32
+
+                    Front Mount          14   Cable Chain                33
+
+                    Hotend Fan           15   PCB + PUG Umbilical        40
+
+                    LED’s                17
+
+                    Part Cooling Fans    21
+
+
+
+
+3                                                                                               3
+INTRODUCTION                                                                                                               VORONDESIGN.COM
+
+
+               PART PRINTING GUIDELINES
+               The VORON Team has provided the following print guidelines to follow for the best chance at success with
+               your parts. There are often questions about substituting materials or changing printing standards, but we
+               recommend that you follow these:
+
+
+
+               3D PRINTING PROCESS                                       INFILL TYPE
+               Fused Deposition Modeling (FDM)                           Grid, Gyroid, Honeycomb, Triangle or Cubic
+
+               MATERIAL                                                  INFILL PERCENTAGE
+               ABS or ASA                                                Recommended: 40%
+
+
+               LAYER HEIGHT                                              WALL COUNT
+               Recommended: 0.2mm                                        Recommended: 4
+
+               EXTRUSION WIDTH                                           SOLID TOP/BOTTOM LAYERS
+               Recommended: Forced 0.4mm                                 Recommended: 5
+
+
+               SLICING METHOD
+               Recommended: Classic
+
+
+
+
+4                                                                                                                                            4
+INTRODUCTION                                                                                                                                                 VORONDESIGN.COM
+
+
+               FILE NAMING
+               By this time you should have already downloaded our STL ﬁles from the VORON GitHub. You might have noticed that we
+               have used a unique naming convention for the ﬁles. This is how to use them.
+
+               PRIMARY COLOR                  ACCENT COLOR                      CLEAR/TRANSPARENT               OPAQUE/SOLID                        QUANTITY REQUIRED
+
+
+               Example z_joint_lower_x4.stl   Example [a]_tensioner_left.stl    Example [c]_led_diffuser.stl    Example [o]_led_diffuser_mask.stl   Example din_frame_mount_x4.stl
+               These ﬁles will have nothing We have added “[a]” to the          We have added “[c]” to the      We have added “[o]” to the          If any ﬁle ends with “_x#”,
+               at the start of the ﬁlename. front of any STL ﬁle that is        front of any STL ﬁle that is    front of any STL ﬁle that is        that is telling you the
+                                            intended to be printed with         intended to be printed with     intended to be printed with         quantity of that part required
+                                              accent color.                     clear or transparent ﬁlament    an opaque ﬁlament (blocks           to build the machine.
+                                                                                                                light, dark colours and
+                                                                                (cloudy is better than clear;
+                                                                                                                blacks).
+                                                                                white or light grey may also
+                                                                                work in a pinch).
+
+               HOW TO GET HELP
+               If you need assistance with your build, we’re here to help. Head on over to our Discord
+               group and post your questions. This is our primary medium to help VORON Users and we
+               have a great community that can help you out if you get stuck.
+
+
+
+
+                                                                           https://discord.gg/voron
+
+
+
+
+                                                                           https://forum.vorondesign.com
+
+
+
+
+5                                                                                                                                                                                    5
+INTRODUCTION                                                                                                           VORONDESIGN.COM
+
+
+               REPORTING ISSUES
+               Should you ﬁnd an issue in the documentation or have a suggestion for an improvement please
+               consider opening an issue on GitHub (https://github.com/VoronDesign/Downdraft/issues).
+               When raising an issue please include the relevant page numbers and a short description; annotated
+               screenshots are also very welcome. We periodically update the manual based on the feedback we get.
+
+
+
+               THIS IS JUST A REFERENCE
+               This manual is designed to be a simple reference manual. Building a VORON can be a complex
+               endeavour and for that reason we recommend downloading the CAD ﬁles off our Github repository if
+               there are sections you need clariﬁcation on. It can sometimes be easier to follow along when you have
+               the whole assembly in front of you.
+
+
+
+
+                                                                    https://github.com/vorondesign
+
+
+
+
+                                                                    https://docs.vorondesign.com
+
+
+
+
+6                                                                                                                                        6
+HARDWARE REFERENCE                                                                                 VORONDESIGN.COM
+
+
+                     BUTTON HEAD CAP SCREW (BHCS)                       SOCKET HEAD CAP SCREW (SHCS)
+                     Metric fastener with a domed shape                 Metric fastener with a cylindrical head
+                     head and hex drive. Most commonly                  and hex drive. The most common
+                     found in locations where M5 fasteners              fastener used on the VORON.
+                     are used.
+                                                                        ISO 4762
+                     ISO 7380-1
+
+
+
+
+                     FLAT HEAD COUNTERSUNK SCREW (FHCS)                 M3 SQUARE NUT
+                     Metric fastener with a cone shaped head and        Nut that is used where parts need to be
+                     a ﬂat top.                                         tightly held together, often where heatset
+                                                                        inserts would not be suitable.
+                     ISO 10642
+                                                                        DIN 562
+
+
+                     HEATSET INSERT
+                     Use a soldering iron to heat the M3 insert and
+                     melt it into the plastic as it's pressed in. As
+                     the plastic cools, it holds on to the knurls and
+                     ridges, giving excellent resistance to both
+                     torque and pull-out.
+
+
+
+
+7                                                                                                                    7
+HARDWARE REFERENCE                                         VORONDESIGN.COM
+
+      BALL-END DRIVER
+      Some parts of this design require the use of a
+      ball-end hex driver for assembly. We recommend
+      you get 2.0 mm, 2.5 mm, and 3.0 mm ones.
+
+
+
+
+      2.5MM HEX DRIVER
+      The 2.5mm hex driver will see a lot of use in this
+      build. A quality driver is strongly recommended.
+      Refer to the sourcing guide for suggestions.
+
+
+
+
+      ADDITIONAL TOOLS
+      We provide additional tool recommendations in
+      our sourcing guide. Visit
+      https://vorondesign.com/sourcing_guide and
+      switch to the “VORON Tools” tab at the bottom of
+      the page.
+
+
+
+
+8                                                                            8
+                                          VORONDESIGN.COM
+
+
+
+
+    This page intentionally left blank.
+
+
+
+
+9                                                           9
+OVERVIEW                                                                            VORONDESIGN.COM
+
+
+
+
+           DOWNDRAFT
+           DownDraft is a modular, general-purpose toolhead system for Voron Trident, V2, Legacy, and
+           Switchwire printers. It is designed to give builders more ﬂexibility in component choice,
+           cleaner cable routing, and easier long-term maintenance.
+
+
+           The system is available in two main variants: one for 4010 part cooling fans and one for
+           5015 part cooling fans. Both versions support 36 mm toolhead PCB boards, with support for
+           StealthBurner-style boards where possible. The modular mounting system allows users to
+           choose their preferred hotend, extruder, and cooling setup without changing the core
+           toolhead structure. Adjustable hotend fan positions also make it easier to align airﬂow with
+           different heatsink heights.
+
+
+           DownDraft includes an integrated LED light harness, built-in strain relief, and support for
+           both umbilical and cable chain wiring. The design also keeps serviceability in mind, with
+           better access to common maintenance areas so the toolhead can be inspected, cleared, and
+           repaired with less disassembly.
+
+
+
+
+10                                                                                                        10
+OVERVIEW                                                                                VORONDESIGN.COM
+
+
+
+
+                                                                         PCB Mount and Strain Relief
+                                     Extruder
+
+
+
+
+                                                Hotend Assembly
+
+           Left Duct
+
+
+
+
+                                                            Right Duct
+
+
+
+
+                       Front Mount
+
+
+
+
+11                                                                                                        11
+OVERVIEW                                 VORONDESIGN.COM
+
+
+
+
+           4010 VERSION
+
+
+                          5015 VERSION
+
+
+
+12                                                         12
+                                                                                              VORONDESIGN.COM
+
+
+
+
+     TOOLHEAD ASSEMBLY
+     The following pages include separate instructions for the 4010 and 5015 versions.
+     Follow only the steps for the version you are building, then continue with the shared
+     assembly steps when noted.
+
+
+     The front mount holds the 2510 hotend fan and LEDs, while the side fans provide
+     part cooling in either the 4010 or 5015 conﬁguration. The hotend block supports a
+     range of common hotends and ties into the modular mounting system, allowing
+     different extruder options to be used without changing the core toolhead structure.
+
+
+     PRINTER CONFIGURATION LIMITATIONS
+     There are some printer conﬁgurations that may need further consideration when
+     using this toolhead:
+
+
+        ●     The dual 5015 toolhead may incur a small loss of X travel depending on the
+              width of the front idlers
+        ●     Dual board Stealthburner toolhead PCB's with an X cable chain are not
+              supported using this toolhead
+        ●     A v2.4 printer with an X cable chain, a toolhead PCB and the Z chain above
+              the rear extrusion, may have some Y travel interference to the rear of the
+              printer. Homing Y to the left of the Z chain location should resolve Y homing
+              issues. Moving the Z chain to below the rear extrusion with a modiﬁcation
+              should also resolve any Y issues to the rear
+
+
+
+
+13                                                                                                              13
+FRONT MOUNT                                                                                                  VORONDESIGN.COM
+
+
+
+
+                                           FRONT
+        M3 Heatset Insert                  Install four heatset inserts into the front
+                                           mount: two in the lower side holes and
+                                           two in the top holes.                         M3 Heatset Insert
+
+
+
+
+                                           HEATSET INSERTS
+                                           This design uses heatset inserts
+                                           throughout the assembly. Make sure
+                                           you are using the correct inserts
+                                           before starting. Refer to the hardware
+                                           reference for a close-up photo and
+                                           the BOM for dimensions.
+
+                                           If you have not used heatset inserts
+                                           before, we recommend reviewing the
+                                           linked guide ﬁrst.
+
+
+
+
+                            4010 VERSION                                                               5015 VERSION
+
+
+
+
+                                           https://voron.link/m5ybt4d
+
+
+
+
+14                                                                                                                             14
+HOTEND FAN - 4010 VERSION                                                                                        VORONDESIGN.COM
+
+
+
+
+                                                                                             Note: Ducts are not installed yet.
+                                                                                             This visual shows the printed
+                                                                                             features that hold the 2510 axial
+                                                                                             fan in place.
+
+
+              2510 Axial Fan
+
+
+
+
+                                      HOTEND FAN
+                                      Insert the 2510 axial fan into the rear of the front
+                                      mount. The fan will be held in place later by the
+                                      left and right fan mounts.
+                       4010 VERSION
+                                      Check the fan orientation before installing it.
+                                      Position the fan cable so it can route through the
+                                      cable duct on either the left or right fan mount.
+
+
+
+
+15                                                                                                                                 15
+HOTEND FAN - 5015 VERSION                                                                                                         VORONDESIGN.COM
+
+
+                                      HOTEND FAN + PRINTED SPACER
+                                      For the 5015 version, the hotend fan is screwed   Note: Some 2510 axial fans, including the
+                                      directly into the front mount. An optional        common Delta version, have smaller screw
+                                      printed spacer can be used to concentrate         holes. For these fans, you may install M2.5
+                                      airﬂow toward the hotend. Use M3x20 BHCS if       heatset inserts and secure the fan to the front
+                                      installing the printed spacer. Use M3x16 BHCS     part with M2.5 screws.
+                                      if installing the fan without the spacer.
+
+
+                                      Check the fan orientation before installing it,
+                                      then route the fan cable through the cable duct
+                                      on either the left or right fan mount.
+
+
+
+
+                                2510 Axial Fan
+                                                                                                                                      2510 Axial Fan
+
+                                             Printed Spacer
+
+
+
+
+         5015 VERSION
+                                                                                                                 M3x16 BHCS
+                            M3x20 BHCS
+
+
+
+
+16                                                                                                                                                     16
+LEDS                                                                                                                                   VORONDESIGN.COM
+
+                                                                                    LOGO LED
+                                                                                     Index=1
+       To Controller Board
+                                                                                           GND
+
+                                                                                                                            Cut to required length
+                                                                             DOUT                                          3x 0.16mm² (AWG26-30)
+               DIN                                                                                      DIN
+                             LED WIRING
+                             Wire the LEDs in series,
+                             connecting the DOUT pad                                        5V
+       GND              5V
+                             from one LED to the DIN pad
+                             on the next LED.
+
+
+
+
+                                                                                                                                                     To Controller Board
+                                                                                                                                               –
+              DOUT
+                             Follow the wiring path shown
+                             on the right. The logo LED is              70mm
+               DIN           ﬁrst in the chain, followed by      3x 0.16mm² (AWG26-30)
+                                                                                                                                               +
+                             the right toolhead LED, then
+                             the left toolhead LED.
+       GND              5V
+
+
+                                                                                           12mm
+              DOUT                                                     3x 0.16mm² (AWG26-30)H
+
+                                                                       5V                                     5V
+
+               DIN
+                                                                 DIN                DOUT          DIN               DOUT
+
+
+       GND              5V
+                                                                       GND                                    GND
+
+
+
+              DOUT                                            TOOLHEAD LED RIGHT                  TOOLHEAD LED LEFT
+                                                                   Index=2                             Index=3
+
+
+
+17                                                                                                                                                                         17
+LEDS                                             VORONDESIGN.COM
+
+
+
+
+       LOGO LED
+                            TOOLHEAD LED RIGHT
+
+
+                  TOOLHEAD LED LEFT
+
+
+
+
+18                                                                 18
+LEDS                                                                                                 VORONDESIGN.COM
+
+
+                                                            DIFFUSER INSERTION
+                                                            Insert the diffuser and mask,
+                                                            then slide both parts forward
+                                                            until they are fully seated.
+
+
+
+
+       LED DIFFUSER AND MASK
+       Print the diffuser (highlighted) in
+       translucent ﬁlament to help
+       spread the light evenly.
+
+
+       Print the mask in opaque
+       ﬁlament to block light bleed and
+       keep the logo edges crisp.            4010 VERSION                                   5015 VERSION
+
+
+
+
+19                                                                                                                     19
+LEDS                                                    VORONDESIGN.COM
+
+
+
+
+                       LEDS INSERTION
+                       Install the wired LEDs and
+                       carriers, then route the wires
+                       through the wire channels.
+
+
+
+
+                                                             To Controller Board
+
+
+
+
+        SIMILAR FOR
+       BOTH VERSIONS
+
+
+
+
+20                                                                                 20
+PART COOLING FANS - 4010 VERSION                                                                 VORONDESIGN.COM
+
+
+
+
+                                                                             4010 VERSION
+
+
+
+
+                                   4010 FAN DUCTS
+                                   Install the 4010 fan into the fan duct,
+                                   then route the fan cable through the
+                                   cable channel.                                           M3x6 BHCS
+
+                                   Secure the duct assembly to the front
+                                   assembly with one M3x6 BHCS.
+
+
+
+
+21                                                                                                                 21
+PART COOLING FANS - 4010 VERSION                                                                                        VORONDESIGN.COM
+
+
+
+
+                                                                                                         4010 VERSION
+
+
+
+
+                                                                                             M3x6 BHCS
+
+
+
+
+        4010 FAN LEFT DUCT
+        Insert the 4010 fan into the left duct, then route    Secure the duct assembly to the front
+        the fan cable through the cable channel.              assembly with one M3x6 BHCS.
+
+
+        For the left fan, you may need to remove the cable    Optional: insert zip ties through the
+                                                              holes on the inside rear of the fan
+        from the retainer on the fan body. Take care not to
+                                                              mounts for additional cable
+        pull the wires from the fan PCB.
+                                                              management.
+
+
+
+
+22                                                                                                                                        22
+PART COOLING FANS - 5015 VERSION                                                          VORONDESIGN.COM
+
+
+
+
+                                   5015 FAN RIGHT DUCT
+                                   Install 5015_Fan_Spring_x2 inside
+                                   the right duct, then insert the 5015
+                                   fan. Route the fan cable through the
+                                   cable channel.
+
+
+                                   Secure the duct assembly to the front
+                                   assembly with one M3x6 BHCS.
+
+
+
+
+                                   Note: Do not install the
+                                   5015_Fan_Spring parts when
+                                   using slightly oversized 5015 fans,
+                                   such as Berserker Vindrs. There is
+                                   not enough clearance for the
+                                   springs with these fans.
+
+
+                                                                           5015 VERSION
+                                                                                             M3x6 BHCS
+
+
+
+
+23                                                                                                          23
+PART COOLING FANS - 5015 VERSION                                                                                          VORONDESIGN.COM
+
+
+
+
+                              5015 FAN LEFT DUCT                                               5015 VERSION
+                              Insert the 5015 fan into the left duct, then route
+                              the fan cable through the cable channel.
+
+
+                              For the left fan, you may need to remove the cable
+                              from the retainer on the fan body. Take care not to   Note: Do not install the 5015_Fan_Spring parts
+                              pull the wires from the fan PCB.                      when using slightly oversized 5215 fans, such
+                                                                                    as Berserker Vindrs. There is not enough
+                              Viewed from the rear, install 5015_Fan_Spring_x2      clearance for the springs with these fans.
+                              inside the front assembly.
+
+
+
+
+24                                                                                                                                          24
+TOOLHEAD ASSEMBLY - 5015 VERSION                                                                VORONDESIGN.COM
+
+
+
+
+                                         5015 FAN LEFT DUCT
+                                         Secure the duct assembly to the front
+                                         assembly with one M3x6 BHCS.
+
+                                         Optional: insert zip ties through the
+                                         holes on the inside rear of the fan
+                                         mounts for additional cable
+                                         management.
+
+
+
+
+                                   M3x6 BHCS
+
+
+
+
+                                                                                 5015 VERSION
+
+
+
+
+25                                                                                                                25
+HOTEND MOUNT                                                                           VORONDESIGN.COM
+
+
+
+
+                                 NON-ORBITER V2 MOUNTING
+        M3 Heatset Insert        For extruders that do not use the Orbiter v2
+                                 mounting pattern, install four heatset inserts into
+                                 the hotend/extruder mount from below.
+
+                                 Then, install two heatset inserts into the
+                                 Alternative_Extruder_Spacer.
+
+
+
+
+                 HOTEND MOUNT
+
+
+
+
+                                   ALTERNATE
+                                EXTRUDER SPACER
+
+
+
+
+26                                                                                                       26
+HOTEND MOUNT                                                               VORONDESIGN.COM
+
+                                               M3x8 SHCS
+
+
+
+
+                                                             M3x6 BHCS
+
+
+
+
+       HOTEND
+       Attach the hotend to the hotend
+       mount using four M3x8 SHCS or
+       M2.5x8 SHCS, depending on your
+       hotend. Position the hotend so the
+       cables face the rear of the toolhead.
+
+
+       Optional: add zip ties to the rear of
+       the hotend mount to help retain the
+       hotend wiring.
+
+       Secure the hotend assembly to the
+       front assembly with two M3x6 BHCS.
+
+
+       Route the cables behind the hotend,
+       then up and out the rear of the
+       toolhead. Make sure the cables will
+       not be pinched between the toolhead                  SIMILAR FOR
+       and carriage mount.                                 BOTH VERSIONS
+
+
+
+
+27                                                                                           27
+HOTEND MOUNT                                                               VORONDESIGN.COM
+
+
+
+
+     PTFE STICKOUT
+     Install the 4 mm OD x 2 mm ID PTFE tube            4 OD x 2 ID PTFE
+     so it extends above the toolhead far
+     enough to seal against the extruder.
+
+
+     The required stickout will vary depending
+                                                                                   Stickout
+     on your hotend and extruder combination.
+
+
+     Optional: Lightly chamfer the inside edge
+     of the PTFE tube entry with a drill bit to
+     make ﬁlament insertion easier.
+
+
+
+
+                                                   SIMILAR FOR
+                                                  BOTH VERSIONS
+
+
+
+
+28                                                                                            28
+EXTRUDER MOUNTING                                                                         VORONDESIGN.COM
+
+
+
+
+     ORBITER V2 MOUNTING
+     Extruders that use the Orbiter v2 mounting             M3 BHCS
+     pattern attach directly to the hotend mount.
+                                                      M3 Square Nut
+     Insert one M3 square nut into the slot
+     (circled), then secure that side of the
+     extruder with an M3 screw. Repeat for the
+     other side.                                                      NON-ORBITER V2 MOUNTING
+                                                                      For extruders that do not use the Orbiter v2
+     EXTRUDER MOUNTING SCREWS                                         mounting pattern, ﬁrst attach the
+     The required screw length depends on the                         Alternative_Extruder_Spacer to the
+     extruder being used.                                             toolhead using four M3x8 BHCS.
+
+                                                                      The extruder can then be mounted to the
+     Choose M3 screws long enough to fully
+                                                                      Alternative_Extruder_Spacer.
+     engage the M3 square nuts, but not so long
+     that they protrude through the bottom of
+                                                                      Note: For extruders that use the LGX Lite
+     the hotend mount.                                                mounting pattern, attach the extruder to the
+                                                                      Alternative_Extruder_Spacer before
+     Note: M3 square nuts are used to secure the                      installing that assembly onto the toolhead.
+     extruder because they can be tightened
+     with more torque than heatset inserts. This
+     helps reduce toolhead “nod” caused by
+     extruder forces.                                SIMILAR FOR
+                                                    BOTH VERSIONS
+
+
+
+
+29                                                                                                                   29
+TOOLHEAD MOUNTING                                                                               VORONDESIGN.COM
+
+
+
+
+                                                                         SIMILAR FOR
+     TOOLHEAD MOUNTING SCREWS                                           BOTH VERSIONS
+     Insert the two lower M3x35 SHCS
+     from the front. The screws should
+     protrude about 5 mm from the rear
+     of the toolhead.
+
+
+     Insert the two upper M3x25 SHCS                       M3x25 SHCS
+     from the front. These screws need to
+     pass by the 5015 fans. If there is not
+     enough clearance to slide the upper
+                                                                                        5mm
+     screws past the fans, loosen the lower
+     side screws on the toolhead (circled).
+     Push the mounting screws past the
+     fans, then re-tighten the side screws.
+
+
+
+
+                                              M3x35 SHCS
+                                                                                          5mm
+
+
+
+
+30                                                                                                                30
+TOOLHEAD MOUNTING                                                                        VORONDESIGN.COM
+
+
+
+
+                                                       TOOLHEAD MOUNTING
+                                                       The toolhead is secured to the carriage
+                                                       using the four mounting screws inserted
+                                                       from the front (see previous page).
+
+                                                       Make sure the toolhead is seated ﬂat
+                                                       against the carriage before tightening
+                                                       the screws in an X pattern.
+
+
+
+
+       MOUNTING COMPATIBILITY
+       Downdraft uses the CW2 toolhead mounting
+       pattern. This allows the assembled toolhead
+       to mount directly to a standard CW2 carriage,
+       as well as Tap and other CNC carriage mounts
+       designed for StealthBurner compatibility.
+
+
+
+
+31                                                                                                         31
+TOOLHEAD OPTIONAL MOUNTS                                                                 VORONDESIGN.COM
+
+
+
+
+     TOOLHEAD MOUNTS                                                          M3 SQUARE NUTS
+     Several mounts are available for attaching hardware                      To attach hardware, M3 square
+     to the rear of the toolhead. These parts can be found                    nuts are used in the rear slots of
+     in the toolhead parts directories.                                       the hotend mount as shown.
+
+     Available mount options include:                                         Some mounts use only one side,
+        ●    Cable chain mounts                                               while others use both sides.
+        ●    Various toolhead PCB mounts                                      Keep the toolhead level during
+        ●    Generic ADXL board mount                                         installs so the M3 square nuts
+        ●    PUG umbilical mount                                              do not slip out.
+
+
+     NOTE: Some of these provided mount options are
+                                                             M3 Square Nut
+     extruder speciﬁc and may not ﬁt if a spacer is
+     placed between the toolhead and the extruder, e.g.
+     a ﬁlament cutter
+
+
+     We have included two examples:
+        ●    A cable chain option if your toolhead wiring
+             will be routed through a cable chain, either
+             without a toolhead PCB or with a standard
+             non-CANBUS breakout PCB.
+        ●    A PCB + PUG umbilical option if your build
+             uses a toolhead PCB with a CANBUS
+             umbilical and PUG strain relief.                   SIMILAR FOR
+                                                              BOTH VERSIONS
+     The examples show the build steps for two common
+     setups. Your exact steps may vary based on your
+     component choices.
+
+
+32                                                                                                                 32
+                                                                                 VORONDESIGN.COM
+
+
+
+
+     CABLE CHAIN OPTION
+     This section covers the cable chain wiring option for builds not using a
+     PCB, or using a standard non-CANBUS breakout toolhead PCB. In this
+     setup, the toolhead wiring is routed through a cable chain secured to the
+     toolhead with a printed mount.
+
+
+
+
+33                                                                                                 33
+TOOLHEAD MOUNTS: CABLE CHAIN                                                      VORONDESIGN.COM
+
+
+
+
+                                                          M3 Heatset Insert
+
+
+
+
+             M3 Heatset Insert
+
+
+
+                        FRONT
+                        Add 4 heatset inserts to the             TOP
+                        front of the cable chain mount.
+                                                                 Add 3 heatset inserts to the
+                                                                 top of the cable chain mount.
+
+
+
+
+34                                                                                                  34
+TOOLHEAD MOUNTS: CABLE CHAIN                                                              VORONDESIGN.COM
+
+
+
+
+                CABLE CHAIN MOUNT
+                The cable chain mount uses only the right
+                side of M3 square nuts.
+
+                Secure the mount to the toolhead using
+                an M3x8mm BHCS screw in the lower
+                hole on the right side at the rear of the
+                toolhead into the M3 Square nuts. Then      M3 Square Nuts
+                use an M3x16mm BHCS screw in the                             M3x16 BHCS
+                upper hole.
+
+                                                                             M3x8 BHCS
+
+
+
+
+35                                                                                                          35
+TOOLHEAD MOUNTS: CABLE CHAIN                                                       VORONDESIGN.COM
+
+
+
+                                                         Cable Chain
+
+
+
+
+                                                                       M3x6 FHCS
+
+
+           CABLE CHAIN
+           Secure the cable chain with M3x6 FHCS.
+           Some cable chains use two screws, others
+           use three screws.
+
+
+           For a proper cable chain bend, use the ﬁxed
+           end link at the toolhead side, and use the
+           unﬁxed end link opposite the toolhead.
+
+
+
+
+36                                                                                                   36
+TOOLHEAD MOUNTS: CABLE CHAIN                                                VORONDESIGN.COM
+
+
+
+
+                                                              4mm Spacers
+
+
+
+
+                      PCB SPACERS
+                      Line up the two spacers behind the PCB.
+                      These provide clearance for the
+                      components on the toolhead PCB.
+
+
+                      Skip this step if you are not using a
+                      toolhead PCB.
+
+
+
+
+37                                                                                            37
+TOOLHEAD MOUNTS: CABLE CHAIN                                        VORONDESIGN.COM
+
+
+
+
+                                                     TOOLHEAD PCB
+
+
+
+
+                      MOUNTING THE TOOLHEAD BOARD
+                      Align the PCB and spacers with the
+                      mounting holes on the PCB mount.
+
+
+                      Skip this step if you are not using a
+                      toolhead PCB.
+
+
+
+
+38                                                                                    38
+TOOLHEAD MOUNTS: CABLE CHAIN                                               VORONDESIGN.COM
+
+
+
+
+                                                              M3x10 BHCS
+
+
+
+                      MOUNTING THE TOOLHEAD BOARD
+                      Secure the board with two M3x10 BHCS.
+
+                      Skip this step if you are not using a
+                      toolhead PCB.
+
+
+
+
+39                                                                                           39
+                                                                                                                       VORONDESIGN.COM
+
+
+
+
+     PCB + PUG UMBILICAL OPTION
+     This section covers the umbilical wiring option using a toolhead PCB
+     and PUG strain relief system*. The PUG captures and supports the
+     CANBUS wire before it enters the toolhead, helping reduce
+     movement at the connector and keeping the cable path controlled.
+     This setup is intended for cleaner umbilical routing while still
+     keeping the PCB, wiring, and common service areas accessible.
+
+
+
+
+     * PUG (Parametric umbilical gland) by fbeauKmi (www.printables.com/model/378567-pug-parametric-umbilical-gland)
+
+40                                                                                                                                       40
+TOOLHEAD MOUNTS: PCB + PUG UMBILICAL                                                                         VORONDESIGN.COM
+
+
+
+
+                                                                                      M3 Heatset Insert
+        M3 Heatset Insert
+
+
+            BACK                                                                                     LEFT
+            Add 4 heatset inserts to the                                                             Add 3 heatset inserts to the
+            back of the PUG/chain mount.                                                             left of the PUG/chain mount.
+
+
+
+
+                                                                  M3 Heatset Insert
+                                  FRONT
+                                  Add 2 heatset inserts to the
+                                  front of the PUG/chain mount.
+
+
+
+
+41                                                                                                                                  41
+TOOLHEAD MOUNTS: PCB + PUG UMBILICAL                                                   VORONDESIGN.COM
+
+
+
+
+        PCB + PUG UMBILICAL MOUNT
+        The PCB + PUG umbilical mount uses
+        M3 square nuts on both sides of the
+        hotend mount.
+
+
+        Secure the toolhead PCB mount to the rear
+        of the toolhead using two M3x8 BHCS in
+        the lower left and right mounting holes.                    M3x16 BHCS
+        These fasten into the M3 square nuts
+        mentioned earlier.
+
+        Then secure the upper mounting holes with
+        two M3x16 BHCS to M3 square nuts.
+                                                                           M3x8 BHCS
+                                                    M3 Square Nut
+
+
+
+
+42                                                                                                       42
+TOOLHEAD MOUNTS: PCB + PUG UMBILICAL                                                                      VORONDESIGN.COM
+
+
+
+
+                                                                                                               M3x12 BHCS
+
+
+
+
+                                                                                                            M3x8 BHCS
+
+
+
+
+      PUG MOUNT                                       PUG CLAMP
+      Place the CANBUS wire between the two halves    Install the clamp over the PUG and secure it with
+      of the PUG, then seat the assembled PUG into    one M3x8 BHCS and one M3x12 BHCS.
+      the mount. The grooves on the PUG should rest
+      inside the mount.
+
+
+
+
+43                                                                                                                          43
+TOOLHEAD MOUNTS: PCB + PUG UMBILICAL                                                                           VORONDESIGN.COM
+
+
+
+
+                                                                                                               M3x10 BHCS
+
+
+
+
+      PCB SPACERS                                             MOUNTING THE TOOLHEAD BOARD
+      Line up the two spacers behind the PCB. These provide   Align the PCB and spacers with the mounting holes on the
+      clearance for the components on the toolhead PCB.       PCB mount, then secure the board with two M3x10 BHCS.
+
+
+
+
+44                                                                                                                               44
+DownDraft                                                                                                                            VORONDESIGN.COM
+
+
+
+            HOW TO GET HELP
+            If you need assistance with your build, we’re here to help. Head on over to our Discord group and post your questions. This is our
+            primary medium to help VORON Users and we have a great community that can help you out if you get stuck. Alternatively, you
+            can use our subreddit.
+
+
+
+
+                                                                 https://discord.gg/voron
+
+
+
+                                                                 https://www.reddit.com/r/VORONDesign
+
+
+
+            REPORTING ISSUES
+            Should you ﬁnd an issue in this document or have a suggestion for an improvement please consider opening an issue on
+            GitHub (https://github.com/VoronDesign/Downdraft/issues).
+
+            When raising an issue please include the relevant page numbers and a short description; annotated screenshots are also
+            very welcome.
+
+            We periodically update the manual based on the feedback we get.
+
+
+
+
+45                                                                                                                                                     45
+                                           VORONDESIGN.COM
+
+
+
+
+     This page intentionally left blank.
+
+
+
+
+46                                                           46
+Website           GitHub                   Docs                   Discord
+vorondesign.com   github.com/vorondesign   docs.vorondesign.com   discord.gg/voron
+   We build space shuttles with gardening tools
+so anyone can have a space shuttle of their own.
+

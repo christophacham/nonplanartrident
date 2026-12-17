@@ -1,0 +1,8 @@
+src=open('show.py').read().split("if __name__")[0].replace("open('mr.pkl'","open('snap/mr.pkl'").replace("else colors[i]","else colors[i] if i<7 else 'DF1726'")
+exec(src)
+m=g()
+render(m,[.72,-.91,1.18],[-147,220,-59],509,(1696,1100),'snap/Installed',2)
+render(m,[.14,-.47,1.18],[-269,276,-49],242,(1380,1030),'snap/Clipped',2)
+render(m,[-.81,-.27,.82],[-293,277,-38],193,(1380,950),'snap/Close',2)
+render(m,[.35,.76,1.25],[-77,302,-42],444,(1240,960),'snap/Rear',2)
+render(m,[.91,.50,.45],[55,193,-22],294,(1080,965),'snap/Spool',2)
