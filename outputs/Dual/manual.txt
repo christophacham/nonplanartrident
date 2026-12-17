@@ -1,0 +1,5059 @@
+                  WWW.SIBOOR.COM
+
+
+
+
+SIBOOR Trident [JUNE] ASSEMBLY
+                    VERSION 2024/12/31
+
+
+                                   1
+INTRODUCTION
+
+
+       Important Note:
+       This assembly manual is exclusively designed for the SIBOOR Trident JUNE kit. For the official
+       VORON Trident assembly manual, please refer to the following link:
+       https://github.com/VoronDesign/Voron-Trident/tree/main/Manual
+
+       Why the Change?
+       The SIBOOR Trident JUNE kit includes numerous modifications and significant electrical
+       adjustments. Simply adding supplementary pages to the existing manual is no longer suffi-
+       cient. You would have to navigate through many pages repeatedly.
+
+       To enhance user experience, SIBOOR has opted to create a new assembly guide from
+       scratch, ensuring it closely matches the Trident JUNE kit. The assembly logic and the presen-
+       tation of most steps in this manual are inspired by the original VORON manual.
+
+       Should you find an issue in the documentation or have a suggestion for an improvement
+       please
+       consider opening an issue on GitHub
+        (https://github.com/Lzhikai/SIBOOR-Voron-Trident-June/issues).
+       When raising an issue please include the relevant page numbers and a short description;
+       annotated
+       screenshots are also very welcome. We periodically update the manual based on the feed-
+
+
+
+
+ 2
+TABLE OF CONTENTS
+
+
+
+
+     Introduction           04    Stealthburner              123
+
+     Hardware               08    Wiring Prep                171
+
+     Frame                  12    Wiring                     190
+
+     CNC AWD Drive-Y Axis   23    12032 _Part_Fans           205
+
+     CNC AWD Drive-X Axis   43    Fume_pack                  210
+
+     Belts                  52    Clickyclacky_door          227
+
+     Z Axis                 63    Panels                     242
+
+     Skirts                 92    Appendix 1-Reinforcement   249
+
+     Printer Bed            109   Appendix 2-Diagonal Rod    251
+
+
+
+
+                                                                   3
+INTRODUCTION                                                                     WWW.SIBOOR.COM
+
+
+     HOW TO GET HELP
+     If you need assistance with your build, we’re here to help. Head on over to our Discord group and post
+     your questions. This is our primary medium to help VORON Users and we have a great community that
+     can help you out if you get stuck.
+
+
+
+
+     Voron Discord：https://discord.gg/voron
+
+     Siboor Discord：https://discord.gg/BMJD4puJf6
+
+
+
+
+ 4
+INTRODUCTION                                                                        WWW.SIBOOR.COM
+
+
+
+
+      Here are some portals for your convenience:
+
+      -VORON Design：www.vorondesign.com
+      -SIBOOR DOCS：https://docs.siboor.com
+      -SIBOOR Trident [JUNE] Github：https://github.com/Lzhikai/SIBOOR-Voron-Trident-June
+
+
+      If you want to learn more about the mods included in this kit:
+
+      -CNC AWD Drive：https://github.com/GKD-Team/Voron-Trident-CNC-Gantry
+      -Cartographer Probe：https://docs.cartographer3d.com
+      -Fume pack V2：https://github.com/Exerqtor/Voron/tree/main/Mods/fume_pack
+      -Clickyclacky door：https://github.com/tanaes/whopping_Voron_mods/tree/main/-
+      clickyclacky_door
+
+      Mods already included in the SIBOOR Trident [JUNE] GitHub are not listed separately.
+
+
+
+
+                                                                                                5
+INTRODUCTION                                                                                              WWW.SIBOOR.COM
+
+
+
+      PART PRINTING GUIDELINES
+
+      The Voron Team has provided the following print guidelines for you to follow in order to have the best chance at
+      success with your parts. There are often questions about substituting materials or changing printing standards, but
+      we recommend you follow these:
+
+
+      3D PRINTING PROCESS                                    INFILL TYPE
+      Fused Deposition Modeling (FDM)                        Grid, Gyroid, Honeycomb, Triangle or Cubic
+
+
+      MATERIAL                                               INFILL PERCENTAGE
+      ABS                                                    Recommended: 40%
+
+
+      LAYER HEIGHT                                           WALL COUNT
+      Recommended: 0.2mm                                     Recommended: 4
+
+
+      EXTRUSION WIDTH                                        SOLID TOP/BOTTOM LAYERS
+      Recommended: Forced 0.4mm                              Recommended: 5
+
+
+
+
+ 6
+INTRODUCTION                                                                                             WWW.SIBOOR.COM
+
+
+    FILE NAMING
+
+    By this time you should have already downloaded our STL files from the Voron GitHub. You
+    might have noticed that we have
+    used a unique naming convention for the files. This is how to use them.
+
+    PRIMARY COLOR                          ACCENT COLOR                              QUANTITY REQUIRED
+
+    Example z_joint_lower_x4.stl           Example [a]_tensioner_left.stl            Example [a]_z_belt_clip_lower_x4.stl
+    These files will have nothing at the   We have added “[a]” to the front of any   If any file ends with “_x#”, that is telling
+    start of the filename.                 STL file that is intended to be printed   you the quantity of that part required to
+                                           with accent color.                        build the machine.
+
+
+
+    *The suffix "by_SIBOOR" on some STL files indicates that these files differ from the original
+    VORON design or the original MOD design and are specifically tailored for the SIBOOR Trident
+    JUNE KIT.
+
+    *The prefix "[Two-color]" indicates that the STL file requires printing with two different colors
+    of ABS filament.
+
+
+
+              In this manual, parts marked with a red star indicate they are ACCENT COLOR.
+
+
+                                                                                                                                    7
+HARDWARE REFERENCE                                                        WWW.SIBOOR.COM
+
+
+
+           BUTTON HEAD CAP BOLT (BHCS)                     SOCKET HEAD CAP BOLT (SHCS)
+           Metric fastener with a domed shape              Metric fastener with a cylindrical head
+           head and hex drive. Most commonly               and hex drive. The most common
+           found in locations where M5 fasteners           fastener used on the Voron.
+           are used.
+
+                                                           HEAT SET INSERT
+           FLAT HEAD COUNTERSUNK BOLT (FHCS)               Heat inserts with a soldering tip so that
+           Metric fastener with a cone shaped head and     they melt the plastic when installed.
+           a flat top.                                     As the plastic cools, it solidifies around
+                                                           the knurls and ridges on the insert for
+                                                           excellent resistance to both torque and
+           HEX NUT                                         pull-out.
+           Hex nuts couple with bolts to create a
+           tight, secure joint. You’ll see these used in
+           both M3 and M5 variants throughout this
+                                                           HAMMERHEAD NUT
+                                                           Nut that can be inserted into the slot of
+           guide.
+                                                           an aluminium profile. Used
+                                                           exclusively for panel mounting, all other
+           POST INSTALL T-SLOT NUT (T-NUT)                 components use T-Slot nuts.
+           Nut that can be inserted into the slot of
+           an aluminium profile. Used in
+           both M3 and M5 variants throughout this         FLANGE NUT
+           guide. Often also called “roll-in t-nut”.       A flange nut is a nut with a wide edge that
+                                                           increases contact area, distributes pressure,
+                                                           and prevents loosening.
+
+
+
+
+ 8
+HARDWARE REFERENCE                                                          WWW.SIBOOR.COM
+
+
+
+
+             F695 BEARING                           695 BEARING
+             A ball bearing with a flange used in   Bearings are used to support and reduce friction
+             various gantry locations.              between rotating parts in mechanical devices.
+
+
+
+                                                    GE5C BEARING
+                                                    A spherical bearing is a mechanical component
+             F623 BEARING
+                                                    enabling rotational movement and load transfer
+             A ball bearing with a flange used .
+                                                    at various angles, comprising a spherical inner
+             Used for drag chain brackets.
+                                                    ring and a tilting outer ring.
+
+
+
+
+             PULLEY                                 IDLER
+             GT2 pulley used on the motion system   GT2 idler used in the motion system of
+             of the Voron.                          the Voron.
+
+
+
+
+                                                    SET SCREW
+             THUMB NUT                              Small headless fastner with an internal
+             Used in the print bed as a spacer.     drive. Used in pulleys and other gears.
+                                                    Also called a grub screw.
+
+
+
+
+                                                                                                       9
+HARDWARE REFERENCE                                 WWW.SIBOOR.COM
+
+
+
+
+                             HEAT SET INSERTS
+                             This design relies heavily on heat
+                             set inserts. Make sure you have the
+                             proper inserts (check the hardware
+                             reference for a close-up picture and
+                             the Sourcing Guide for dimensions).
+
+                             If you’ve never worked with heat set
+                             inserts before we recommend you
+                             watch the linked guide.
+
+                             You can choose to complete all the
+                             heat set inserts at once.
+                             They are located on pages
+           Heat Set Insert   76/93/125/126/199/
+                             203/206/211/212/230
+
+
+
+
+                             https://voron.link/m5ybt4d
+
+
+
+
+ 10
+INTRODUCTION                                       WWW.SIBOOR.COM
+
+
+               BLIND JOINT BASICS
+               Blind Joints provide a cost effective and rigid assembly method
+
+               The head of the BHCS is slid into the channel of another
+               extrusion and securely fastened through a small access
+               hole inthe extrusion.
+
+               If you've never assembled one before we recommend you
+               watch the linked guide.
+
+
+
+
+                                             https://voron.link/onjwmcd
+
+
+
+
+                                                                                 11
+FRAME   WWW.SIBOOR.COM
+
+
+
+
+ 12
+COMPONENT PREP                                                       WWW.SIBOOR.COM
+
+
+
+                                                       SORT EXTRUSIONS
+                                                       Collect your extrusions and sort
+                                                       them by length. We will highlight the
+                                                       extrusions used in each step and label
+                                                       them as shown on this page.
+
+
+
+
+      B Extrusion      A Extrusion      C Extrusion   H Extrusion       D Extrusion        G Extrusion
+
+       500mm        420mm / 470mm    420mm / 470mm     330mm        290mm / 340mm       282mm / 332mm
+
+
+                                                                                                   13
+FRAME                                                                                                     WWW.SIBOOR.COM
+
+      Please find these fixing strips and linear rails, and arrange them together. They will be needed soon.
+
+       300 Model                                             300mm
+       Z-axis
+       Fixed strips
+       ×3PCS                    20mm
+                                                             350mm
+       Y-axis
+       Fixed strips
+       ×2PCS                    20mm
+                                                             350mm
+       X-axis
+       Fixed strips
+       ×1PCS                       25mm
+
+
+
+       350 Model                                             300mm
+       Z-axis
+       Fixed strips
+       ×3PCS                    20mm
+                                                             400mm
+       Y-axis
+       Fixed strips
+       ×2PCS                    20mm
+                                                             400mm
+       X-axis
+       Fixed strips
+       ×1PCS                       25mm
+
+
+
+
+ 14
+FRAME                                                                         WWW.SIBOOR.COM
+
+
+
+
+    PREPARE A EXTRUSIONS
+    The extrusions are going to be used in this
+                                                                                    M5×16 BHCS
+    section. Prepare them as shown above.         C Extrusion×1
+
+
+                                                            A Extrusion*×10
+
+
+                                                                    A Extrusion×9
+
+
+
+
+                                                           H Extrusion×1
+
+
+     M5×16 BHCS
+
+
+
+
+                                                                                                 15
+FRAME                                                         WWW.SIBOOR.COM
+
+                                BUILD ON A FLAT SURFACE
+                                Build the frame on a glass or granite surface
+                                to ensure you can get it as square as possible.
+                                MIND THE ACCESS HOLE POSITION
+                                We do our best to call out things that may bite
+                                you later in the assembly process but may skip
+                                things that seem obvious to us.
+                                FIRST BLIND JOINT
+                                This design relies on blind joints to
+                                assemble the frame. We outlined
+                                the basics of blind joints on page 11.
+
+
+        B Extrusion
+
+
+
+
+                                                               CF Extrusion
+
+
+
+
+                  A Extrusion
+
+
+
+
+ 16
+FRAME                                               WWW.SIBOOR.COM
+
+
+
+               M5×16 BHCS
+                                                  B Extrusion
+
+
+                                                                  B Extrusion
+                            B Extrusion
+
+
+
+
+                                          Back
+
+
+        Back
+                                           A Extrusion
+
+                                                          Front
+
+                                          A Extrusion
+
+
+
+
+                                                                                17
+FRAME                                                                                     WWW.SIBOOR.COM
+
+
+        INSERTION DIRECTION                            FIXED STRIPS
+        Insert the fixing strips into the profile,     Push the two fixed strips into the deepest position
+        paying attention to the insertion direction.   and temporarily secure each with a screw to prevent
+                                                       the fixed strips from colliding with the aluminum extrusions
+         Z-axis Fixed strips                           when flipping the machine later.
+
+                                                                                  Back
+
+
+
+
+                                                                                  Front
+
+
+
+
+ 18
+FRAME                                                                                                     WWW.SIBOOR.COM
+
+                                                                                       Y fixing strip×2
+      IMPORTANT NOTICE
+      Please note the distinction between the X fixing strip and the Y fixing strip.
+      Their hole spacing is different, and many people have mistakenly
+      used them interchangeably at this step, leading to rework.
+
+
+
+
+                                                                                                               M5×16 BHCS
+
+
+ A Extrusion×2
+
+
+
+
+                                  M5×16 BHCS
+      A EXTRUSION*
+      To facilitate differentiation, an asterisk (*) will be added
+      in front of the two aluminum extrusions with fixed strips.
+      They will be used for the Y-axis on page 20.
+
+
+
+                                                                                                                            19
+FRAME                                                                                           WWW.SIBOOR.COM
+
+                                                    PAY ATTENTION TO THE ORIENTATION
+                             A Extrusion*
+                                                    Ensure that the fixing strips inside the
+                                                    aluminum extrusions are facing downwards.
+
+        A Extrusion*                                                    Tighten the screws
+                                                                        with an Allen wrench.
+
+
+
+
+         H Extrusion                              H Extrusion
+
+
+                                                                        Back
+        Back
+
+                                                                                                Front
+                                      t
+                                  Fron
+
+
+
+
+                       COVER IN TAPE
+                       We use the H Extrusion to position the two A Extrusions.
+                       Apply a single layer of tape to the ends to prevent scratches.
+
+
+
+ 20
+FRAME                                              WWW.SIBOOR.COM
+
+                 300 Model ：200mm
+                 350 Model ：225mm
+
+                                    INSERTION DIRECTION
+                                    Insert the fixing strip into the profile,
+                                    paying attention to the insertion direction.
+                                    Temporarily secure it with a screw to
+               200mm/225mm          prevent the strip from falling off
+                                    when flipping the machine later.
+
+
+
+
+                                          Z-axis Fixed strips
+
+
+
+
+                 Fro
+                     nt
+                                           Back
+
+
+
+        Bac                                Front
+           k
+
+
+
+
+                                                                                   21
+FRAME                                                                        WWW.SIBOOR.COM
+
+                                                                        （ TOP VIEW）
+           Top
+                                                               °                      90
+                                                              90                           °
+
+           A Extrusion×4
+
+
+
+
+                                                               90
+                                                                 °
+                                                                                      °
+                                                                                      90
+
+
+
+                                                                        （SIDE VIEW）
+
+                                                                            Top
+                                                                110                   110
+
+                                                               °                      90
+        Back
+                                                              90                        °
+
+
+                                                    330
+
+
+                   Front                                       90                     °
+                                                                    °             90
+
+
+
+                                                          CHECK FOR SQUARENESS
+                                                          Verify the angle of all corners and
+                                                          the overall squareness by measuring
+                                                          the diagonals. Refer to the second
+                                                          half of the linked video for additional
+                           https://voron.link/kdtpzam     information.
+
+
+ 22
+CNC AWD Drive   WWW.SIBOOR.COM
+
+
+
+
+                           23
+CNC AWD Drive-Y Axis   WWW.SIBOOR.COM
+
+
+
+
+ 24
+CNC AWD Drive-Y Axis                                                                                       WWW.SIBOOR.COM
+
+
+
+                                           Top
+                                                                            Y1 Drive           Back
+                                                                                                              X1 Drive
+
+
+
+
+                               Back
+
+
+
+
+                      Front
+                                                                                                Front
+                                                                            X0 Drive                         Y0 Drive
+
+
+
+     WHY IS THIS HERE?                                                      OVERVIEW
+     As you likely skipped over the advice to fip through the entire        Individual chapters start with an overview of
+     manual we added graphics like these to assist you with the             the components that will be built/added to the
+     orientation of the part before you actually put them on the printer.   printer in the chapter.
+
+
+
+                                                                                                                             25
+CNC AWD Drive-Y Axis                                                         WWW.SIBOOR.COM
+
+
+         Top
+
+
+
+
+      Back
+
+               Front
+
+
+
+
+                               T-NUT ORIENTATION
+               M5 T-Nut 4pcs   Insert the t-nuts as shown in highlight.   M5 T-Nut 4pcs
+
+
+
+
+ 26
+CNC AWD Drive-Y Axis       WWW.SIBOOR.COM
+
+                                           Top
+
+
+
+
+                                                 Back
+
+                                   Fron
+                                       t
+
+
+
+
+          M5 T-Nut 4pcs   M5 T-Nut 3pcs
+
+
+
+
+                                                        27
+CNC AWD Drive-Y Axis                                                                       WWW.SIBOOR.COM
+
+
+      UPSIDE DOWN ASSEMBLY
+      For ease of assembly, it is recommended
+      that the printer be turned upside down for
+      ease of subsequent operation.                                M5×12 BHCS ×2
+
+
+                                                   Fro
+                                                      nt
+
+
+
+
+                                        Bac
+                                           k
+                                                                                                     Left Front Drive
+                                                                                                       Lower part
+
+
+
+                                                                   M5×12 BHCS ×2
+
+
+
+
+                                                                Right Front Drive
+                                  Top                              Lower part
+
+
+
+                                                           The front drive lower pieces each have a stepped hole,
+                                                           distinguishing them from the upper pieces.
+
+
+
+ 28
+CNC AWD Drive-Y Axis                                   WWW.SIBOOR.COM
+
+
+
+
+                            Fro                        M5×12 BHCS ×2
+                               nt
+
+
+
+
+                     Bac
+                        k
+                                                        Left Rear Drive
+                                                          Lower part
+
+
+
+
+                                                               M5×12 BHCS ×1
+
+
+
+
+               Top
+
+
+
+                                    Right Rear Drive
+                                       Lower part
+
+
+
+
+                                                                               29
+CNC AWD Drive-Y Axis                 WWW.SIBOOR.COM
+
+
+
+
+        M5 T-nut×4
+
+
+
+
+                                          M5 T-nut×4
+                       D Extrusion
+
+
+
+
+                        M5 T-nut×2
+
+
+
+
+ 30
+CNC AWD Drive-Y Axis                                                   WWW.SIBOOR.COM
+
+
+                              Front
+
+
+
+
+                       Back
+                                                                 M5 T-Nut 2pcs
+
+
+
+
+                                                      NOTE THAT ABS PRINTS ARE USED HERE
+
+
+                        M5 ×12 BHCS
+
+
+
+
+                                                                M5 ×10 BHCS 4pcs
+
+                Top
+
+
+                                      NOTE THE DIRECTION OF ALUMINUM EXTRUSION
+
+
+
+                                                                                           31
+CNC AWD Drive-Y Axis                                                                                             WWW.SIBOOR.COM
+
+      RUBBER STOPPERS ON LINEAR RAIL
+      You may notice rubber stoppers on both sides of the carriage. These effectively prevent the carriage
+      from accidentally dislodging, so do not attempt to remove them before installing the screws.
+
+      CENTRED RAIL INSTALLATION GUIDE
+      Use the MGN9 guides to position the rail in the centre of the extrusion prior to
+      fastening the bolts.
+
+
+
+
+                                                                          M3×8 SHCS
+                                                                                                                    k
+                                                                                                                 Bac
+
+                                                                                                                              nt
+                                                                                                                           Fro
+
+
+
+
+                                 MGN9 Rail
+
+
+
+
+                                         Use screws to secure the linear rails onto                                                Top
+
+
+                                         the aluminum extrusions.
+
+
+
+
+      LINEAR RAILS - PREPARATION AND MOUNTING
+      Most linear rails arrive with shipping oil. To ensure a smooth gliding motion and long service life,
+      this oil needs to be removed and its rail carriage greased.
+      See the Voron sourcing guide for a recommended list of lubricants.
+      We attached a link to a video guide to get you started.
+                                                                                                             https://voron.link/agu0nes
+ 32
+CNC AWD Drive-Y Axis                                                                        WWW.SIBOOR.COM
+
+                   Bac
+                      k   RUBBER PLUGS ON LINEAR RAIL
+           Fro
+                          You may notice rubber plugs on both sides of the carriage.
+              nt
+                          These effectively prevent the carriage from accidentally dislodging,
+                          so do not attempt to remove them before installing the screws.
+
+
+
+
+     Top
+
+
+
+                                                M3×8 SHCS
+
+
+
+
+                                                            MGN9 Rail
+
+
+
+
+                                                         FIXING RAIL
+                                                         Use screws to secure the linear rails onto
+                                                         the aluminum extrusions.
+
+
+                                                                                                       33
+CNC AWD Drive-Y Axis                                           WWW.SIBOOR.COM
+
+
+
+                              Top          F695 Bearing×3
+
+
+                                           695 Bearing×3
+
+
+                                           F695 Bearing×3
+
+
+                                    BEARING ISOLATION PILLAR
+
+
+
+
+                                        HOLLOW PILLAR
+
+
+
+                       Back
+
+
+
+
+               Fron
+                   t
+
+
+
+
+ 34
+CNC AWD Drive-Y Axis                                                                                                        WWW.SIBOOR.COM
+
+                                      DIRECTION                                                   MOTOR ORIENTATION
+                                      The set screws should align with                            Pay attention to the orientation of the cable exit.
+                                      the notch on the motor shaft.
+                 M5×12 BHCS
+
+                                              GT2 20 Tooth Pulley
+
+
+
+
+                                                                  NEMA17 Stepper
+
+
+
+                                                                                     18
+
+
+
+                                                                                      5
+
+                                                                                                  M3×35 SHCS                            M3×45 SHCS
+
+
+
+
+       THREAD LOCKER                                                                       A bearing cap with a triangular notch is used in this instance.
+       Consider adding threadlocker for the specific screw
+       (e.g., the Voron motor mount screw). this screw often loosens and causes tension issues.
+       Note that some threadlockers might lock too tightly for future adjustments.
+       If threadlocker is unavailable, you can temporarily skip this step.
+
+                                                                                                                                                        35
+CNC AWD Drive-Y Axis                                      WWW.SIBOOR.COM
+
+
+
+                               BEARING ISOLATION PILLAR
+               Top
+
+
+
+                                      F695 Bearing×3
+
+
+
+                                      695 Bearing×3
+
+
+
+                                      F695 Bearing×3
+
+
+
+
+                                                             HOLLOW PILLAR
+
+
+
+        Back
+
+
+
+                           t
+                       Fron
+
+
+
+
+ 36
+CNC AWD Drive-Y Axis                                                                                                        WWW.SIBOOR.COM
+
+                                 DIRECTION
+                                 The set screws should align with
+                                 the notch on the motor shaft.
+
+
+                                                                               GT2 20 Tooth Pulley
+      M5×12 BHCS
+
+
+
+
+                                                                           NEMA17 Stepper
+
+
+
+
+                                                                                 12
+
+
+
+                                                                                 13
+                                                                                              M3×45 SHCS
+
+
+
+
+                                                                                                                                    M3×35 SHCS
+            THREAD LOCKER
+            Consider adding threadlocker for the specific screw (e.g., the Voron motor mount screw).
+            this screw often loosens and causes tension issues. Note that some threadlockers might lock too tightly for future adjustments.
+            If threadlocker is unavailable, you can temporarily skip this step.
+
+                                                                                                                                                 37
+CNC AWD Drive-Y Axis                                         WWW.SIBOOR.COM
+
+
+                                           F695 Bearing×2
+                                                               695 Bearing
+                            Top
+
+
+
+
+                                  BEARING ISOLATION PILLAR
+
+
+
+                                                               F695 Bearing×4
+                                            695 Bearing×2
+
+
+
+
+                     Back
+
+
+
+
+             Fron
+                 t
+
+
+
+
+ 38
+CNC AWD Drive-Y Axis                                                                        WWW.SIBOOR.COM
+
+
+
+           AB MOTOR SLIDER                         M5×12 BHCS                                M5×12 BHCS
+                                 ADDING LUBRICANT TO THE SLIDER
+                                 Applying some grease in the
+                                 groove of the slider will help
+                                 facilitate its smooth movement.
+
+
+
+
+       TENSIONING ALUMINUM BAR
+
+                                    DO NOT OVERTIGHTEN!                                  M3×40 SHCS
+                                    Stop turning the screw when it
+                                    requires significant force to turn.
+                                                                                       M3 ALUMINUM
+                                                                                       ALLOY WASHER
+
+
+
+
+                                                                          M4×20 SHCS
+
+
+
+
+                                                                                                          39
+CNC AWD Drive-Y Axis                              WWW.SIBOOR.COM
+
+
+
+                               F695 Bearing×2
+                Top                                695 Bearing×3
+
+
+
+
+                                                 BEARING ISOLATION PILLAR
+
+
+
+                                                   F695 Bearing×2
+
+                                 695 Bearing×2
+
+
+
+
+         Back
+
+
+
+
+                       Front
+
+
+
+
+ 40
+CNC AWD Drive-Y Axis                                                                      WWW.SIBOOR.COM
+
+
+
+       AB MOTOR SLIDER                                             M5×12 BHCS
+
+                                                                                                     M5×12 BHCS
+                             ADDING LUBRICANT TO THE SLIDER
+                             Applying some grease in the
+                             groove of the slider will help
+                             facilitate its smooth movement.
+
+
+
+
+                                                                      M3×40 SHCS
+
+
+                                              DO NOT OVERTIGHTEN!                              M3 ALUMINUM
+                                              Stop turning the screw when it                   ALLOY WASHER
+                                              requires significant force to turn.
+
+
+
+
+                                              M4×20 SHCS
+
+
+                                                  M4×20 SHCS only need to be threaded in 2-3 turns
+        TENSIONING ALUMINUM BAR                   to facilitate subsequent belt tensioning.
+
+
+
+                                                                                                                  41
+CNC AWD Drive-Y Axis                                         WWW.SIBOOR.COM
+
+
+
+
+                       This page intentionally left blank.
+
+
+
+
+ 42
+CNC AWD Drive-X Axis   WWW.SIBOOR.COM
+
+
+
+
+                                  43
+CNC AWD Drive-X Axis                                                             WWW.SIBOOR.COM
+                                                  DON'T TIGHTEN THE SCREWS TOO MUCH
+                                                  The X carbon tube will be installed in the next steps
+                          HOLLOW PILLAR
+
+
+
+
+                                                   M3×40 SHCS
+      BEARING ISOLATION PILLAR
+
+                      GT2 Idler
+
+                                                   M3 ALUMINUM
+                                                   ALLOY WASHER
+
+
+
+
+                              F695 Bearing×2
+
+                                  695 Bearing×1
+
+
+
+
+            IDLER ISOLATION PILLAR
+
+
+
+ 44
+CNC AWD Drive-Y Axis                                                                     WWW.SIBOOR.COM
+                                                 HOLLOW PILLAR
+
+                                                                 Don't tighten the screws too much
+                                                                 The X carbon tube will be installed in the next steps
+
+
+
+
+     IDLER ISOLATION PILLAR
+                                                                                                    M3×40 SHCS
+
+
+                              F695 Bearing×2
+
+
+                              695 Bearing×1
+                                                                                                    M3 ALUMINUM
+                                                                                                    ALLOY WASHER
+
+
+
+
+       GT2 Idler      BEARING ISOLATION PILLAR
+
+
+
+
+                                                                                                                         45
+CNC AWD Drive-Y Axis                                                                                            WWW.SIBOOR.COM
+
+      RUBBER PLUGS ON LINEAR RAIL
+      You may notice rubber plugs on both carriage of the slider.
+      These effectively prevent the carriage from accidentally dislodging,
+      so do not attempt to remove them before installing the screws.
+
+                                                        Carbon Tube
+
+
+
+
+       X-axis fixing strip×2
+
+
+
+                                                                                                                     M3×8 SHCS
+
+
+
+
+                                            MGN12 Rail
+
+
+                                 CENTRED RAIL INSTALLATION GUIDE
+                                 Use the MGN12 guides to position the rail in the centre of the extrusion prior to
+                                 fastening the bolts.
+
+
+ 46
+X AXIS                                                                          WWW.SIBOOR.COM
+
+
+         M5 Flange Nut
+                         X CARBON TUBE FIXINGS
+                         The X Carbon Tube Fixings made from ABS material help reduce
+                         vibrations on the X-axis and prevent the flange nut from loosening.
+
+
+
+
+                                                                                               47
+X AXIS   WWW.SIBOOR.COM
+
+
+
+
+ 48
+X AXIS                                                               WWW.SIBOOR.COM
+
+
+                                                     M5×16 BHCS
+
+
+         Don't overtighten the screws
+
+
+                      M5×16 BHCS
+
+
+
+
+                                                                  M5×14 BHCS
+
+
+
+                         M5×14 BHCS
+
+                      Don't overtighten the screws
+
+
+
+
+                                                                                49
+X AXIS                                    WWW.SIBOOR.COM
+
+
+                  p
+                To
+
+
+
+
+                              M3×8 SHCS
+
+
+
+
+           ck
+         Ba
+
+
+
+
+                         nt
+                      Fro
+
+
+                              M3×8 SHCS
+
+
+
+
+ 50
+CNC AWD Drive-Y Axis                                                                      WWW.SIBOOR.COM
+
+
+      ADJUSTING THE X-AXIS JOINTS
+      Slide the X-axis part quickly along the Y-axis. Since the screws on both
+      sides of the X-axis joints are not fully tightened, the joints will automatically
+      adjust their positions on the carbon tubes during the sliding process.
+      Once you feel the movement is very smooth and without any resistance,
+      you can fully tighten the screws on both sides of the X-axis joints.
+
+      Don’t forget to tighten the M5×12 BHCS screws at the bottom; otherwise,
+      they may become loose and fall off during high-speed machine operation.
+
+
+
+
+                                                                                                     51
+BELTS   WWW.SIBOOR.COM
+
+
+
+
+ 52
+BELTS                                                                                                           WWW.SIBOOR.COM
+
+    INSTRUCTION
+    Cut the timing belt in the kit into two equal parts.
+
+
+
+
+                                                           2MGT Belt
+
+
+                                                                               FEEDING THE TIMING BELT
+                                                                               Hold the timing belt at the exit point and continue
+                                                                               feeding it until the belt is forced into place between
+                                                                               the two sets of bearings under pressure.
+    TEMPORARILY HIDING THE FRAME EXTRUSION
+    To provide a clear demonstration of the timing belt installation steps,
+    we will temporarily hide the frame extrusion in the subsequent sections.
+
+
+
+
+                                                                                                                                        53
+BELTS                                                                                                                                WWW.SIBOOR.COM
+
+
+                                                                           MOTOR ORIENTATION
+                                                                           Pay attention to the orientation
+                                                                           of the cable exit.
+      GT2 20 Tooth Pulley
+
+                                                                              GT2 20 Tooth Pulley
+
+
+                                            NEMA17 Stepper
+
+
+                                                    DIRECTION
+                                                    The set screws should align with
+                                                    the notch on the motor shaft.
+
+
+
+                                          12
+
+
+
+                                          13                           INSERTING THE TIMING PULLEY
+                                                                       Insert the timing pulley
+                                                                       into the timing belt.
+
+                                                                                                  M3×45 SHCS
+
+
+
+
+                            THREAD LOCKER
+                            Consider adding threadlocker for the specific screw (e.g., the Voron motor mount screw).
+                            this screw often loosens and causes tension issues. Note that some threadlockers might lock too tightly for future adjustments.
+                            If threadlocker is unavailable, you can temporarily skip this step.
+
+
+ 54
+BELTS   WWW.SIBOOR.COM
+
+
+
+
+                   55
+BELTS                                                                                                             WWW.SIBOOR.COM
+
+        TEMPORARILY HIDING THE FRAME EXTRUSION
+        To provide a clear demonstration of the timing belt installation steps,
+        we will temporarily hide the frame extrusion in the subsequent sections.
+
+
+
+                                            2MGT Belt
+
+
+
+
+                                                                         FEEDING THE TIMING BELT
+                                                                         Hold the timing belt at the exit point and continue
+                                                                         feeding it until the belt is forced into place between
+                                                                         the two sets of bearings under pressure.
+
+
+
+
+ 56
+BELTS                                                                                                                            WWW.SIBOOR.COM
+
+
+                                                                                MOTOR ORIENTATION
+                                                                                Pay attention to the orientation
+                                                                                of the cable exit.
+        GT2 20 Tooth Pulley
+
+
+
+
+                                                       DIRECTION
+                                                       The set screws should align with
+                                                       the notch on the motor shaft.
+
+                         NEMA17 Stepper
+
+
+
+
+                                            18
+
+
+
+                                             5
+                                                                INSERTING THE TIMING PULLEY
+                                                                Insert the timing pulley
+                                                                into the timing belt.
+
+                                                                                               M3×45 SHCS
+
+
+                    THREAD LOCKER
+                    Consider adding threadlocker for the specific screw (e.g., the Voron motor mount screw).
+                    this screw often loosens and causes tension issues. Note that some threadlockers might lock too tightly for future adjustments.
+                    If threadlocker is unavailable, you can temporarily skip this step.
+
+
+                                                                                                                                                      57
+BELTS   WWW.SIBOOR.COM
+
+
+
+
+ 58
+BELTS                           WWW.SIBOOR.COM
+
+
+
+
+        X-Axis Endstop Switch
+
+
+
+
+              M2×10 SHCS
+
+
+
+
+                                           59
+Y AXIS   WWW.SIBOOR.COM
+
+
+
+
+ 60
+BELTS                                                                                 WWW.SIBOOR.COM
+    INSTRUCTION
+    After tightening the timing belt, secure the M3×8 SHCS screws.
+
+
+
+
+                                                               M3×6 BHCS
+
+
+
+
+                                       M3×8 SHCS
+
+
+
+
+    DO NOT CUT THE TIMING BELT AT THIS TIME
+    Wait for 24 hours, retighten the belt, then cut it to approximately 5 cm,
+    ensuring both ends have the same number of teeth.
+    Matching teeth count is crucial for consistent tension and optimal performance.
+
+
+                                                                                                 61
+BELTS                                                                                            WWW.SIBOOR.COM
+
+        Before sitting down for a cup of coffee,
+        check what's left in the CNC KIT to prevent it from disappearing as scrap.
+
+
+
+                              UHF EXTENSION BLOCK
+                              This is the X-carriage extension block,
+                              an essential component required when using the Rapido V2.0 hotend.
+
+
+
+                              PEI PRINT BED LOCATOR
+                              This is installed on the heated bed's aluminum
+                              plate and is used to position the PEI print bed.
+
+
+
+
+                                                               FRONT IDLER BRACKET FOR 2WD
+                                                               This is the front idler bracket for the 2WD system.
+                                                               These parts aren't used when building AWD motion system
+
+
+
+
+                                                               TAKE A BREAK
+                                                               Stop and listen to a song, have a cup of coffee.
+                                                               Alternatively, organize the remaining parts and
+                                                               tidy up your workspace. Then start fresh.
+
+
+
+
+ 62
+Z AXIS   WWW.SIBOOR.COM
+
+
+
+
+                    63
+Z AXIS                                                 WWW.SIBOOR.COM
+                                                Back
+                    Top
+
+
+
+
+                                                       Front
+                          Z1 Motor
+                          （Rear）
+
+                                                       Top
+
+
+
+
+                             Back
+
+
+
+
+         Z0 Motor            Front
+         （Left）
+                                     Z2 Motor
+                                     （Right）
+
+
+
+
+ 64
+Z AXIS                                      WWW.SIBOOR.COM
+
+
+
+
+                                           XH2.54 Cable
+                                           (1500mm)
+                        Top
+
+
+
+
+         M5 T-Nut
+                     Back
+
+
+                    Front
+
+
+
+
+                              M5×10 BHCS
+
+
+
+
+                                                          65
+Z AXIS                                                                          WWW.SIBOOR.COM
+
+
+
+
+                                              MGN9 Rail
+
+                                                                                  M3×8 SHCS
+
+
+
+
+         RUBBER PLUGS ON LINEAR RAIL
+         You may notice rubber plugs on both carriage of the slider.
+         These effectively prevent the carriage from accidentally dislodging,
+         so do not attempt to remove them before installing the screws.
+
+ 66
+Z AXIS                                                              WWW.SIBOOR.COM
+
+
+
+
+                                                                    M3 Hammerhead Nut
+
+
+
+         In this manual, parts marked with a red star
+         indicate they are ACCENT COLOR.                M3×8 SHCS
+
+
+
+
+           BOTTOM GAP
+           Leave a small gap between the printed
+           part and the rail. 1-2mm is fine.
+
+
+
+
+                                                                                        67
+Z AXIS                                                                                             WWW.SIBOOR.COM
+
+                              Top
+
+
+
+
+                                                                                        M5 T-Nut
+                       Back
+
+
+
+                      Front
+
+
+
+
+         INSTALLING AWD MOTOR EXTENSION CABLES
+         Sorry, but it really is the best time to install the AWD front motor extension cables.
+         Locate the cables and, as shown in the picture, snap them into the triangular
+         notch in the motor mount.
+
+
+ 68
+Z AXIS                WWW.SIBOOR.COM
+
+
+
+
+         M5×10 BHCS
+
+
+
+
+                                 69
+Z AXIS                                                WWW.SIBOOR.COM
+
+
+                                    M3 Hammerhead Nut
+
+
+
+
+                                                             M3×8 SHCS
+
+
+
+
+         M3×8 SHCS
+
+
+
+
+                     BOTTOM GAP
+                     Leave a small gap between the printed
+                     part and the rail. 1-2mm is fine.
+
+
+
+ 70
+Z AXIS                                                                          WWW.SIBOOR.COM
+
+
+                                                                  Top
+
+
+
+
+         M5 T-Nut
+
+                                                                        Back
+
+
+
+                                                                        Front
+
+
+
+
+                    INSTALLING AWD MOTOR EXTENSION CABLES
+                    Sorry, but it really is the best time to install the AWD front motor extension cables.
+                    Locate the cables and, as shown in the picture, snap them into the triangular
+                    notch in the motor mount.
+
+                                                                                                             71
+Z AXIS                WWW.SIBOOR.COM
+
+
+
+
+         M5×10 BHCS
+
+
+
+
+ 72
+Z AXIS                               WWW.SIBOOR.COM
+
+                     M3 Hammerhead Nut
+
+
+
+                                M3×8 SHCS
+
+
+
+
+         M3×8 SHCS
+
+
+
+
+                     BOTTOM GAP
+                     Leave a small gap between the printed
+                     part and the rail. 1-2mm is fine.
+
+
+
+                                                             73
+LEFT Z JOINT                                                                                 WWW.SIBOOR.COM
+
+
+
+
+                                                                                             M3×6 BHCS
+         DON'T FULLY TIGHTEN
+         For best results do not tighten fully.
+
+      M3×12 SHCS
+
+
+
+
+                                lead screw Nut
+
+
+
+                                 M3 Lock Nut
+
+
+
+
+                      LEAD SCREW NUT？
+                      Where is the lead screw nut? It is installed on the lead screw motor
+                      and can be removed by unscrewing it from the lead screw.
+
+
+
+
+ 74
+RIGHT Z JOINT                                                                                         WWW.SIBOOR.COM
+
+
+
+        DON'T FULLY TIGHTEN
+        For best results do not tighten fully.                                                     M3×6 BHCS
+
+                                   M3×12 SHCS
+
+
+
+
+         lead screw Nut
+
+
+
+           M3 Lock Nut
+
+
+
+
+                            LEAD SCREW NUT？
+                            Where is the lead screw nut? It is installed on the lead screw motor
+                            and can be removed by unscrewing it from the lead screw.
+
+
+
+
+                                                                                                                 75
+REAR Z JOINT                                        WWW.SIBOOR.COM
+
+
+
+                                             DON'T FULLY TIGHTEN
+                                             For best results do not tighten fully.
+
+
+                                                  M3×12 SHCS
+
+
+
+
+          Heat Set Insert
+                            lead screw Nut
+
+                                                   M3 Lock Nut
+
+
+
+
+ 76
+OVERVEW                     WWW.SIBOOR.COM
+
+
+                    Back
+
+
+
+
+                   Z Rear
+
+
+
+
+          Z Left             Z Right
+
+                   Front
+
+
+
+                                       77
+LEFT Z JOINT                WWW.SIBOOR.COM
+
+                                       Top
+
+
+
+
+                                      Fron
+                                          t
+
+
+
+                               Back
+
+
+
+
+               M3×12 SHCS
+
+
+
+
+ 78
+RIGHT Z JOINT                WWW.SIBOOR.COM
+
+                                Top
+
+
+
+
+                                      t
+                                Fron
+
+
+
+                                             k
+                                          Bac
+
+
+
+
+                M3×12 SHCS
+
+
+
+
+                                                 79
+REAR Z JOINT      WWW.SIBOOR.COM
+
+                                  Top
+
+
+
+
+                           Front
+
+
+
+                           Back
+
+
+
+
+               M3×8 SHCS
+
+
+
+
+ 80
+Z AXIS        WWW.SIBOOR.COM
+
+
+
+
+         FLIP UPSIDE DOWN
+         Turn the printer upside
+         down for the next
+         assembly steps.
+
+
+
+
+                                   81
+LEFT Z MOTOR                                                    WWW.SIBOOR.COM
+
+
+               MOTOR ORIENTATION
+               Pay attention to the orientation
+               of the cable exit.
+
+
+
+
+                 APPLY LUBRICATION
+                 Apply a thin layer of grease to the
+                 lead screw to prevent rust and ensure
+                 a smooth operation.
+
+
+
+
+                                                   M3×12 SHCS
+
+
+
+
+ 82
+RIGHT Z MOTOR                                                                    WWW.SIBOOR.COM
+
+
+                           MOTOR ORIENTATION
+                           Pay attention to the orientation of the cable exit.
+
+
+
+
+                APPLY LUBRICATION
+                Apply a thin layer of grease to the
+                lead screw to prevent rust and ensure
+                a smooth operation.
+
+
+
+
+                                                                                            83
+REAR MOTOR                                                               WWW.SIBOOR.COM
+
+
+
+               MOTOR ORIENTATION
+               Pay attention to the orientation of the cable exit.
+
+
+
+
+             APPLY LUBRICATION
+             Apply a thin layer of grease to the
+             lead screw to prevent rust and ensure
+             a smooth operation.
+
+                                                                     M3×12 SHCS
+
+
+
+
+ 84
+FEET                                                                                WWW.SIBOOR.COM
+
+
+
+                   USE ADHESIVE
+                   Before installing the M5 nut, apply some adhesive
+                   (e.g., 502 glue) to the inner walls of the
+                   hole to prevent the nut from loosening.
+
+
+
+       M3×6 BHCS
+                                                                       M3×6 BHCS
+
+
+
+
+                                    M5 Nut                                              M5 Nut
+
+
+
+
+                       ×2                                                          ×2
+
+
+                       ASSEMBLE FOUR FEET
+                       Repeat the instructions and assemble all four feet.
+
+
+
+                                                                                                 85
+FEET                                                                  WWW.SIBOOR.COM
+
+
+
+
+                               M5 T-Nut         M3 T-Nut
+
+                                                  Back
+
+                                                                          M3 T-Nut
+      M5 T-Nut
+
+
+
+                                                                             M5 T-Nut
+
+            M3 T-Nut
+
+                                     M3 T-Nut
+                       Front                               M5 T-Nut
+
+
+
+
+ 86
+FEET                    WWW.SIBOOR.COM
+
+
+
+                           Back
+
+                            Front
+
+
+
+
+                            Top
+
+
+
+
+                    M3×8 SHCS
+
+
+       M5×10 BHCS
+
+
+
+
+                                    87
+FEET               WWW.SIBOOR.COM
+
+
+                      Back
+
+                      Front
+
+
+
+
+                      Top
+
+
+
+
+       M3×8 SHCS
+
+
+
+
+                    M5×10 BHCS
+
+
+
+
+ 88
+FEET                   WWW.SIBOOR.COM
+
+
+                       Back
+
+                                Front
+
+
+
+
+                                   Top
+
+
+
+
+                    M3×8 SHCS
+
+
+       M5×10 BHCS
+
+
+
+
+                                         89
+FEET                                                                                    WWW.SIBOOR.COM
+
+                                                 Back
+
+
+
+
+                          Front                                 MIND THE PART ORIENTATION
+                                                                The faces highlighted above are towards
+                                                                the front and rear of the printer
+
+
+
+
+                                                        Front
+
+
+
+
+       MIND THE PART ORIENTATION
+       The faces highlighted above are towards
+       the front and rear of the printer                                        Back
+
+
+
+
+ 90
+SKIRTS   WWW.SIBOOR.COM
+
+
+
+
+                    91
+SKIRTS                                                                                   WWW.SIBOOR.COM
+
+  Report, Commander,
+  we have discovered a batch of ABS printed parts that require heat set inserts...
+
+
+
+
+                           Heat Set Insert
+                                                                                     6020 Fan
+
+
+
+
+                        ×2                             ×2
+
+ 92
+SKIRTS                              WWW.SIBOOR.COM
+
+
+
+
+         Power Switch
+
+
+
+
+                        M3×8 FHCS
+
+
+
+
+                                               93
+SKIRTS                 WWW.SIBOOR.COM
+
+
+
+                    Back
+
+
+
+
+                           Front
+         M3 T-Nut
+
+
+
+
+                                   Top
+
+
+
+
+                       M3×8 SHCS
+
+
+
+
+ 94
+SKIRTS                                                                                                          WWW.SIBOOR.COM
+         Important Installation Note
+         After installing the touch screen bracket, avoid turning the printer with its front facing down towards the desk,
+         as this may damage both the touch screen and the bracket.
+         Alternatively, you can install the touch screen on the bracket without securing the bracket to the printer.
+
+                                  HDMI5 Display Screen
+
+
+
+
+                                                                                                M3×8 SHCS
+         M3×6 BHCS
+
+
+
+
+                                                                                                              M3×8 SHCS
+
+
+
+
+                                                                                                                             95
+SKIRTS                      WWW.SIBOOR.COM
+
+                                   Front
+
+
+
+
+                            Back
+         M3 T-Nut
+
+
+
+
+                      Top
+
+
+
+
+                    M3×8 SHCS
+
+
+
+
+ 96
+SKIRTS                                                             WWW.SIBOOR.COM
+
+                        Adapter boards
+
+
+
+
+                        M3×8 SHCS ×4
+
+
+                                         M3×8 SHCS ×4
+
+                                                        XH2.54 Cable
+                                                        (500mm)
+
+
+
+
+         M3×8 SHCS ×2
+
+
+
+
+                                                                              97
+SKIRTS                  WWW.SIBOOR.COM
+
+
+
+
+         M3×8 SHCS ×8
+
+
+
+
+ 98
+SKIRTS                                                          WWW.SIBOOR.COM
+
+                                                            t
+                                                        Fron
+
+
+
+
+         M3 T-Nut                                                         k
+                                                                     Bac
+
+                    M5 T-Nut
+                               M3 T-Nut
+
+
+
+
+                                                                    Top
+
+
+
+
+                                          M3×8 SHCS
+
+                                                      M5×10 BHCS
+
+                                                                   M3×8 SHCS
+
+
+
+
+                                                                               99
+SKIRTS                                                      WWW.SIBOOR.COM
+
+                                                               Fro
+                                                                  nt
+
+
+
+
+                                               Bac
+                                                  k
+
+
+
+         M3 T-Nut
+
+                    M5 T-Nut
+                               M3 T-Nut
+                                                To
+                                                     p
+
+
+
+
+                                                            M3×8 SHCS
+                                               M5×10 BHCS
+
+                                   M3×8 SHCS
+
+
+
+
+ 100
+BASE PLATE                                                                                 WWW.SIBOOR.COM
+
+
+
+
+                                               24V PSU
+
+
+
+
+                                                                                                 24V PSU
+
+                                                                               M4×8 BHCS
+
+
+
+
+              M4×8 BHCS
+
+
+
+
+         Securing the 24V PSU
+         Use M4×8 BHCS screws to secure the 24V PSU to the black base plate.
+
+
+
+
+                                                                                                           101
+BASE PLATE                     WWW.SIBOOR.COM
+
+
+
+
+               M3×10 Nylon Hexagonal Post
+
+
+
+
+             M3×8 BHCS
+
+
+
+
+ 102
+BASE PLATE                     WWW.SIBOOR.COM
+
+
+
+
+             MANTA M8P
+
+
+
+
+                         M3×6 BHCS
+
+
+
+
+                                          103
+BASE PLATE                                      WWW.SIBOOR.COM
+
+
+
+
+                   Terminal Block
+
+
+
+
+             SSR
+
+
+
+
+                                                  M3×8 BHCS
+
+
+
+                                    M4×6 BHCS
+
+
+
+
+ 104
+BASE PLATE                                                                  WWW.SIBOOR.COM
+
+
+                                                                    315mm
+
+
+
+
+                                                            324mm
+
+
+
+
+      TRIMMING THE CABLE DUCT
+      Before cutting the cable duct, place it on the base
+      plate to align with the fixed holes.
+      Then determine how much to trim from each end.
+                                                                             M4×6 BHCS
+
+
+
+
+                                                                                         105
+BASE PLATE                                                                                           WWW.SIBOOR.COM
+
+             PARTIAL WIRING BEFORE INSTALLING THE BASE PLATE
+             Before installing the base plate, you can start some of the wiring first.
+             The benefit is that you won't be confined to working within the space of the printer,
+             allowing you to work easily on a desk and save a lot of time. If needed,
+             please refer to pages 187-192.
+
+                                                                                  M3×8 BHCS
+
+
+
+
+ 106
+BASE PLATE                 WWW.SIBOOR.COM
+
+
+
+
+             M5×25 BHCS
+
+
+             Rubber feet
+
+
+
+
+              M5 NUT
+
+
+
+
+                                      107
+BASE PLATE                                                               WWW.SIBOOR.COM
+
+
+
+
+                                                         SSR heat sink
+
+
+
+
+       ATTACHING THE SSR HEAT SINK
+       Peel off the double-sided tape from the back of
+       the SSR heat sink, then stick it onto the SSR.
+
+
+
+
+ 108
+PRINTER BED   WWW.SIBOOR.COM
+
+
+
+
+                         109
+PRINTER BED                                              WWW.SIBOOR.COM
+
+
+              Back
+
+
+                                                                 Bac
+                                                                    k
+
+
+
+                                                 Top
+
+
+
+
+                                 Fro
+               Top                  nt
+
+
+
+
+              Front
+                       WHICH SIDE IS WHICH?
+                       The top of the plate has mounting holes with bores that allow
+                       boltheads to sit flush/below the surface.
+               Top
+                       The plate has additional tapped holes to secure the PE
+              Bottom   connection and a thermal fuse, those are on the back side of
+                       the plate.
+
+
+
+
+ 110
+PRINTER BED                                                                                        WWW.SIBOOR.COM
+
+
+
+
+                                                                                       Fro
+                                                                                          nt
+
+
+
+
+      PEI PRINT BED LOCATOR
+
+                                                                   Top
+
+
+
+
+               M3×6 BHCS                    Bac
+                                               k
+
+
+
+
+                                                                                PEI PRINT BED LOCATOR
+
+
+                                                                              M3×6 BHCS
+         LOCATING THE PEI PRINT BED LOCATORS
+         The PEI Print Bed Locators are in the CNC AWD box, as mentioned on page 72.
+
+
+
+
+                                                                                                              111
+PRINTER BED                                                                                                          WWW.SIBOOR.COM
+
+
+
+
+                                                                                                                  Magnet Sheet
+
+                                                                                                                      Fr
+                                                                                                                        on
+                                                                                                                           t
+
+                                                                              Top
+
+
+
+
+                                        Ba
+                                          ck
+
+
+
+
+                                                                                                  Build Plate
+
+
+
+                                    MAGNET APPLICATION
+                                    Clean the plate with isopropyl alcohol or similar cleaner prior to applying the magnet.
+                                    Use the edge of a plastic object or a small roller to firmly press the magnet on the plate to get a good bond.
+                                    If you have never done this before we recommend you watch the linked guide.
+       https://voron.link/rm6tpld
+
+
+
+
+ 112
+PRINTER BED                                                                                                WWW.SIBOOR.COM
+
+
+         CHECKING SPECIFICATIONS BEFORE INSTALLING THE BED HEATER
+         Before installing the Bed Heater, be sure to check the specification information
+         on the surface silkscreen to ensure the voltage matches the power supply voltage in your area!                  Front
+
+
+
+
+                               nt
+                            Fro                                                                                        Bottom
+
+
+
+
+                                           Bottom
+
+
+
+                                                                                                              Back
+
+
+
+
+                                                                         k
+                                                                      Bac
+
+                                                                                HEATER APPLICATION
+                                                                                The heater is installed in the same fashion as the magnet.
+                                                                                Centre it on the underside of the build plate and make
+                                                                                sure to frmly press it on the build plate.
+
+
+
+
+                                                                                                                                         113
+PRINTER BED                                                                                            WWW.SIBOOR.COM
+
+
+
+
+                                                  M3×8 BHCS
+
+
+
+
+       THERMAL FUSE
+       While not required to operate the printer, a thermal fuse
+                                                                                           M3×6 BHCS
+       attached to the build plate adds an additional layer of
+       protection against potentially dangerous malfunctions.
+
+
+
+
+                                       PROTECTIVE EARTH (PE)
+                                       This is a yellow lead approximately 1 meter long.
+                                       Please find it in the KIT.
+
+
+
+
+ 114
+PRINTER BED                                               WWW.SIBOOR.COM
+
+
+
+
+                                            C Extrusion
+
+
+
+
+                       G Extrusion
+
+
+
+
+          M5×16 BHCS
+                                200/225mm
+
+
+
+
+                                                                     115
+PRINTER BED                                     WWW.SIBOOR.COM
+
+
+                                           M5 T-Nut ×2
+
+
+
+
+              M5 T-Nut ×2
+
+
+                    M3 T-Nut×1
+                                        M3 T-Nut ×1
+
+
+
+
+                                 M3 T-Nut ×1
+
+
+                                        M5 T-Nut ×2
+
+
+
+
+ 116
+PRINTER BED                                                       WWW.SIBOOR.COM
+
+
+                                    GE5C Bearing
+               GE5C Bearing
+                                                   GE5C Bearing
+
+
+
+
+              M3×6 BHCS                                   M3×6 BHCS
+
+
+
+
+                              M3×6 BHCS
+
+
+
+
+                                                                             117
+PRINTER BED                        WWW.SIBOOR.COM
+
+
+         M5×10 BHCS
+
+
+                                   M5×10 BHCS
+
+
+
+
+                      M5×10 BHCS
+
+
+
+
+ 118
+PRINTER BED                                                           WWW.SIBOOR.COM
+
+
+
+
+         Installing the SIBOOR Nameplate
+         SIBOOR nameplate slides into the right side of the profile
+
+
+
+
+                                                                                 119
+PRINTER BED   WWW.SIBOOR.COM
+
+
+                 M5×16 BHCS
+
+
+
+
+                 M5 Nut
+
+
+
+                 M5×16 BHCS
+
+
+
+
+                 M5×16 BHCS
+
+
+
+
+ 120
+PRINTER BED                          WWW.SIBOOR.COM
+
+
+
+
+              LOOSEN AND RETIGHTEN
+              Slightly loosen the bolts that hold the bed
+              frame to the printed parts and gently shake the
+              bed frame before retightening them.
+
+
+
+
+                                                                121
+PRINTER BED                                              WWW.SIBOOR.COM
+
+
+
+
+              Thumb nuts
+
+
+
+                             ALTERNATIVE EXPERIMENTAL SOLUTION
+                             The KIT also provides an alternative approach for
+                             mounting the bed. Using insulation columns and PEEK
+                             M3×16 SHCS screws, temperature transfer from the bed
+                             to extrusions is reduced. This helps prevent thermal
+                             expansion from deforming the frame.
+
+                             The way the bed is attached remains the same, but it's
+                             crucial to remember that PEEK screws can break. When
+                M3×16 SHCS   installing, avoid using excessive force to prevent
+                             breaking the PEEK screws.
+
+
+
+
+ 122
+STEALTHBURNER   WWW.SIBOOR.COM
+
+
+
+
+                           123
+STEALTHBURNER                                           WWW.SIBOOR.COM
+
+
+
+
+                                                  Voron Stealthburner
+
+
+
+
+      Voron Clockwork2 Extruder
+
+
+
+
+                                  Voron Stealthburner Tool Cartridge
+
+
+
+
+124
+HEAT SET INSERTS                                                    WWW.SIBOOR.COM
+
+                                             BELOW SURFACE
+                                             The top heatset insert needs
+                                             to sit below the surface of the printed part.
+                       Positive   Negative
+
+
+
+
+                                               Heat Set Insert
+
+
+
+
+             Heat Set Insert
+
+
+                                                     BELOW SURFACE
+                                                     The bottom heatset insert needs to sit
+                                                     below the surface of the printed part.
+                                                     Mind the cutout in the part and make sure
+                                                     to install it straight.
+
+
+
+
+                                                                                                 125
+STEALTHBURNER                                                       WWW.SIBOOR.COM
+
+
+
+
+                                                  Heat Set Insert
+
+
+
+
+      FLUSH WITH SURFACE
+      The heatset insert needs to sit flush or
+      slightly below the surface of the printed
+      part.
+
+
+
+126
+STEALTHBURNER                                           WWW.SIBOOR.COM
+
+
+
+
+          M3×16 SHCS
+
+
+
+
+                   BMG Kit
+
+
+
+
+   LUBRICATE BEARINGS
+   A lubrication film is required to ensure
+   smooth operation and longevity.
+                                              M3 shim
+
+
+
+
+                                                                   127
+STEALTHBURNER                                                      WWW.SIBOOR.COM
+
+
+
+
+          MR85 Bearing                                 M3×6 FHCS
+
+
+
+                BEARING FIT
+                Fully seat the bearing into the plastic pocket.
+                Apply even pressure to insert them. Avoid
+                pressing on the inner ring of the bearing.
+
+
+
+128
+STEALTHBURNER                                                                                              WWW.SIBOOR.COM
+
+
+
+      IMPORTANT NOTICE ON MR85 BEARINGS                DRIVE GEAR
+      An MR85 bearing is pre-installed and precisely   Make sure the set screw in the filament drive
+      positioned next to the 50T reduction gear.       gear is seated against the notch in the shaft.
+      Under normal circumstances, do not attempt to    Carefully tighten the set screw, the head is easy
+      forcibly remove it, as this may cause damage.    to strip
+
+
+
+
+   INITIAL POSITION
+   The final position is set later.
+
+
+                            15.6mm                     THREAD LOCKER
+                                                       The final position of the drive gear is set in a later step. Common thread
+                                                       lockers have a long enough working time to complete the steps without
+                                                       issues.
+
+                                                       Familiarize yourself with the steps on the next 3 pages before you apply
+                                                       thread locker.
+                                                       Complete the steps on the next 3 pages after applying the thread locker.
+
+
+
+
+                                                                                                                                    129
+STEALTHBURNER   WWW.SIBOOR.COM
+
+
+
+
+130
+STEALTHBURNER                                                                                    WWW.SIBOOR.COM
+
+
+
+
+                                                         M3×25 SHCS
+
+
+
+
+           DON’T OVERTIGHTEN                                          INITIAL ALIGNMENT CHECK
+           Tighten until the plastic bends and cracks.                Check if the filament path aligns with the
+           Back up 2 turns, discard parts, reprint and try            toothed section of the drive gear.
+           again.
+
+
+
+
+                                                                                                                   131
+STEALTHBURNER                                                            WWW.SIBOOR.COM
+                                       CHECK ALIGNMENT
+                                       With the filament inserted, verify if
+                                       the filament path and drive gear are
+                                       aligned.
+                                        Loosen the set screw and adjust the
+                                       position of the drive gear if required.
+
+                  Filament
+
+
+      INSERT FILAMENT
+      Insert a piece of 1.75mm
+      filament into the extruder.
+
+
+
+
+                                    CHECK FOR CLEARANCE
+                                    The drive shaft must not touch the motor housing. Make sure
+                                    it does not sit above the surface of the printed part.
+                                    Check if the shaft has sufficient clearance when fully seated.
+                                    Depending on the shafts tolerances you may need to adjust
+                                    the position of the drive gear or sand the face of shaft.
+
+
+
+132
+STEALTHBURNER   WWW.SIBOOR.COM
+
+
+
+
+                M3×25 SHCS
+
+
+
+
+                             133
+STEALTHBURNER        WWW.SIBOOR.COM
+
+
+
+
+                M3×25 SHCS
+
+
+
+
+ 134
+STEALTHBURNER                                                                     WWW.SIBOOR.COM
+
+
+
+
+                                                             ANTI SQUISH THINGYMAJIG
+                                                             Softer and flexible materials will deform
+                                                             and extrude poorly under too much tension.
+                                                             ClockWork2 adds an adjustment feature to set the
+                                                             minimum distance between the drive gear and
+                                                             the idler, limiting the squish on the filament, and
+                                                             to prevent the gears from meshing too tightly or
+                                                             binding up the extruder.
+
+
+
+
+       TENSION KNOB
+       Turning the thumb screw clockwise will increase the
+       tension and grip on the filament. Too much tension
+       will result in print issues.
+
+
+
+
+                                                                                                                   135
+STEALTHBURNER                                                                    WWW.SIBOOR.COM
+
+
+
+
+                                                                                 M3×30 SHCS
+
+
+             Nema14 Stepper
+
+
+
+
+                                   DON’T TIGHTEN
+                                   The motor position will be
+                                   adjusted in the next steps. Don’t
+                                   fully tighten just yet.
+
+                       M3×8 SHCS
+
+                                                ACCESS HOLE
+                                                The second motor bolt can be
+                                                accessed from the front of the
+       M3 shim                                  extruder.
+
+
+
+
+ 136
+STEALTHBURNER                                                              WWW.SIBOOR.COM
+
+
+
+
+                SET GEAR MESHING
+                Adjust the stepper motor position so
+                that the motor and extruder gear teeth
+                fully mesh /overlap with each other.
+                There should be a very small gap
+                between the faces of the gear teeth;
+                the gears must not press tightly against
+                each other.
+
+
+
+                                                                   TIGHTEN WHEN DONE
+                                                                   Don’t forget to tighten the
+                                                                   second motor bolt after
+                                                                   adjusting
+
+
+                                CHECK GEAR PLAY
+                                The gear should have a slight play and
+                                should not be fully tight against the
+                                pinion. Adjust the position of the motor
+                                until you have a faint play
+
+
+
+
+                                                                                                 137
+STEALTHBURNER                            WWW.SIBOOR.COM
+
+
+
+
+                M3×10 SHCS   M3×8 SHCS
+
+
+
+
+138
+STEALTHBURNER                                                                               WWW.SIBOOR.COM
+
+
+
+                                              EBB SB2209 CAN (RP2040)
+    SETTING FAN OUTPUT VOLTAGE
+    Insert the jumper here to set the
+    fan output voltage to 24V.
+
+                                                                                           CAN Board HEAT SINK
+
+
+
+
+    CHECKING THE DIP SWITCHES
+    Verify that the dip switches are set
+    as shown in the image. This is the
+    configuration for the 2-wire PT1000.
+
+
+
+
+    CAN-120R JUMPER
+    Insert the jumper here for the CAN-120R
+    to enable proper CAN communication.
+                                              WHERE DO I FIND THE JUMPERS
+                                              The jumpers aren't packaged with the can board,
+                                              but are in the same compartment where the can board was shipped in.
+
+
+                                                                                                                    139
+STEALTHBURNER                           WWW.SIBOOR.COM
+
+
+
+
+                             EBB SB2209 CAN (RP2040)
+
+
+
+
+                M3×12 BHCS
+
+
+
+140
+STEALTHBURNER                                                      WWW.SIBOOR.COM
+
+
+
+
+        F623 Bearing          M3×20 SHCS
+
+
+                       DON’T OVERTIGHTEN
+                       The drag chain bracket should rotate smoothly 360°.
+
+
+
+
+                                                                              141
+STEALTHBURNER                                                WWW.SIBOOR.COM
+
+
+
+
+                OPEN LATCH
+                Undo the filament latch to expose the
+                bolt pocket for the cable cover.
+
+
+
+
+                                                        M3×16 SHCS
+
+
+
+
+142
+RAPIDO V2.0                                                                                       WWW.SIBOOR.COM
+
+
+
+
+                                                  DON’T OVER-TIGHTEN
+                                                  The bolt is threaded directly
+                                                  into plastic.
+
+
+
+
+                                                                                             M3×6 BHCS
+
+
+
+                                                                             CABLE COVER
+                                                                             The cable cover can be secured using M3×6 BHCS screws,
+                                                                             but not now, as we still need to do the wiring.
+        ACCESS HOLE
+        The bolt drive can be accessed from the
+        front of the extruder.
+
+
+
+
+                                                                                                                             143
+STEALTHBURNER   WWW.SIBOOR.COM
+
+
+
+
+144
+STEALTHBURNER                                                 WWW.SIBOOR.COM
+
+
+                                                         0°
+                                                       12
+
+
+
+
+         HEATING ASSEMBLY
+         Rotate the entire heating assembly 120°,
+         which will help with the subsequent wiring.
+
+
+
+
+                                                                         145
+STEALTHBURNER   WWW.SIBOOR.COM
+
+
+
+
+ 146
+STEALTHBURNER   WWW.SIBOOR.COM
+
+
+
+
+                           147
+STEALTHBURNER                       WWW.SIBOOR.COM
+
+
+
+
+                      M2.5×8 SHCS
+
+
+
+
+                M3×16 SHCS
+
+
+
+
+148
+STEALTHBURNER                                                                                  WWW.SIBOOR.COM
+
+
+           PTFE TUBE
+           Where is the PTFE tube? It is usually a 2-meter
+           white tube that needs to be cut to size.               PTFE STICKOUT
+                                                                  The PTFE tube should stick out 11mm
+                                                                  above the surface of the printed part.
+
+
+           PTFE Tube
+                                           33
+
+                                                             11
+
+
+
+
+                                                                                                           149
+STEALTHBURNER                                      WWW.SIBOOR.COM
+
+
+
+
+        REMOVE SUPPORT
+        Remove built-in supports (highlighted in
+        the image) with flush cutters.
+
+
+
+
+150
+STEALTHBURNER                                            WWW.SIBOOR.COM
+
+
+
+                                    TOOLHEAD LED RIGHT
+
+
+
+                TOOLHEAD LED LEFT
+
+
+
+
+                                    LOGO LED
+
+
+
+
+                                                                    151
+STEALTHBURNER             WWW.SIBOOR.COM
+
+
+
+
+      TOOLHEAD LED LEFT   TOOLHEAD LED RIGHT
+
+
+
+
+152
+RAPIDO V2.0                                     WWW.SIBOOR.COM
+
+
+
+
+              DIFFUSER INSERTION
+              Insert the printed parts and push them towards the front.
+
+
+
+
+                                                                          153
+STEALTHBURNER                                        WWW.SIBOOR.COM
+
+
+
+
+                LED WIRE ROUTING
+                Route the LED wires as shown; wires exit
+                on the right side.
+
+
+
+
+154
+STEALTHBURNER                                WWW.SIBOOR.COM
+
+
+
+
+                SUPPORT STRUCTURE
+                The highlighted parts are built-in support
+                structures. They are designed to break
+                during the fan installation.
+
+
+
+
+                                                             155
+STEALTHBURNER                                            WWW.SIBOOR.COM
+
+
+
+
+                                              4010 Fan
+
+
+
+
+       FAN ORIENTATION
+       Rotate the fan so that the wires
+       exit on the top and the air is
+       pushed “inwards”.
+
+
+
+
+                 FAN INSERTION
+                 Insert the fan at a slight angle
+                 and clip it into place.
+                 Mind the fan orientation.
+
+
+
+
+ 156
+STEALTHBURNER                            WWW.SIBOOR.COM
+
+
+
+
+         FAN WIRE ROUTING
+         Route the fan wires as shown,
+         exiting on the right side
+
+
+
+
+                                                    157
+STEALTHBURNER                                                               WWW.SIBOOR.COM
+
+
+
+
+                                                              5015 Blower
+
+
+
+
+        FAN PREPARATION
+        Remove the front of the 5015 fan. Clip off and file
+        down the stock mounting ears.
+
+
+
+
+        5015 Blower Wiring Instructions
+        The 5015 blower has short wires by design.
+        Separate the 2 wires from each other to make
+        wire routing easier
+
+
+
+
+158
+STEALTHBURNER   WWW.SIBOOR.COM
+
+
+
+
+                           159
+STEALTHBURNER                                                    WWW.SIBOOR.COM
+
+
+         The 5015 cable is a very tight fit.
+         Plug it in before mounting the EBB SB0000
+
+
+
+
+           EBB SB0000
+                                                     M3×8 BHCS
+
+
+
+
+160
+STEALTHBURNER                                                                         WWW.SIBOOR.COM
+
+                           5015 Blower
+
+
+
+
+                                         REASON FOR TIGHTLY DESIGNED CABLES
+                                         The cables are designed to be so compact to prevent the
+                                         Cartographer's four cables and the 5015 blower cables
+                                         from overlapping. This ensures that the faceplate and the
+                   LED                   CW2 extruder can be properly aligned.
+
+                4010 Fan
+
+
+
+
+                                                                                                     161
+STEALTHBURNER                                                                                   WWW.SIBOOR.COM
+
+
+           TENSIONING THE BELTS. AGAIN.
+
+           The belts were tensioned before, but you may notice that the belts have now become loose.
+           This is because the tension has now been distributed more evenly.
+           Re-tighten the belts before continuing with the next steps.
+
+
+
+
+162
+Cartographer                           WWW.SIBOOR.COM
+
+
+
+
+               UHF Extension Block
+
+
+
+               Cartographer V3 Probe
+
+
+
+               M3×16 BHCS
+
+
+
+
+                                                  163
+Cartographer                           WWW.SIBOOR.COM
+
+
+
+
+               Cartographer V3 Probe
+                     CAN Cable
+
+
+
+
+ 164
+Cartographer   WWW.SIBOOR.COM
+
+
+
+
+                          165
+STEALTHBURNER                WWW.SIBOOR.COM
+
+
+
+
+                M3×12 SHCS
+
+
+
+
+ 166
+STEALTHBURNER                                  WWW.SIBOOR.COM
+
+
+                            Allow about 3 mm
+
+
+
+
+                M3×8 SHCS
+
+
+
+
+                                                          167
+STEALTHBURNER   WWW.SIBOOR.COM
+
+
+
+
+168
+STEALTHBURNER                             WWW.SIBOOR.COM
+
+
+
+
+           M3×25 SHCS
+
+
+
+
+                                      Aligning EBB CAN Board Pins
+                        Ensure the pins of the EBB CAN board are
+        M3×50 SHCS
+                        properly aligned to avoid any short circuits.
+
+
+
+
+                                                                        169
+STEALTHBURNER                                                            WWW.SIBOOR.COM
+
+
+
+
+                              X-Axis Switch                 Nema14 Stepper
+
+
+                Rapido V2.0
+
+                                              Rapido V2.0
+
+
+
+
+170
+WIRING PREP   WWW.SIBOOR.COM
+
+
+
+
+                         171
+WIRING PREP                                                  WWW.SIBOOR.COM
+                                                    Top
+
+
+
+
+                                                    Fro
+                                                       nt
+
+
+
+
+                                             Back
+          6×10 Drag chain head   M3×6 FHCS
+
+
+
+
+                                                            M5 T-NUT
+
+
+
+
+172
+WIRING PREP         WWW.SIBOOR.COM
+
+
+
+
+       M5×10 BHCS
+
+
+
+
+                               173
+WIRING PREP                WWW.SIBOOR.COM
+
+
+              Drag chain
+
+
+
+
+ 174
+WIRING PREP                                   WWW.SIBOOR.COM
+
+
+                          SECURING CABLES WITH ZIP TIES
+
+              CAN Cable
+
+                             Cable tie
+
+
+
+
+                                                          175
+      WIRING PREP   WWW.SIBOOR.COM
+
+
+
+
+176
+WIRING PREP                                             WWW.SIBOOR.COM
+
+
+
+
+    CAN CABLE
+    Carefully peel off the black rubber sheath of
+    the CAN cable to ensure the internal wires
+    are not damaged, allowing them to be
+    hidden within the groove of the extrusion.
+
+    While removing the connector and peeling off
+    the protective sheet, make sure to keep the green
+    and yellow twisted pair cables intact and do not
+    untwist them. Untwisting these cables can lead
+    to significant communication issues.
+
+
+
+
+                                                                   177
+      WIRING PREP               WWW.SIBOOR.COM
+
+
+
+
+                    Motor Extension Cables
+
+
+
+
+178
+WIRING PREP                            WWW.SIBOOR.COM
+
+
+
+
+                         CAN Cable
+
+
+
+              Motor Extension Cables
+
+
+
+
+                                                  179
+WIRING PREP                               WWW.SIBOOR.COM
+
+
+
+
+              Black Slot 6mm Flat Strip
+
+
+
+
+180
+WIRING PREP                                                          WWW.SIBOOR.COM
+
+
+
+
+                           Y-Axis Switch
+
+
+
+
+              M2×10 SHCS                   Black Slot 6 Flat Strip
+
+
+
+
+                                                                                181
+WIRING PREP                       WWW.SIBOOR.COM
+
+
+
+
+                     M3×8 SHCS
+
+
+
+
+              M3 Hammerhead Nut
+
+
+
+
+182
+WIRING PREP                       WWW.SIBOOR.COM
+
+
+
+
+        Black Slot 6 Flat Strip
+
+
+
+
+                                             183
+WIRING PREP                                                        WWW.SIBOOR.COM
+
+                                               M3×8 SHCS     M3×6 FHCS
+
+
+
+
+              Heat Set Insert   M3 Hammerhead Nut                10×11 Drag chain head
+
+
+
+                                                                                    Top
+
+
+
+
+                                                      73mm               Front
+
+
+
+                                                                                   Back
+
+
+
+
+ 184
+WIRING PREP                                       WWW.SIBOOR.COM
+
+
+
+
+              10×11 Drag chain head
+
+
+
+
+                                      M3×6 FHCS
+
+
+
+
+                                                             185
+WIRING PREP                            WWW.SIBOOR.COM
+
+
+
+
+              INSTALLING CABLES IN THE DRAG CHAIN
+              Please note that the drag chain can be opened.
+              Use a small screwdriver or tweezers to open
+              the drag chain, then install the cables.
+              The hotbed cable path is shown in the diagram.
+
+
+
+
+ 186
+WIRING PREP                                                                                     WWW.SIBOOR.COM
+
+                                              DRIVER VOLTAGE SELECTION
+                                              Set the drive voltage to independent
+                                              power supply mode, as shown in the blue box.
+
+
+
+
+                                                                                             TMC DRIVERS - UART MODE
+                                                                                             For TMC2209,
+                                                                                             Insert jumpers as shown in the blue box.
+
+
+
+                                                                                             TMC DRIVERS - UART MODE
+                                                                                             For TMC2240,TMC5160T,TMC5160T Pro
+                                                                                             Insert jumpers as shown in the blue box.
+                                  MANTA M8P
+
+
+
+
+         SETTING FAN OUTPUT VOLTAGE           CAN-120R JUMPER
+         Insert the jumper here to set the    Insert the jumper here for the CAN-120R
+         fan output voltage to 24V.           to enable proper CAN communication.
+
+
+
+                                                                                                                            187
+WIRING PREP                                                          WWW.SIBOOR.COM
+
+
+
+                                          WIFI ANTENNA
+              CB2 Black Heat Sink
+
+
+
+
+                                                         Heat Sink
+
+
+          BTT CB2
+
+
+
+                                         Heat Sink
+                                                                     TMC2240×4
+
+
+
+
+                                    TMC2209×3
+
+
+
+
+188
+WIRING PREP                                                                  WWW.SIBOOR.COM
+
+
+                                                              TMC2240   TMC2209   TMC2240
+
+
+
+
+                                                  BTT CB2
+                      MANTA M8P
+
+
+
+
+         CHECKING DRIVER POSITION
+         Check that the driver is inserted in the correct
+         position to avoid short-circuiting the motherboard
+
+
+                                                                                            189
+WIRING   WWW.SIBOOR.COM
+
+
+
+
+190
+MANTA M8P V2.0 PIN OUT   WWW.SIBOOR.COM
+
+
+
+
+                                    191
+TRIDENT JUNE MANTA M8P WIRING   WWW.SIBOOR.COM
+
+
+
+
+192
+WIRING-110/220V                                      WWW.SIBOOR.COM
+
+
+                   Filtered
+                  Power Inlet      Heatbed
+
+
+
+
+                                      power
+                                      supply
+
+
+
+
+                                MANTA M8P      SSR
+
+
+
+
+                                                                193
+WIRING-24V                                      WWW.SIBOOR.COM
+
+
+
+               Heatbed     EBB 2209 (RP20240)
+
+
+
+
+                  power
+                  supply
+
+
+
+
+             MANTA M8P          SSR
+
+
+
+
+194
+WIRING-MOTOR                                                         WWW.SIBOOR.COM
+
+
+                    Y1 Motor           Z1 Motor           X1 Motor
+
+
+
+
+                                     power
+                                     supply
+
+
+
+
+                                MANTA M8P
+                                MANTA M8P         SSR
+                                                   SSR
+
+
+
+
+               Z0 Motor                                        Z2 Motor
+                     X0 Motor                            Y0 Motor
+
+
+
+                                                                                195
+WIRING-OTHER                                                      WWW.SIBOOR.COM
+
+                           Heat bed      EBB 2209 (RP20240)
+
+                                                      Y Endstop
+
+
+
+
+                           power
+                           supply
+
+
+
+
+                                               SSR
+               MANTA M8P
+
+
+
+
+                           5’’ display
+
+
+
+
+ 196
+WIRING-FAN                                                                       WWW.SIBOOR.COM
+
+                  12032 Blower                Exhaust Fan
+
+
+
+
+                                                                  WHAT DO THE GRAY BOXES MEAN?
+
+                                       power                      The gray boxes symbolizes parts
+                                       supply                     that have not yet been assembled
+                                                                  in the current progress,
+                                                                  but are shown in advance for
+                                                                  wiring demonstration purposes.
+ Controller Fan
+
+                                                                  CLOSE THE CABLE MANAGEMENT DUCT?
+                                 Driver Fan
+                                                                  It is not the best time to close the cable
+                                                            SSR   management duct now.
+                                     MANTA M8P                    I will remind you on page 221.
+
+
+
+
+                                        5’’ display
+
+
+
+
+                                                                                                               197
+M8P THERMAL MODULE                                     WWW.SIBOOR.COM
+
+
+                                         4010 FAN WIRING
+
+
+
+                 4010 FAN
+
+
+      4010 FAN
+
+
+                            M3×10 SHCS
+
+
+
+
+198
+M8P THERMAL MODULE                  WWW.SIBOOR.COM
+
+
+
+      Heat Set Insert
+
+
+
+
+                        M3×6 BHCS
+
+
+
+
+                                               199
+M8P THERMAL MODULE                                                    WWW.SIBOOR.COM
+
+      MOUNTING THE DRIVE HEATSINK MODULE
+      Remove the two M3×6 BHCS screws used to secure the mainboard,
+      then use M3×25 SHCS screws to mount the drive heatsink
+      module onto the Manta M8P board.
+
+
+
+
+                            M3×25 SHCS
+
+
+
+
+                                              MANTA M8P
+
+
+
+
+200
+DECK                          WWW.SIBOOR.COM
+
+
+
+
+       Flat Anti-Slip Strip
+
+
+
+
+                                         201
+DECK   WWW.SIBOOR.COM
+
+
+
+
+202
+DECK                                                                          WWW.SIBOOR.COM
+
+
+       Notch Position Awareness
+       Pay attention to the notch position to distinguish
+       between the top and bottom surfaces.
+
+
+
+
+                                                            Heat Set Insert
+
+
+
+
+                                                                               M3×8 BHCS
+
+
+
+
+                                                                                           203
+DECK                                                                                     WWW.SIBOOR.COM
+
+
+       It's pretty cool, right? We can open the electrical compartment without flipping the printer,
+       and the rubber Flat Anti-Slip Strip also provides a good sealing effect.
+
+
+
+
+ 204
+12032 PART FANS   WWW.SIBOOR.COM
+
+
+
+
+                             205
+12032 PART FANS                                                                             WWW.SIBOOR.COM
+
+
+                                                                             12032 Blower
+
+
+
+
+                     Heat Set Insert
+
+
+
+
+       HOW TO PASS THE XH2.54 CONNECTOR THROUGH A HOLE
+       You can carefully remove the pins from the XH2.54 connector
+       using needle-nose pliers, then pass the connector through the hole.
+       Once done, reinstall the pins back into the connector.
+       You can refer to this video tutorial:
+       https://www.youtube.com/watch?v=q8tU_NEZK9g
+
+
+
+
+ 206
+12032 PART FANS                WWW.SIBOOR.COM
+
+
+
+
+                  M3×12 BHCS
+
+
+
+
+ 208                                      207
+12032 PART FANS        WWW.SIBOOR.COM
+
+
+
+
+         M3 T-Nut ×4
+
+
+
+
+           M3×8 SHCS
+
+
+
+
+ 208
+12032 PART FANS-WIRING                                  WWW.SIBOOR.COM
+
+
+         Adapter boards
+
+
+
+
+                                                 M3×8 SHCS
+         Foam Tape 3mm
+
+
+
+
+                                 Black Slot 6mm Flat Strip
+
+
+
+
+      M3×8 SHCS
+
+
+
+
+             M3 Hammerhead Nut
+
+
+
+
+                                                                   209
+FUME PACK   WWW.SIBOOR.COM
+
+
+
+
+ 210
+FUME PACK                                                                  WWW.SIBOOR.COM
+            IMPORTANT NOTICE
+            Ensure to distinguish the poles of the round magnets;
+            otherwise, the filter bag will not attach to
+            the main body of the filter module.
+
+
+
+                                               PC4-01 Pneumatic
+                                                  Connector          Heat Set Insert
+
+
+
+
+                             6×3 Magnet
+
+
+
+
+                                                                    6×3 Magnet
+                            Heat Set Insert
+
+
+
+
+                                                                                       211
+FUME PACK                                   WWW.SIBOOR.COM
+
+       Heat Set Insert
+
+
+
+
+                              5015 Blower
+
+
+
+
+                         M3×8 BHCS
+
+
+
+
+ 212
+FUME PACK               WWW.SIBOOR.COM
+
+
+
+
+            M3×8 BHCS
+
+
+
+
+                                   213
+FUME PACK                                                                          WWW.SIBOOR.COM
+
+                                                 Activated carbon
+
+
+
+
+       REPLACING ACTIVATED CARBON GRANULES
+       Pour in activated carbon granules. They should be replaced
+       regularly based on usage frequency to achieve the best filtering results.
+
+
+
+
+ 214
+FUME PACK   WWW.SIBOOR.COM
+
+
+
+
+                       215
+FUME PACK                               WWW.SIBOOR.COM
+
+
+
+
+            M3×12 SHCS    M3×12 SHCS
+
+
+
+
+                          TPU Seal
+
+
+
+                         APPLY FOAM TAPE
+                         Use foam tape on the contact areas
+                         between the panels and the frame to
+                         mitigate noise from vibrations.
+
+
+
+
+ 216
+FUME PACK   WWW.SIBOOR.COM
+
+
+
+
+                       217
+FUME PACK-WIRING     WWW.SIBOOR.COM
+
+
+
+
+         M3×8 BHCS
+
+
+
+
+ 218
+FUME PACK                          WWW.SIBOOR.COM
+
+
+                            M5 T-Nut ×2
+
+
+
+
+            Foam Tape 1mm
+
+
+
+
+                                              219
+      FUME PACK           WWW.SIBOOR.COM
+
+
+
+
+                  M5×10 BHCS
+
+
+
+
+220
+FUME PACK-WIRING                                              WWW.SIBOOR.COM
+
+
+
+                                                  FUME PACK
+
+
+
+
+      M3×8 SHCS
+
+
+
+
+                             M3 Hammerhead Nut
+
+     Foam Tape 3mm
+
+
+
+
+                                                              Black Slot 6mm Flat Strip
+
+
+
+
+                M3×8 SHCS
+
+    M3 Hammerhead Nut
+
+  WHERE IS THE CABLE?
+  Do you remember the XH2.54 extension cable
+  reserved on page 65? Now it's time to use it.
+
+                                                                                      221
+FUME PACK                                                                                   WWW.SIBOOR.COM
+
+
+
+                                  Top
+
+
+
+
+                                                                          Left
+                                                                                             Right
+
+
+
+
+                           Back
+
+
+
+
+      midspan_panel_clip_4mm_x7     corner_panel_clip_4mm_x8   midspan_panel_clip_6mm_x7    corner_panel_clip_6mm_x8
+
+
+
+
+        7mm                       7mm                          10mm                        10mm
+
+
+
+
+222
+FUME PACK                                                                                 WWW.SIBOOR.COM
+
+        midspan_panel_clip_4mm
+
+  corner_panel_clip_4mm
+
+
+
+
+                                 M3×8 SHCS
+
+
+             M3 Hammerhead Nut
+
+
+
+
+            HAMMERHEAD NUTS?
+            A drop of thread locker will turn the hammerhead nuts into a 1/4 turn quick
+            release for the panels. Best done once the assembly is finished.
+
+
+                                                                                                     223
+SPOOL HOLDER                       WWW.SIBOOR.COM
+
+
+
+
+               M3×8 SHCS
+
+
+
+
+               M3 Hammerhead Nut
+
+
+
+
+ 224
+SPOOL HOLDER                WWW.SIBOOR.COM
+
+
+
+
+                M5 T-NUT
+
+
+
+
+               M5×16 BHCS
+
+
+
+
+                                       225
+SPOOL HOLDER   WWW.SIBOOR.COM
+
+
+
+
+ 226
+CLICKYCLACKY DOOR   WWW.SIBOOR.COM
+
+
+
+
+                               227
+CLICKYCLACKY DOOR                                    WWW.SIBOOR.COM
+
+
+        M5×45 Long pin              M5×7×8 Bushing
+
+
+
+
+                   M3×8 SHCS   ×2                     ×2
+
+
+
+ 228
+CLICKYCLACKY DOOR                                                              WWW.SIBOOR.COM
+
+
+
+                                          IMPORTANT NOTICE                       M3 Hammerhead Nut
+                                          Ensure to distinguish the poles of the round magnets.
+
+            M5×45 Long pin
+
+                                                       6×3 Magnet
+
+            M3×8 SHCS
+
+                                     M5×7×8 Bushing
+
+                        6×3 Magnet
+
+
+
+
+                                                                           M5×7×8 Bushing
+
+
+
+                                                             6×3 Magnet
+
+
+
+
+                        6×3 Magnet
+
+
+            M5×45 Long pin
+
+
+
+                                                                                                     229
+CLICKYCLACKY DOOR                                                                          WWW.SIBOOR.COM
+
+
+
+                    IMPORTANT NOTICE
+                    Ensure to distinguish the poles of the round magnets.
+                                                                             M3×8 SHCS
+
+
+
+                                                                                               M3 T-nuts
+
+                                                                         M3×8 BHCS
+
+                                           6×3 Magnet
+
+
+                                                                               M3×8 SHCS
+
+
+
+
+                                                       Heat Set Insert
+
+          6×3 Magnet
+
+
+
+
+                                           6×3 Magnet
+
+
+
+
+ 230
+CLICKYCLACKY DOOR   WWW.SIBOOR.COM
+
+
+
+
+                               231
+CLICKYCLACKY DOOR         WWW.SIBOOR.COM
+
+
+
+
+                    M3 T-Nut ×2
+
+
+
+
+                    M3 T-Nut ×2
+
+
+
+
+ 232
+CLICKYCLACKY DOOR   WWW.SIBOOR.COM
+
+
+
+
+                         M3×8 SHCS
+
+
+
+
+                                     233
+CLICKYCLACKY DOOR                           WWW.SIBOOR.COM
+
+
+
+
+           B Extrusion
+
+
+
+
+                                       ×2
+                         A Extrusion
+
+
+
+
+234
+CLICKYCLACKY DOOR                                                             WWW.SIBOOR.COM
+
+
+                                      TRIMMING METHOD FOR IMPROVED SEALING
+                                      Use a utility knife or scissors to trim the edges
+                                      into sharp angles for better sealing.
+
+
+
+
+       Black U-shaped sealing strip
+
+
+
+                                                  Black U-shaped sealing strip
+
+
+
+
+                                                                                     ×2
+
+
+
+
+                                                                                          235
+CLICKYCLACKY DOOR            WWW.SIBOOR.COM
+
+
+
+
+                Door Panel
+
+
+
+
+ 236
+CLICKYCLACKY DOOR                   WWW.SIBOOR.COM
+
+
+
+
+               M3 T-Nut ×2   M3×8 SHCS
+
+
+
+
+               M3 T-Nut ×2   M3×8 SHCS
+
+
+
+
+                                               237
+CLICKYCLACKY DOOR                         WWW.SIBOOR.COM
+
+
+
+
+                    M3 T-Nut ×2
+
+
+
+
+                                  M3×20 SHCS
+
+
+
+
+ 238
+CLICKYCLACKY DOOR                                                          WWW.SIBOOR.COM
+
+
+
+
+                    Foam Tape 3mm
+
+
+
+
+                                    PREVENTING RUBBING
+                                    The Foam Tape is placed at a higher position on the extrusion
+                                    to prevent it from rubbing against the skirt net.
+
+
+
+                                                                                                    239
+CLICKYCLACKY DOOR   WWW.SIBOOR.COM
+
+
+
+
+ 240
+CLICKYCLACKY DOOR   WWW.SIBOOR.COM
+
+
+
+
+                               241
+PANELS   WWW.SIBOOR.COM
+
+
+
+
+ 242
+PANELS                                                                                            WWW.SIBOOR.COM
+
+
+
+
+                                      Foam Tape 3mm
+
+
+
+
+     APPLY FOAM TAPE                                             APPLYING FOAM TAPE TO THE RIGHT SIDE
+     Use 3mm foam tape on the contact areas between the panels   Apply Foam Tape (3mm) to the right side of the printer
+     and the frame to mitigate noise from vibrations.            in the same manner. This step is not repeated here.
+
+
+
+                                                                                                                          243
+PANELS                                                                                     WWW.SIBOOR.COM
+
+
+         IMPORTANT NOTICE
+         If you have purchased the REINFORCEMENT and CNC Metal Diagonal Rod,
+         now is the time to install them. Please refer to pages 243-245.
+
+
+
+                                                                                            ×2
+
+
+
+
+                        M3×12 SHCS
+
+
+
+
+                                                                       M3 Hammerhead Nut
+
+
+
+
+                    midspan_panel_clip_6mm
+
+             corner_panel_clip_6mm
+
+
+
+
+ 244
+PANELS                                                            WWW.SIBOOR.COM
+
+
+
+
+         APPLYING FOAM TAPE TO THE RIGHT SIDE
+         Apply Foam Tape (3mm) to the right side of the printer
+         in the same manner. This step is not repeated here.
+
+                                                                             245
+PANELS                                                                     WWW.SIBOOR.COM
+
+
+
+
+         Foam Tape 1mm
+
+
+
+
+               APPLY FOAM TAPE
+               Use 1mm foam tape on the contact areas between the panels
+               and the frame to mitigate noise from vibrations.
+
+
+ 246
+PANELS                                                WWW.SIBOOR.COM
+
+
+
+
+                  M3×8 SHCS
+
+
+
+
+                                        M3 Hammerhead Nut
+
+
+
+
+               midspan_panel_clip_4mm
+
+         corner_panel_clip_4mm
+
+
+
+
+                                                                 247
+PANELS          WWW.SIBOOR.COM
+
+
+
+
+         M5 T-Nut
+
+
+
+
+ 248
+APPENDIX 1-REINFORCEMENT                                                                          WWW.SIBOOR.COM
+
+
+                 IMPORTANT NOTICE
+                 The products displayed on this page are not included in the standard package.
+                 If you have not purchased additional items, please skip this section.
+
+
+
+
+      M5 T-Nut
+
+
+
+
+                                        M3 T-Nut×7
+
+
+         Reinforcement                                                                M3×8 FHCS
+
+
+
+
+                                                                                                             249
+APPENDIX 1-REINFORCEMENT                                                               WWW.SIBOOR.COM
+
+
+       IMPORTANT NOTICE
+       The products displayed on this page are not included in the standard package.
+       If you have not purchased additional items, please skip this section.
+
+
+
+
+250
+APPENDIX 2-DIAGONAL ROD                                                                      WWW.SIBOOR.CO
+
+
+    IMPORTANT NOTICE
+    The products displayed on this page are not included in the standard package.
+    If you have not purchased additional items, please skip this section.
+
+
+
+
+                                                                       M5×10 BHCS
+
+
+
+
+                   M5 T-Nut                                      M5×12 BHCS
+                                                                                    Diagonal Rod
+
+
+
+
+                                                                                                   251
+                            WWW.SIBOOR.COM
+
+
+
+
+       -SIBOOR-
+  Trident [JUNE] ASSEMBLY
+
+
+
+
+250                                     252
+

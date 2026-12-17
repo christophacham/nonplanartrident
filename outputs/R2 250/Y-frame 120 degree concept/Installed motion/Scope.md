@@ -1,0 +1,9 @@
+# Y120 installed movement
+
+Open Y120 in Trident.html in a recent browser with WebGL 2. All geometry is embedded. Play cycle moves from level to +65 mm, then −80 mm and back to level, tilts to 20°, sweeps the downhill direction, and returns to level. Angles and lifts are commanded positions in an ideal rigid model. The 24-second playback speed is for illustration.
+
+The model uses the 249 Y120 bodies and the chassis from the local Onshape assembly export. The three pivots stay on their vertical lines. The bed plane changes orientation, the sliders follow the radial rails and the roll shafts rotate. The fixed gantry is at one position. Fine threads are represented by nominal cylinders. Small fixed details are hidden for display and mirrored front foot details are visual references.
+
+Chassis check.csv lists 2,173 separate, discrete tests of the moving bed against 685 fixed mesh components in the chassis, Z drives, feet, rear and undershield, and gantry groups. T8 flange contacts with the screws and MGN9H contacts with the guides are excluded. Recurring guide contacts count the 12 guide-fitting pairs found in the level reference. No additional contacts appeared in the 1,839 poses inside the configured travel and plane limits. These are sampled intersections and cannot quantify tolerances or rule out interference between samples.
+
+The live limits use −110 to +90 mm for each support relative to level, the rail-stop positions and a conservative −172 mm plane above the plate in the printer coordinate system. The plane is a design reference, not a nozzle clearance measurement. Moving a slider outside a limit shows the requested pose with a warning. The live viewer does not run the full mesh collision test. The toolhead, moving wiring, print, heat, load and motor dynamics are excluded. Do not use the displayed ranges as machine settings.

@@ -1,0 +1,206 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chaineless wiring · Trident R2 250</title>
+<style>html{scroll-behavior:smooth}body{margin:auto;background:#f4f7fa;color:#1e3243;font:16px/1.54 system-ui,sans-serif}nav{background:#192635;color:white;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;padding:14px 5%}nav b{border-left:7px solid #ed352d;padding-left:14px;letter-spacing:.08em}nav a{border-radius:5px;padding:6px 16px;background:#eef8ff;text-decoration:none}main{max-width:940px;margin:32px auto;background:#fff;border:1px solid #dfe7ed;border-radius:16px;padding:3% 4%}h1{font-size:clamp(25px,4vw,37px);line-height:1.15;margin:0 0 14px}h2{font-size:23px;margin-top:38px;line-height:1.25}a{color:#006d70;text-decoration-thickness:1px;text-underline-offset:2px}table{border-collapse:collapse;display:table;width:100%;font-size:15px}th{text-align:left;background:#e5edf3}td,th{padding:12px;vertical-align:top;border-bottom:1px solid #dce5ed}td:first-child{font-weight:600;width:23%}li{padding:5px 0}.scroll{overflow-x:auto}.swatches{display:flex;flex-wrap:wrap;gap:13px;padding:10px 0 20px;font-size:14px}.swatches i{display:inline-block;height:15px;width:21px;box-shadow:inset 0 0 0 1px #1112;margin-right:6px;border-radius:3px;vertical-align:middle}p strong{color:#1d3952}main>p:nth-of-type(2){border-left:4px solid #ea453b;padding:10px 16px;background:#fff4ee}@media(max-width:620px){body{font-size:15px}main{padding:22px 15px;margin:0}nav{padding:12px;font-size:11px}td,th{padding:8px;font-size:13px}}@media print{nav{display:none}body,main{margin:0;padding:0;border:none}tr{break-inside:avoid}}</style>
+<nav><b>TRIDENT R2 250</b><a href="Wiring.html">Explore wiring in 3D →</a></nav><main><h1>Trident R2 250 · Deck wiring 61</h1>
+<p><a href="https://cad.onshape.com/documents/12806493c3a87c66acf6a985/w/3e161f1f36122bea34701aed/e/e1fc7d536dc0dd2fdafa8b66">Main assembly</a> · <a href="https://cad.onshape.com/documents/12806493c3a87c66acf6a985/w/3e161f1f36122bea34701aed/e/fc5db74eddaa1e983b4ce8fd">61 in Onshape</a> · <a href="Wiring.html">3D wiring</a> · <a href="Support%20map.html">Support map</a> · <a href="Side%20comparison.png">Side comparison</a></p>
+<p><strong>The fixed runs are closer to 50B. Some spans still need physical retention.</strong> The rear returns and the USB transition are the first places to check. No deck, skirt or frame features were added. Keep the printer unplugged during the fit check. The electrical layout still needs review by a qualified person before use.</p>
+<h2>Inspect the underside</h2>
+<p>In <strong>00 Trident R2 250</strong>, select <strong>01 - Wiring on</strong> in Display states and use <strong>Shift + 6</strong>. The previous 60 harness is suppressed. The new 61 Part Studio sits beside it in the 60 Wiring folder. Its 158 solids form a single rigid instance fixed at the installed origin. The STEP includes 80 cable paths, 61 ties and 17 yellow PE markers. The marker bands carry no load.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Display state</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 - Wiring on</td>
+<td>Inspect the Pi USB data connection and the printer harness.</td>
+</tr>
+<tr>
+<td>02 - Wiring off</td>
+<td>Work on mechanical parts with wiring hidden.</td>
+</tr>
+<tr>
+<td>03 - Wiring and all four USB fit models</td>
+<td>Check clearance for the extra jackets in the front skirt.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The side comparison measures the distance from the jacket surface to the flat Z = −508 mm reference at 0.1 mm intervals along the 65 lower routes inside Y ≥ 20 mm. This includes connector tails, stacked wires and turns. The median changed from 39.5 mm to 5.4 mm. About 1.9% of that path length remains more than 40 mm below the plane, down from 48.6%. The plane gives a consistent height reference over the hex openings. It cannot confirm physical contact, tie tension or sag.</p>
+<img src="Side%20comparison.png" style="width:100%" alt="Wiring before and after"><h2>Fit the existing ties</h2>
+<p>Use the <a href="Tie%20positions.csv">tie list</a> to match the identifiers in the model. Pre-thread the ties that the supplies and Octopus cover. Feed the strap through both openings around a single rib and keep the locking head accessible. Check the actual head and strap dimensions on a printed piece before fitting equipment.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fixture</th>
+<th style="text-align: right;">Count</th>
+<th style="text-align: right;">Modeled strap</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50B hex webs</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">2.8 mm</td>
+<td>HX022 carries the four left fan wires in two layers. HX485 captures the SHT36 jacket. HX458 captures its breakout.</td>
+</tr>
+<tr>
+<td>50B raised bridges</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3.5 mm</td>
+<td>TD130 and TD276 retain the central power run. TLF1 and TLF2 guide the left fans.</td>
+</tr>
+<tr>
+<td>Rear post slots</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2.5 mm</td>
+<td>The left three also capture the existing servo lead.</td>
+</tr>
+<tr>
+<td>Front Pi rest</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.6 mm</td>
+<td>TU2 captures the active lead. The spare channel stays open.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Where the existing points fall short</h2>
+<p>The <a href="Support%20map.html">support map</a> shows the existing ties in green. Select <strong>Only</strong> for a group, then select a route and <strong>Fit route</strong>. Red marks long rear returns. Amber marks other long intervals. Purple marks the 16 shorter paths with no tie assigned, including the IEC leads, the short distribution branches and the blower and servo interface tails. The <a href="Support%20spans.csv">span list</a> includes all 181 intervals considered. Its midpoint coordinates locate the span in the assembly and are unsuitable as drill locations.</p>
+<p>The 125 mm highlight threshold is a review choice. It flags 44 intervals, some following the same bundle. Lengths follow the wire, including any contact with a surface and the distance from the terminal. Multiple intervals can share a future restraint. The bed service loop, flexible toolhead sweep, head-local leads and display ribbon are outside this fixed-run review.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Priority area</th>
+<th>Route to inspect</th>
+<th>Remaining issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both rear corners</td>
+<td>M07 → F01 and M06 → F00</td>
+<td>The first assigned deck ties are 420 and 400 mm along the blower runs, including the upper legs. Check both turns at the edge. A strain relief on each side would be my first change if additional supports become an option.</td>
+</tr>
+<tr>
+<td>Right rear</td>
+<td>M04 → K01, M08 → F02, M02 → Z1</td>
+<td>The fixed CAN jacket runs 265 mm to HX485. The Eco and right motor intervals are about 261 mm. Allow independent restraint for the fixed jacket and leave the moving sweep free.</td>
+</tr>
+<tr>
+<td>Left rear</td>
+<td>M03 → S01 and M01 → Z0</td>
+<td>About 237 and 204 mm to the next tie. Check the servo and motor return around the edge.</td>
+</tr>
+<tr>
+<td>Front Pi and 5 V enclosure</td>
+<td>TU2 → HX076 → HX344</td>
+<td>About 198 and 188 mm along the USB jacket. The plug is lower than the deck. A guide close to the enclosure exit would reduce pull on that turn.</td>
+</tr>
+<tr>
+<td>Rear power and SSR</td>
+<td>A31, A32, A36 and the shorter purple tails</td>
+<td>Check the physical protected terminal locations before selecting separate strain relief. The route ends are provisional.</td>
+</tr>
+<tr>
+<td>Left fan turn</td>
+<td>TLF2 → HX022</td>
+<td>The four leads share a 167–170 mm interval after leaving the bridge. Check for sag beside the 5 V enclosure.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Editing cables in Onshape</h2>
+<p>61 uses a static imported STEP. The <a href="Routing%20points.csv">routing points</a> preserve the ordered intermediate controls in printer millimeters. The <a href="Route%20schedule.csv">route schedule</a> includes colors, diameters, endpoint positions, nominal bend radii and assigned ties. The files are geometry references. Assign verified connector IDs and pins before using a from-to list.</p>
+<p>For the next editable revision, build a dedicated in-context wiring Part Studio. Define wire-clip waypoints at the existing molded passages, with the wire center offset to the service side by the jacket radius plus any stack height. A through-slot coordinate is the pass-through for the strap. Routing the conductor to that coordinate would put it inside the deck. Start with K01 → HX485 and K02–05 → HX458. Check the active branch in assembly context before expanding it to the other bundles.</p>
+<ul>
+<li>Onshape’s <a href="https://cad.onshape.com/documents/3599036701247d65f0106997">Cable/Wire Routing suite</a> uses custom features for connectors, wire clips, bundles, radii and length tables. The <a href="https://www.onshape.com/en/resource-center/tech-tips/tech-tip-how-to-use-custom-features-for-wiring-in-onshape">Onshape workflow</a> explains CSV mapping and clip offsets.</li>
+<li><a href="https://cad.onshape.com/help/Content/PartStudio/routing_curve.htm">Routing Curve</a> supports point references and individual bend radii. A sweep along this curve is practical for a single jacket like the Pi USB lead.</li>
+</ul>
+<h2>Limits of the checks</h2>
+<p>The STEP reopened as 158 valid solids and translated to 158 Onshape parts. The solid-pair checks found no internal overlap above 0.00005 mm³. The modeled straps were checked against the registered equipment, including the rear slots and front rest. Component handoffs share end faces. This is a parked routing study. Real connector dimensions, access for tightening, full travel, fatigue and separation remain to be verified. The nominal clearance between M04 and M08 near the corner is only about 0.24 mm. Verify those jackets first. Real minimum bend radii may require a different corner exit.</p>
+<h2>Follow the harness</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Model references and route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Front supply and screen</td>
+<td>P01–P02 reserve the RS-25-5 feed to the Pi 5 header power and return area. P03–P04 branch separately from that supply to display J1. P05 is the display ribbon centerline. The stock display GPIO plug would occupy the same header positions. No power feed enters the Pi USB-C port.</td>
+</tr>
+<tr>
+<td>USB and CAN</td>
+<td>REFS52, PU1 and PU2 form one USB data path to the Octopus V1.1. With compatible Klipper bridge firmware, K02/K03 carry CAN-H and CAN-L from its RJ11 to the rear breakout. K04/K05 reserve a separate 24 V pair. K01, M04 and REFS42 continue as the toolhead umbilical. A second USB lead to the SHT36 is unnecessary in this arrangement.</td>
+</tr>
+<tr>
+<td>Toolhead and bed</td>
+<td>H01–H07 show local heater, sensor, 2510 fan, carriage sensor and extruder motor routes. The bed keeps the moving T-frame loop, existing left two-port WAGOs and independent thermal cutoff. The optional 221-413s remain empty. B01/B02 continue the bed sensor pair to TB.</td>
+</tr>
+<tr>
+<td>Front and rear drives</td>
+<td>M01/Z0 and M02/Z1 route the B and A looms from the rear posts. Z2, Z3 and Z4 are the front left, rear and front right lift runs. These are route IDs. The controller labels are MOTOR2_1, MOTOR3 and MOTOR4 respectively. Sensorless XY omits both mechanical switch harnesses.</td>
+</tr>
+<tr>
+<td>Fans and cutter</td>
+<td>FL1–4 and FR1–4 go to the manual bay controller area. V01/V02 reserve its input. M06–08 and F00–02 bring the side blowers and Eco to the driver area. F10–12 show provisional Octopus control routes. E00/E01 reserve a separate driver feed. Servo REFS37 joins M03 and S01. S10–12 reserve the regulated interface and signal.</td>
+</tr>
+<tr>
+<td>Electronics deck</td>
+<td>D01–04 are the Octopus main and motor supply pairs. D10–12 reserve distribution and the DC common link. A01–04 and A10–36 cover inlet, switch, distribution, supplies, frame and bed power. C01/C02 are the relay control pair. The schematic references and color key are in the <a href="#colors">source notes</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Before energizing</h2>
+<ul>
+<li>Verify the combined Pi, screen and accessory load against the actual 5 V supply. The <a href="https://www.meanwell.com/Upload/PDF/RS-25/RS-25-SPEC.PDF">RS-25-5</a> has a shared 5 A rating. Check the header connector, return, fuse, voltage drop and <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#typical-power-requirements">Pi 5 peripheral budget</a>. The depicted header landing is a space reservation. It does not establish a single contact’s current capacity. Use the dedicated <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio">5 V power contacts</a>, never a GPIO signal.</li>
+<li>Check the 24 V supply budget, fan and driver ratings, CAN termination, USB 5 V isolation, servo supply, actual board revision, wire identification and connector keying. The blower routes reserve control and driver interfaces. They do not authorize direct blower loads on fan headers. Verify the actual SHT36 socket map, sensorless driver diagnostics and firmware.</li>
+<li>Have a qualified person verify the inlet, switching and fusing, protective-earth bonds, independent bed protection, covered terminals, mains separation and strain relief. The installation still needs real protected distribution hardware and an approved terminal layout. Several paths end at reserved connection areas. Never infer a terminal’s function from its CAD position or color alone.</li>
+</ul>
+<h2>Rebuild files</h2>
+<p>The <a href="61%20Deck%20routed%20wiring.step">STEP</a> uses the printer origin. Tabs 20, 37, 42 and 52 retain the moving or pre-existing segments. The <a href="Upper%20routes.md">upper route notes</a> identify the handoffs. The <a href="Source/Controls.json">controls</a> and <a href="Source/rebuild.py">generator</a> reproduce the STEP locally using Python 3.12, CadQuery 2.8 and NumPy. After changing control points, recheck bend limits, tie capture and interferences. The route lengths exclude termination and service allowances.</p>
+<h2 id="colors">Read the colors</h2><div class="swatches"><span><i style="background:#90542E"></i>L</span><span><i style="background:#B97850"></i>Switched L</span><span><i style="background:#1675CF"></i>N</span><span><i style="background:#37B538"></i>PE · yellow bands</span><span><i style="background:#ED292C"></i>+5 V / +24 V</span><span><i style="background:#242227"></i>DC return</span><span><i style="background:#FFE12A"></i>CAN-H</span><span><i style="background:#EEF3EE"></i>CAN-L</span><span><i style="background:#53CC50"></i>Sensor</span><span><i style="background:#353C46"></i>Jacket</span></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Identification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>230 V and bed heater</td>
+<td>Brown line, lighter brown switched line, blue neutral. Green with yellow markers denotes a <strong>single green/yellow protective earth conductor</strong>.</td>
+</tr>
+<tr>
+<td>Power and control</td>
+<td>Red positive, black return. Read <strong>+24 V</strong> or <strong>+5 V</strong> in the route name before tracing a red wire. Protective earth and DC return have separate functions.</td>
+</tr>
+<tr>
+<td>Temperature and motion</td>
+<td>Green thermistor pairs and black stepper looms. Sensorless XY omits the stock switch leads. The <a href="https://raw.githubusercontent.com/VoronDesign/Voron-Trident/main/Manual/Assembly_Manual_Trident.pdf#page=243">R2 illustrations, pp. 243–268</a> show circuit groups. Confirm the actual motor winding pairs.</td>
+</tr>
+<tr>
+<td>SHT36 V3</td>
+<td>Red +24 V, black 0 V, yellow CAN-H, white CAN-L. <a href="https://mellow.klipper.cn/en/docs/ProductDoc/ToolBoard/fly-sht36/sht36_v3/notes/can/">Mellow</a> also supplies green CAN-L. Check the cable markings.</td>
+</tr>
+<tr>
+<td>Sleeves, ribs and USB</td>
+<td>Graphite jackets, colored bands and USB colors identify paths in CAD. Trace the cable by its label. A band or sleeve gives no pin assignment.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Follow the endpoints</h2>
+<p>The <a href="https://raw.githubusercontent.com/VoronDesign/Voron-Trident/main/Manual/Assembly_Manual_Trident.pdf#page=249">R2 manual, p. 249</a> illustrates a Spider. This build follows the <a href="https://docs.vorondesign.com/build/electrical/v1_octopus_wiring.html">Voron Octopus guide</a> and <a href="https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-V1.0/blob/master/Hardware/BIGTREETECH%20Octopus%20-%20PIN.jpg">BTT pinout</a>.</p>
+<ul>
+<li><strong>Bay and bed.</strong> Separate 24 V runs from the <a href="https://www.meanwell.com/Upload/PDF/LRS-200/LRS-200-SPEC.PDF#page=4">LRS-200-24</a> supply main and motor power. HE1 is the SSR control pair. The 230 V heater uses the relay load side and thermal fuse. BED_POWER and BED_OUT stay unused. TB is the bed thermistor. Check earth continuity to both supplies, frame, metal bed and applicable exposed metalwork. Verify the actual SSR markings and Klipper output behavior with heaters disconnected.</li>
+<li><strong>Motion and fans.</strong> MOTOR0 B left, MOTOR1 A right, MOTOR2_1 Z front left, MOTOR3 Z rear, MOTOR4 Z front right. XY uses sensorless homing. Confirm the driver diagnostics and firmware before motion. The manual control serves the four bay fans. Octopus commands the side blowers and Eco. Verify the driver interface, fan voltage and current limits. A control line does not establish motor power capacity.</li>
+<li><strong>Pi and toolhead.</strong> The front <a href="https://www.meanwell.com/Upload/PDF/RS-25/RS-25-SPEC.PDF">RS-25-5</a> shares its 5 V output between the Pi 5 power header and the <a href="https://www.raspberrypi.com/documentation/accessories/touch-display-2.html">Touch Display 2</a> J1 branch. The DSI ribbon carries display data. The supply’s 5 A rating matches the <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#typical-power-requirements">Pi 5 recommended supply capacity</a>. There is no extra rated margin above that budget. Check the combined peak load, cable voltage drop and temperature derating. A header feed alone does not establish the higher <a href="https://pip-assets.raspberrypi.com/categories/685-app-notes-guides-whitepapers/documents/RP-009856-WP-1-USB%20Power%20delivery%20on%20Raspberry%20Pi%205.pdf#page=8">USB current limit</a>.</li>
+<li><strong>One USB link</strong> runs from Pi to Octopus in <a href="https://www.klipper3d.org/CANBUS.html#usb-to-can-bus-bridge-mode">USB-to-CAN bridge mode</a>. The RJ11 carries CAN to the SHT36 V3 with separate 24 V power. Keep H and L twisted together and verify <a href="https://www.klipper3d.org/CANBUS_Troubleshooting.html#verify-can-bus-wiring">termination at both ends</a>.</li>
+</ul>
+<h2>Chainless fit</h2>
+<p>Secure fixed runs at the deck and frame. Leave the bed return and toolhead sweep free to flex. Check the full XY envelope, Z travel and bed tilt with power isolated. Check for pulled connectors, pinching, sharp bends and rubbing against the CPAP hose, belts or panels. Allow service slack beyond the modeled path lengths.</p>
+<p>The <a href="https://raw.githubusercontent.com/VoronDesign/Voron-Trident/main/Manual/Assembly_Manual_Trident.pdf#page=139">R2 manual, p. 139</a> allows an umbilical. <a href="https://github.com/VoronDesign/voron-downdraft">DownDraft</a> provides toolhead strain relief. <a href="https://github.com/GalvanicGlaze/Voron_Mods/tree/main/Trident%20Bowden%20tube%20PTFE%20guide">GalvanicGlaze’s Trident guide</a> illustrates CAN supports and tie holes. <a href="https://github.com/nhchiu/Legacy-Fork#features">Legacy Fork</a> demonstrates a chainless Trident 250 derivative with a different gantry. The <a href="https://docs.ldomotors.com/en/voron/voron-trident/wiring_guide_rev_d">LDO Trident Rev. D guide</a> provides a comparison for bay cable management.</p></main></html>

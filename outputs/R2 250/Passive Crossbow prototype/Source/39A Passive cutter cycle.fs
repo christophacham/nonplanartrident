@@ -1,0 +1,96 @@
+FeatureScript 3149;
+import(path : "onshape/std/common.fs", version : "3149.0");
+
+const stages39 = { (unitless) : [0, 25, 100] } as RealBoundSpec;
+const points39 = [[0, 40.0, 18.0, 1.155],
+[0, 11.425, 13.425, 4.9],
+[0, 29.175, 18.0, -26.1],
+[0, 29.175, 18.0, 35.4],
+[0, 33.8, 18.0, -26.1],
+[0, 33.8, 18.0, 35.4],
+[0, -3.0, 5.25, 25.7],
+[0, -3.0, 0.75, 25.7],
+[1, 9.9, -1.925, -6.0],
+[1, -3.56, -9.45, -19.4],
+[1, -3.56, 0.75, -3.4],
+[1, -3.56, 1.42, -3.4],
+[1, 23.0, 0.75, -0.3],
+[1, -3.56, -3.95, -12.45],
+[1, -3.56, -1.45, -12.45],
+[1, -3.56, 5.25, -3.4],
+[1, 23.0, 5.25, -0.3],
+[1, -3.56, 3.0, -3.4],
+[1, -3.56, -1.5, -3.4],
+[1, 19.0, 10.75, -10.0],
+[1, 19.0, 6.25, -10.0],
+[1, 10.0, 10.75, -1.0],
+[1, 10.0, 6.25, -1.0],
+[0, -3.013, 0.25, 24.7372],
+[1, 22.0372, 0.25, -0.3131],
+[2, 9.7225, 0.25, 12.4225],
+[3, -30.538, -9.675, -4.675],
+[4, -13.3437, 1.5149, -26.15],
+[3, -20.5137, 10.1557, -25.8],
+[3, -22.5068, 7.9278, -27.15],
+[5, 1.561, -16.708, -24.3]];
+const travel39 = [1.197784, 1.817719, 2.416504, 2.993927, 3.552551, 4.094086, 4.619812, 5.128876, 5.623413, 6.104919, 6.574249, 7.030121, 7.475098, 7.909821, 8.335144, 8.75, 9.155884, 9.554077, 9.945007, 10.327179];
+
+annotation { "Feature Type Name" : "Passive cutter cycle" }
+export const passiveCycle = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        annotation { "Name" : "Cycle % (0 up, 25 down, 50 press, 100 up)" }
+        isReal(definition.cycle, stages39);
+        annotation { "Name" : "Hide duct section", "Default" : false }
+        definition.omit is boolean;
+    }
+    {
+        var groups = [[],[],[],[],[],[]];
+        const items = evaluateQuery(context, qBodyType(qEverything(EntityType.BODY),BodyType.SOLID));
+        for (var obj in items)
+        {
+            const box39 = evBox3d(context, {"topology":obj, "tight":true});
+            const pos = (box39.maxCorner+box39.minCorner)/(2*millimeter);
+            for (var p in points39)
+            {
+                if (norm(pos-vector(p[1],p[2],p[3])) < 0.27)
+                {
+                    groups[p[0]] = append(groups[p[0]],obj);
+                    break;
+                }
+            }
+        }
+        const counts = [9,16,1,3,1,1];
+        for (var j=1; j<6; j+=1)
+            if (size(groups[j]) != counts[j])
+                throw regenError("Use the original 39 bench. Check motion group " ~ j ~ " (" ~ size(groups[j]) ~ ").");
+
+        // Bench faces the viewer. Negative Y is rearward in this display.
+        const q = min(definition.cycle,100-definition.cycle);
+        const x = max(0,21*(1-q/25));
+        const h = min(13,x);
+        const y = max(0,(q-25)*travel39[19]/25);
+        if (h > 0.00001)
+        {
+            opTransform(context,id+"shuttle",{"bodies":qUnion(groups[1]),"transform":transform(vector(-h,0,h)*millimeter)});
+            const end = vector(-3+4/sqrt(2),0.25,25.7-4/sqrt(2))*millimeter;
+            const ax = line(end,vector(0,1,0));
+            const spring = rotationAround(ax,-45*degree)*scaleNonuniformly(1,1,1-h/(26-8/sqrt(2)),end)*rotationAround(ax,45*degree);
+            opTransform(context,id+"coil",{"bodies":qUnion(groups[2]),"transform":spring});
+        }
+        if (definition.omit)
+            opDeleteBodies(context,id+"lip",{"entities":qUnion(groups[5])});
+        if (x+y > 0.00001)
+        {
+            const shift = transform(vector(-x,-y,0)*millimeter);
+            var theta=0;
+            for (var j=0; j<19; j+=1)
+                if (y > travel39[j])
+                    theta=j+(y-travel39[j])/(travel39[j+1]-travel39[j]);
+            const pivot = line(vector(-20.514,10.156,0)*millimeter,vector(0,0,1));
+            opTransform(context,id+"tool",{"bodies":qUnion(groups[3]),"transform":shift});
+            opTransform(context,id+"lever",{"bodies":qUnion(groups[4]),"transform":shift*rotationAround(pivot,theta*degree)});
+            if (!definition.omit)
+                opTransform(context,id+"duct",{"bodies":qUnion(groups[5]),"transform":shift});
+        }
+    });

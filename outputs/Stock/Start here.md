@@ -1,0 +1,38 @@
+# V27   •   Trident 250 stock T-frame
+
+[Saved printer version](https://cad.onshape.com/documents/f688ff33b8678fbfb41f7450/v/6e631db733a241afbecfe86a/e/808ec09c92474f1ed2ef4701)  ·  [Working printer](https://cad.onshape.com/documents/f688ff33b8678fbfb41f7450/w/5c7ac91cf2d4a8badec73349/e/808ec09c92474f1ed2ef4701)  ·  [Bed only](https://cad.onshape.com/documents/f688ff33b8678fbfb41f7450/w/5c7ac91cf2d4a8badec73349/e/b86910aed6e004e91273b637)  ·  [V26](https://cad.onshape.com/documents/f688ff33b8678fbfb41f7450/v/92e2e93c3767a153b468b021/e/808ec09c92474f1ed2ef4701)
+
+**Cold, unloaded fit study. Keep the original bar intact for now.** Both heavy payloads need further engineering. The printed arms flex appreciably even with ideal solid plastic, and the retainer, fasteners and drive have no demonstrated operating capacity. This package has no motion commands or production print settings.
+
+## First trial without modifying the printer
+
+1. Identify the actual Z blocks, T8 nuts, bed pattern and extrusion slots. The Onshape export used in the study has older Trident Z geometry despite the R2 document name. Compare it to the hardware. Nominal bed screw centres are 240 mm apart at the front, with the third hole 205 mm aft of that line and centred. No new bed holes.
+2. Print one each of **Test socket only**, **Lock ring** and **Block adapter**. The numbers in STL names give the eventual full set count. The STL units are mm. The sample socket has a 15 mm base and duplicates the ball seat and hole pattern on the large arms. Keep support material off the seating surface. Check dimensional accuracy of the printed parts.
+3. On the bench, check a Ø16 M5 ball with flat 7 mm from centre, the sleeve and M5 screw. The [Carl Stahl 898-0500-01 drawing](https://carlstahl-architektur.com/files/dl/_downloadcenter/i-sys/cad-daten/zubehoer/898_kugel_mit_innengewinde.pdf) is a size reference for a threaded ball. Its suitability for repeated bearing use is unknown. The old Ø12 balls will not fit. Verify the sleeve and fastener availability before committing.
+4. Seat the M5 screw in the adapter recess, slide the 10 mm sleeve over the thread and place the ring over the sleeve with the larger spherical opening facing the ball. Attach the ball last. Check that the screw clamps before it bottoms out. Lower the ball into the loose socket and close the ring with four M3 × 25 fasteners and nuts. Check rotation by hand through the full cone, including clearance to screw heads. Never suspend a load from the sample. The full arms would need longer screws.
+5. Mock up the T on the bench with a spare bar. Measure rail seats, end margins, hand-tool access, thermistor and heater clearances and wiring. The stock centre connection, protective earth, strain relief and thermal protection must remain functional. Before any powered testing, provide independent slide stops and a drop catch, validate retention, stiffness, thermal expansion and creep in a guarded supported fixture and verify the motor, rail and screw limits. The old magnetic simulations in folder 05 apply only to V25.
+
+## How the assembly differs
+
+The plate, bed heater, spring sheet, magnets for the sheet and original three mounting positions remain. Two 100 mm MGN9 rails run under the front extrusion. An 80 mm rail runs under the 232 mm rear stem. All use M3 slot nuts. The adapter and printed cup replace the custom stud flange and machined arms. The ball swivels in the cup while its block travels along the rail. The one-piece retaining ring traps the ball. There is no structural magnet or custom aluminium carrier.
+
+The front extrusion is 260 mm centred in CAD. A 370 mm donor would lose 55 mm from each end, preserving the central access hole. This is a dimensional comparison only. A 300 mm trial at ±94 mm pivots intersected the left side cooling assembly from 24° in some headings. With the current pivot layout, a separate solid-envelope check also found contact at 280 mm. A 260 mm front bar leaves just 10 mm from each front bed screw centre to its end. Check the real T-nuts, required edge distances and the joint before any irreversible work. No change to the square heater plate is intended.
+
+In the level bed coordinate system X is right and Y rearward. The front rail centreline is Y = −85 mm. Each rail starts 30 mm out from centre and terminates at 130 mm. Front pivots are at X = ±76 mm. The rear rail extends from Y = 77 to 157 mm on X = 0. Rear pivot Y = 103 mm. Modelled throat width is 6 mm. A 9 mm rail has narrow landing surfaces on that slot. Confirm the actual profile's flatness, fit, bolt stack and bearing contact before relying on the joint. The central screw and thread envelopes are simplified.
+
+## Motion and load evidence
+
+The printer tab shows a single static pose at 15° with heading 330°. The build plate anchors the grouped module. Onshape flags multiple fixed parts because the printer also has an existing fixed assembly. The animation is a separate calculation from the same CAD. All three STEP assemblies passed reload checks with 173 solids each. The NP250 file uses the printer's coordinate system. Level and rear-low use Z up.
+
+For a 30° cone the two front blocks need about −24.00 to +35.35 mm from level, with positive toward the ends. Rear travel is 0 to +29.08 mm. The minimum excess rail beyond a modelled 29.9 mm block is 3.70 mm front and 9.97 mm rear. Maximum lift difference is about 117.1 mm. The ring has only 0.52 mm nominal radial overlap with the ball. Socket radial clearance is 0.15 mm. Neither dimension includes tolerances or wear.
+
+The 2,161 sampled poses include level plus 1° tilt steps and 5° heading steps at the study height. No mesh intersections appeared for the evaluated moving platform against selected fixed frame, side cooling, leadscrews and arms, arm against selected frame hardware and joint against arm or frame. Intended bearing contacts are excluded. The check omits the moving gantry, toolhead, cables, print and full Z range. At level, the front arms approach the motors at pivot Z = −49.38 mm. With a 72.6 mm print-face offset and 156.75 mm nozzle datum this puts the theoretical level height near **133.5 mm before margins**. A 200 mm object is a virtual load case.
+
+| Centred payload | Peak joint force | Front downward hold needed | Front socket movement | Rear socket movement |
+|---|---:|---:|---:|---:|
+| 18 kg | 153.6 N | 63.8 N | 0.279 mm | 0.219 mm |
+| 36 kg | 292.5 N | 126.1 N | 0.519 mm | 0.413 mm |
+
+Each peak is independent. The ideal equilibrium calculation used 10,801 poses per payload with an assumed 2.8 kg platform centred 58 mm above the pivots and 200 mm tall uniform print. Support forces act normal to the bed and across each frictionless guide. At 36 kg the peak transverse force approaches 190.4 N, or 4.95 N·m at the 26 mm block face offset. Check block moments, ball neck, M5 bolt and adapter, retaining ring and flange fasteners. Loads exclude impacts, acceleration and safety factors.
+
+Local linear Gmsh and scikit-fem studies used a 2.8 mm maximum tetrahedron size, solid isotropic ASA assumptions of 1.8 GPa modulus and Poisson ratio 0.35, fixed Z guide and nut seating faces, and equivalent forces distributed over the socket. The 3.2 mm check gave 0.509 mm front left and 0.408 mm rear at 36 kg. High local stress appears around the thin sides of the lead nut recesses where the arms join the mounting blocks. Mesh peaks at fixed boundaries are sensitive to assumptions. The image shows displacement. It cannot predict a crack. The model excludes real layer adhesion, contact, insert pullout, heat at 70 °C, time-dependent deformation, play and the rest of the printer's compliance. The results do not establish an allowable payload.

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trident R2 250 · Radial lift · Hybrid V2</title>
+<style>
+:root{--ink:#172834;--cool:#54707e;--rule:#d4dfe3;--teal:#007775;--accent:#c44532;--cloud:#f4f7f8;font:14px/1.42 system-ui,sans-serif;color:var(--ink);background:#f2f5f6}
+*{box-sizing:border-box}body{margin:0}main{max-width:1550px;margin:auto;padding:clamp(13px,2.6vw,40px)}
+header,.bar,.sideheader,.buttons,.meta,.sliders,.control label,.short,.title,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,.control label,.sideheader,.meta,.row{justify-content:space-between}
+.title{gap:15px}h1,h2,p{margin:0}h1{font-size:clamp(25px,2.65vw,42px);letter-spacing:-.05em;line-height:1.12;font-weight:690}
+header{padding:0 0 22px}header svg{width:43px;height:50px}header p,.label,.sideheader b{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.13em;color:var(--cool)}header p{margin-bottom:5px}
+button{background:#fff;color:var(--ink);border-radius:7px;border:1px solid var(--rule);font:inherit;font-weight:580;line-height:1.22;padding:9px 13px;cursor:pointer;white-space:nowrap}
+button:hover{background:#eaf3f2}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}button:focus-visible,input:focus-visible{outline:3px solid #12a9bd;outline-offset:2px}
+.bar{background:#fff;border:1px solid var(--rule);padding:10px 12px;border-radius:13px 13px 0 0;gap:8px}
+.buttons{gap:5px}.bar .label{padding:0 6px}button.line{border-color:transparent}button.line[aria-pressed=true]{border-color:#8bbdb9;background:#def2ef;color:#006461}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--rule);border-top:0;background:white}
+article+article{border-left:1px solid var(--rule)}article{min-width:0;display:flex;flex-direction:column}
+.sideheader{justify-content:flex-start;gap:12px;padding:16px 20px 13px}
+.key{display:grid;place-items:center;font-size:16px;font-weight:700;line-height:1;width:33px;height:33px;background:#ffe8e2;color:#a83b2b;border-radius:9px}
+article+article .key{color:#00716e;background:#d7f2ee}
+.sideheader h2{font-size:clamp(17px,1.45vw,24px);font-weight:670;letter-spacing:-.035em;line-height:1.2}
+.sideheader p{font-size:13px;margin-top:3px;color:#546977}
+.scene{position:relative;height:clamp(280px,28vw,450px);background:radial-gradient(at 45% 40%,#fafcfc,#e6edf0);overflow:hidden}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}.meta{padding:13px 18px;border-top:1px solid var(--rule);color:#415866;font-size:13px;gap:6px;flex:1}
+.meta strong{color:var(--ink);font-weight:640}.meta span{display:flex;align-items:center;gap:7px}
+.meta i{width:10px;height:10px;border-radius:50%;background:var(--accent)}article+article .meta i{background:var(--teal)}
+#motion{border:1px solid var(--rule);border-top:0;background:#fff;border-radius:0 0 13px 13px;padding:18px 22px}
+.sliders{gap:24px;align-items:stretch}.control{flex:1 1 190px;min-width:0}
+.control label{font-weight:620}output,.number{font-variant-numeric:tabular-nums}
+output{font-size:17px;color:#006d68}input[type=range]{margin:11px 0 0;accent-color:var(--teal);width:100%;cursor:pointer}
+.short{align-content:center;gap:6px}.short button{font-size:13px}
+.row{margin-top:16px;border-top:1px solid #e6ebec;padding-top:14px;gap:14px}
+#values{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#values div{font-size:12px;color:var(--cool);display:flex;flex-direction:column}#values strong{font-size:18px;color:var(--ink);font-weight:630}
+#status{max-width:340px;font-size:13px;color:var(--cool)}.tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#45606e}.tag svg{width:18px;height:18px}
+footer{font-size:12px;color:var(--cool);padding:15px 4px 4px}footer b{color:#455c68}#load{text-align:center;padding:8px 12px;background:#fff5da;color:#754b0a}
+@media(max-width:900px){.scene{height:26vw;min-height:211px}.sliders{gap:12px}.short{width:100%}.sideheader{align-items:start;gap:7px;padding:12px}.sideheader p{font-size:12px}.key{width:25px;height:25px;font-size:13px}.meta{font-size:12px;padding:10px 12px}.row{display:block}#status{max-width:none;margin-top:10px}.bar .label{display:none}}
+@media(max-width:620px){main{padding:10px}header{gap:12px;padding:5px 1px 14px}header svg{width:32px;height:40px}.title{gap:10px}.tag{font-size:11px}button{font-size:12px;padding:9px 8px}.bar{padding:8px}.compare{grid-template-columns:1fr}article+article{border-left:none;border-top:1px solid var(--rule)}.scene{height:51vw;min-height:184px}.sideheader{padding:10px 12px}.sideheader h2{font-size:16px}.meta{padding:8px 10px}#motion{padding:13px}.control{flex:1 1 120px}#values{gap:8px}#values strong{font-size:15px}.short button{font-size:12px}}
+#guide{padding:15px 20px;background:white;border:1px solid var(--rule);border-top:0;border-radius:0 0 12px 12px}
+#instruction{margin-top:12px;max-width:92ch;color:#2b4350}
+body.build .scene{height:clamp(360px,34vw,510px)}
+#build{border-color:#008983;color:#006e66}#build[aria-pressed=true]{background:var(--teal);color:white}
+body.build .meta,body.build #section{display:none}
+#motion[hidden],#guide[hidden]{display:none}
+</style>
+<main>
+<header><div class="title"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M3 16 23 3l22 10-20 13z" fill="#008481"/><path d="M3 22 25 32 45 19v7L25 39 3 29z" fill="#1f3544"/><path d="M3 35 25 45 45 32v7L25 52 3 42z" fill="#c94a34"/></svg><div><p>Trident R2 &nbsp; / &nbsp; 250 mm</p><h1>Radial lift · Hybrid V2</h1></div></div>
+<div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 14l8-5M9 17l-2 1c-6 3-9-5-4-8l4-2q5-2 6 2M15 7l2-1c6-3 9 5 4 8l-4 2q-5 2-6-2"/></svg>Linked views &nbsp; · &nbsp; Drag to orbit &nbsp; · &nbsp; Scroll to zoom</div></header>
+<div class="bar">
+<div class="buttons" aria-label="View"><span class="label">View</span>
+<button data-k="-1" aria-pressed="false">Whole bed</button><button data-k="0" aria-pressed="true">Front left</button><button data-k="1" aria-pressed="false">Front right</button><button data-k="2" aria-pressed="false">Rear</button></div>
+<div class="buttons"><button id="build" aria-pressed="false">V2 assembly</button><button class="line" aria-pressed="false" id="section">Cutaway</button><button class="line" id="camera">Reset view</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></div>
+</div>
+<div id="load">Loading both CAD models…</div>
+<div class="compare">
+<article><div class="sideheader"><div class="key">A</div><div><h2>Twin shafts</h2><p>V1 &nbsp;·&nbsp; End bridge and two bushings</p></div></div>
+<div class="scene"><canvas id="ca" aria-label="V1 with two shafts"></canvas></div>
+<div class="meta"><span><i></i><strong>Removable bridge</strong></span><span>2 × Ø6 × 80 mm</span></div></article>
+<article><div class="sideheader"><div class="key">B</div><div><h2>One-piece arm</h2><p>V2 &nbsp;·&nbsp; Rail and top clamp</p></div></div>
+<div class="scene"><canvas id="cb" aria-label="Proposed radial lift with sliding sockets"></canvas></div>
+<div class="meta"><span><i></i><strong>Integral stops</strong></span><span>MGN12C · 100 mm rail</span></div></article>
+</div>
+<section id="guide" hidden>
+<div id="steps" class="buttons"><button data-step="1">1 · Arm</button><button data-step="2">2 · Rail</button><button data-step="3">3 · Ball</button><button data-step="4">4 · Clamp</button><button data-step="5">5 · Check</button></div>
+<p id="instruction" aria-live="polite"></p>
+</section>
+<section id="motion">
+<div class="sliders"><div class="control"><label for="tilt">Bed tilt <output id="t">15°</output></label><input type="range" min="0" max="30" step="1" value="15" id="tilt"></div>
+<div class="control"><label for="heading">Downhill direction <output id="h">330°</output></label><input type="range" min="0" max="360" step="1" value="330" id="heading"></div>
+<div class="short"><button data-pose="0,0">Level</button><button data-pose="15,330" aria-pressed="true">Saved pose</button><button data-pose="30,45">30° diagonal</button></div></div>
+<div class="row"><div id="values" aria-live="polite"></div><div id="status"></div></div>
+</section>
+<footer><b>Geometry study only.</b> Both versions use the same radial motion and shortened 2020 T-frame. The viewer hides the rear cable cover and flexible loom. The STEP assemblies include them. The hybrid has no tested load or operating angle.</footer>
+</main>
+<script id="cad" type="application/octet-stream">PAYLOAD_HERE</script>
+<script>CODE_HERE</script></html>

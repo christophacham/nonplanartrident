@@ -1,0 +1,87 @@
+RADIUS=8.15
+BOTTOM=-40.
+FRONT=300.
+def cap():
+ a=tube(0,0,0,5.,18).cut(sph([0,0],RADIUS),tube(0,0,-1,6,7.48))
+ return cuts(a,[tube(x,y,-1,7,1.7) for x,y in capXY])
+def lower(i):
+ p=P[i];n=NUT[i];q=BLOC[i]
+ rear=i==2
+ low=ZB-(19.95 if rear else 15.95)
+ if rear:
+  boss=box(-16,16,179.5,214.2,BOTTOM,ZB+14)
+ else:
+  boss=box(-205,-148,-135.8,-109.5,BOTTOM,ZB+14) if i==0 else box(148,205,-135.8,-109.5,BOTTOM,ZB+14)
+ d=(n-p)/np.linalg.norm(n-p)
+ # tapered web, lowers to pass under outer ends of the inverted rails
+ l=np.linalg.norm(n-p)
+ shoulder=at(cq.Workplane('XZ').polyline([(0,BOTTOM),(l,BOTTOM),(l,-1),(l-13,-1),(l-27,-10),(0,-10)]).close().extrude(17,both=True).val(),p,d)
+ a=one(boss.fuse(shoulder,disk(p,18,BOTTOM,0)))
+ h=[disk(n,5.6,low-1,40),disk(n,13.6,BOTTOM-1,low)]
+ h+=[disk(n+v,2.05,low-1,low+7.5) for v in 8.1315*unit([0,90,180,270])]
+ h+=[disk(p+xy,1.7,BOTTOM-1,2) for xy in capXY]
+ a=cuts(a,h+[sph(p,RADIUS)])
+ for x in (q[0]-7.5,q[0]+7.5):
+  for z in (ZB-8,ZB+8):
+   dr=(0,-1 if rear else 1,0)
+   a=a.cut(cq.Solid.makeCylinder(1.7,10,(x,q[1]-dr[1],z),dr),cq.Solid.makeCylinder(3.25,42,(x,q[1]+dr[1]*7,z),dr))
+ return one(a)
+def hexnut(x,y,z):
+ return cq.Workplane('XY',origin=(x,y,z)).polygon(6,6.35).extrude(4).val().cut(tube(x,y,z-1,z+5,1.5))
+def carriage(i):
+ yield 'Printed Z arm',lower(i),'navy'
+ yield 'Captive ring',at(cap(),P[i]),'teal'
+ for x,y in capXY+P[i]:yield 'Through screw',pin(x,y,5,-50,2.75,3.),'steel'
+ for x,y in capXY+P[i]:yield 'Locknut',hexnut(x,y,BOTTOM-4),'gold'
+ for j in range(27,37):
+  f=ref(16+37*i+j)
+  yield ('T8 brass nut' if j==[27,36,36][i] else 'Z guide block'),move(f,(0,0,ZB-36.35)),'gold' if j==[27,36,36][i] else 'slate'
+ low=ZB-(19.95 if i==2 else 15.95)
+ for x,y in NUT[i]+8.1315*unit([0,90,180,270]):yield 'Nut screw',pin(x,y,low-4,10),'dark'
+ for x,y in NUT[i]+8.1315*unit([0,90,180,270]):yield 'Heatset insert',tube(x,y,low,low+5.7,2.05).cut(tube(x,y,low-1,low+7,1.5)),'gold'
+ for x in [-7.5,7.5]:
+  for z in [ZB-8,ZB+8]:
+   f=pin(x,0,7,-10)
+   yield 'Z block screw',move(f.rotate((0,0,0),(1,0,0),90 if i==2 else -90),(*BLOC[i],z)),'steel'
+def ball():
+ return one(sph([0,0],8).cut(tube(0,0,7.,10,10),tube(0,0,-2,9,2.5)))
+def adapter():
+ a=rounded(-10,10,-12,12,17,26,2.5)
+ return cuts(a,[tube(0,0,16,27,2.65),tube(0,0,20.75,27,4.5)]+[tube(x,y,16,27,1.65) for x in (-5,5) for y in (-7.5,7.5)])
+def studparts():
+ yield 'Threaded ball',ball(),'gold'
+ yield 'M5 sleeve',tube(0,0,7,17,3.5).cut(tube(0,0,6,18,2.6)),'steel'
+ yield 'M5 pivot bolt',pin(0,0,20.75,-20,4.25,5),'slate'
+ yield 'Printed block adapter',adapter(),'teal'
+ yield 'MGN9C block',move(block(),(0,0,5)),'slate'
+ for x in [-5,5]:
+  for y in [-7.5,7.5]:yield 'Block screw',pin(x,y,17,12),'dark'
+def slotbar(length):
+ # Based on the stock Trident export, nominal 6 mm slot and 2 mm lips.
+ v=[(-10,10),(-3,10),(-3,8),(-6,8),(-6,7.06),(-2.94,4),(2.94,4),(6,7.06),(6,8),(3,8),(3,10),(10,10)]
+ side=np.array(v[:-1]);allv=[]
+ for i in range(4):
+  allv+=list(map(tuple,side))
+  side=side[:,::-1]*[1,-1]
+ s=cq.Workplane('YZ').polyline(allv).close().extrude(length).val().cut(along(-1,length+1,0,0,2.1))
+ return one(s)
+def slotnut(z,rev=False):
+ a=cq.Workplane('YZ').polyline([(-5.3,0),(5.3,0),(5.3,.8),(2.85,3.25),(-2.85,3.25),(-5.3,.8)]).close().extrude(5,both=True).val().cut(tube(0,0,-1,5,1.5))
+ return move(a.rotate((0,0,0),(1,0,0),180) if rev else a,(0,0,z))
+def platform():
+ for j in range(10):
+  yield ['Spring sheet','Bed screw','Magnetic sheet','Ground screw','Thermal fuse','MIC6 bed','Bed screw','Fuse screw','Bed screw','Heater'][j],move(ref(j),(0,0,BED-37.1)),{0:'slate',5:'alu',9:'rust',4:'rust'}.get(j,'dark')
+ xaxis=np.array([1.,0.]);yaxis=np.array([0.,1.])
+ front=move(slotbar(FRONT),(-FRONT/2,-85,46))
+ front=front.cut(cq.Solid.makeCylinder(3.55,22,(.1,-96,46),(0,1,0)),cq.Solid.makeCylinder(5,16,(.1,-95,46),(0,1,0)))
+ yield 'Front 2020',front,'slate'
+ yield 'Stock 232 stem',move(spin(slotbar(232),yaxis),(.1,-75,46)),'slate'
+ yield 'Centre joint bolt',move(pin(0,0,0,14,4.25,5).rotate((0,0,0),(1,0,0),-90),(.1,-79,46)),'gold'
+ for i,(p,d) in enumerate(zip(P,D)):
+  u=MOUNTS[i]
+  yield 'Standoff '+LABELS[i],disk(u,5,56,BED).cut(disk(u,1.7,55,BED+1)),'gold'
+  yield 'Bed slot nut',at(slotnut(54,True),u,yaxis if i==2 else xaxis),'steel'
+  yield 'Guide '+LABELS[i],move(at(rail(i),p,d),(0,0,5)),'steel'
+  for x in railholes(i):
+   yield 'Rail screw',at(pin(x,0,33,8,2.75,3),p,d),'dark'
+   yield 'Rail slot nut',at(slotnut(38),p+x*d,d),'gold'
