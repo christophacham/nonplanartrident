@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1 mini C3 airflow</title>
+<meta name="claude:search" content="Interactive 3D airflow viewer for a Bambu Lab A1 mini toolhead fitted with a purple C3 part-cooling shroud and a 5015 blower. Animated streamlines from the blower show how air leaves the front duct and side lobes and reaches the print, with speed slices and readouts per case. Compare the shroud with and without the stock silicone sock at 80% and 100% fan. Similar to a CFD post-processing view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#e9eaec;--dim:#8c9096;--line:#2a2d31;--mint:#29fdcc;--blue:#5c9cff;--amber:#ffa03a;--purple:#a36bff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding-top:22px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.05;font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--dim);margin:0 0 16px}
+#stage{position:relative;height:min(62vh,640px);min-height:380px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#050607}
+#gl{width:100%;height:100%;display:block;touch-action:none}
+#status{position:absolute;left:14px;top:12px;color:var(--dim);font-size:13px}
+#legend{position:absolute;right:12px;top:10px;display:flex;flex-direction:column;gap:4px;font-size:13px;background:#000a;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+#legend label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:28px}
+#legend i{display:inline-block;width:18px;height:3px;border-radius:2px}
+#scale{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--dim);display:none;align-items:center;gap:8px;background:#000a;padding:6px 8px;border-radius:6px}
+#scale b{display:block;width:120px;height:8px;border-radius:2px;background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.grp span{color:var(--dim);font-size:13px;margin-right:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:none;color:var(--ink);border:0;border-right:1px solid var(--line);font:inherit;font-size:14px;padding:0 12px;min-height:40px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#000}
+button:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+.read{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin:8px 0 28px;border-top:1px solid var(--line);padding-top:18px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fig .v{font-size:clamp(28px,4vw,40px);font-weight:600;line-height:1.05}
+.fig .v small{font-size:15px;color:var(--dim);font-weight:400;margin-left:4px}
+.fig .l{color:var(--dim);font-size:13px}
+.cmp{margin-top:18px;display:grid;gap:8px}
+.cmp .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.cmp .track{height:10px;background:#16181b;border-radius:3px;overflow:hidden}
+.cmp .fill{height:100%;background:var(--dim)}
+.cmp .row.on .fill{background:var(--mint)}
+.cmp .row.on{color:var(--ink)}.cmp .row{color:var(--dim)}
+#rose{width:100%;max-width:340px;display:block;margin:0 auto}
+.note{color:var(--dim);font-size:14px}
+section{border-top:1px solid var(--line);padding:18px 0}
+h2{font-size:20px;margin:0 0 8px;font-weight:600}
+p{max-width:70ch}
+details summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+footer{color:var(--dim);font-size:13px;padding-bottom:30px}
+@media(max-width:760px){.read{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}#legend{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Without the sock, the C3's three jets meet under the nozzle</h1>
+  <p class="sub">Bambu Lab A1 mini · purple C3 v3 shroud · Sunon 5015 blower · OpenFOAM, iteration-averaged flow</p>
+</header>
+<main>
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <div id="status">Loading geometry…</div>
+    <div id="legend">
+      <label><input type="checkbox" id="s0" checked hidden><i style="background:var(--mint)"></i>Front duct</label>
+      <label><input type="checkbox" id="s1" checked hidden><i style="background:var(--blue)"></i>Left lobe</label>
+      <label><input type="checkbox" id="s2" checked hidden><i style="background:var(--amber)"></i>Right lobe</label>
+    </div>
+    <div id="scale"><span>0</span><b></b><span id="smax">8 m/s</span></div>
+  </div>
+
+  <div class="bar">
+    <div class="grp"><span>Shroud</span><div class="seg" id="case"><button data-v="bare" aria-pressed="true">Bare</button><button data-v="sock">With stock sock</button></div></div>
+    <div class="grp"><span>Fan</span><div class="seg" id="duty"><button data-v="80" aria-pressed="true">80% · PLA</button><button data-v="100">100% · overhang</button></div></div>
+    <div class="grp"><span>Cut</span><div class="seg" id="cut"><button data-v="none" aria-pressed="true">Off</button><button data-v="print">Print plane</button><button data-v="x0">Front–rear</button><button data-v="y0">Left–right</button></div></div>
+    <div class="grp"><span>View</span><div class="seg" id="view"><button data-v="angle" aria-pressed="true">Angle</button><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="under">Under</button></div></div>
+    <div class="grp"><div class="seg" id="opts"><button id="play" aria-pressed="true">Playing</button><button id="ghost" aria-pressed="true">Ghost shroud</button></div></div>
+  </div>
+
+  <div class="read">
+    <div>
+      <div class="figs">
+        <div class="fig"><div class="v" id="fFlow">–</div><div class="l">5015 flow, L/min</div></div>
+        <div class="fig"><div class="v" id="fRing">–</div><div class="l">Air speed 2–4 mm from the tip, 0.55 mm above the print, m/s</div></div>
+        <div class="fig"><div class="v" id="fP">–</div><div class="l">Fan static pressure, Pa</div></div>
+      </div>
+      <div class="cmp" id="cmp"></div>
+      <p class="note" id="caseNote"></p>
+    </div>
+    <div>
+      <svg id="rose" viewBox="-130 -130 260 260" role="img" aria-label="Mean air speed by sector around the nozzle"></svg>
+      <p class="note" style="text-align:center;margin:4px auto 0">Mean speed by sector, 2–4 mm ring. Front is the 5015 side.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>What the paths show</h2>
+    <p>Each line follows the averaged air from the 5015 mouth, coloured by the exit it leaves the C3 through. Pulses travel at the local air speed, slowed about 700 times. Without the sock, the front duct and both side lobes aim just under the tip and meet there. About half the air leaves through the left lobe, on the side where the blower mouth sits, which is why the rear-left sector is the strongest. With the stock sock where the CAD puts it, the sock sits in the slot exits. The fan delivers less than two-thirds of the flow, and the jets run down the outside of the sock and land about 8 mm out.</p>
+  </section>
+  <section>
+    <details>
+      <summary><h2 style="margin:0">Model and limits</h2></summary>
+      <p>Geometry from the Onshape part studio <em>A1 mini – Clearance cones parts</em>: the C3 v3 and its 5015, plus the stock hotend and toolhead parts, placed relative to the nozzle tip. The print is a flat wall 0.2 mm below the tip. OpenFOAM v1912 simpleFoam, k–ω SST, voxel mesh of 4.4 M cells (80% cases) or 1.6 M cells (100% cases). The fan uses a straight-line curve: 4.8 CFM free air and an assumed 230 Pa shut-off at 100%, scaled by duty.</p>
+      <p>The jets near the tip swing, so the figures are averages over 300 iterations (80%) or 200 (100%), and the ranges show the swing. The two mesh sizes differ by 15–25% in ring speed, so treat the speeds as approximate. Bare beats sock on both meshes. The model covers airflow only: no heat transfer, tilt, impeller swirl or toolhead motion. The stock sock overlaps the C3 in CAD, so the sock case is a fit check.</p>
+    </details>
+  </section>
+</main>
+<footer>Simulated 17–18 December 2026. Data and re-run kit: outputs/A1 mini C3 Flow in the nonplanar Trident repository.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const state = {variant: 'bare', duty: '80', cut: 'none', view: 'angle', playing: true, ghost: true, src: [true, true, true]};
+let data, Q, renderer, scene, camera, controls, groups = {}, pathObj = null, sliceObj = null, uniforms, cache = {};
+const SRC = [0x29fdcc, 0x5c9cff, 0xffa03a];
+const names = ['right', 'rear-right', 'rear', 'rear-left', 'left', 'front-left', 'front', 'front-right']; // sector i centred i*45 deg from +X, counter-clockwise
+
+function seg(id, key, after) {
+  const el = $(id);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    state[key] = b.dataset.v; after();
+  });
+}
+
+async function load(url, label) {
+  $('status').textContent = 'Loading ' + label + '…';
+  const r = await fetch(url);
+  if (!r.ok) throw Error('Could not load ' + url);
+  if (url.endsWith('.json')) return r.json();
+  const b = atob(await r.text()), u = new Uint8Array(b.length);  // binary data shipped as base64 text
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return u.buffer;
+}
+
+function init() {
+  const canvas = $('gl');
+  renderer = new THREE.WebGLRenderer({canvas, antialias: true});
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  renderer.localClippingEnabled = true;
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x050607);
+  camera = new THREE.PerspectiveCamera(32, 1, 0.5, 2000);
+  camera.up.set(0, 0, 1);
+  controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.target.set(0, 0, 10);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x223344, 0.85));
+  const d = new THREE.DirectionalLight(0xffffff, 0.7); d.position.set(-60, -80, 120); scene.add(d);
+  const d2 = new THREE.DirectionalLight(0xffffff, 0.3); d2.position.set(80, 60, -40); scene.add(d2);
+  // print surface with a 5 mm grid
+  const bed = new THREE.Mesh(new THREE.PlaneGeometry(110, 110), new THREE.MeshBasicMaterial({color: 0x0d0f11}));
+  bed.position.z = -0.25; scene.add(bed);
+  const grid = new THREE.GridHelper(110, 22, 0x24282d, 0x181b1e); grid.rotation.x = Math.PI / 2; grid.position.z = -0.2; scene.add(grid);
+  const ro = new ResizeObserver(size); ro.observe($('stage'));
+  size();
+}
+function size() {
+  const s = $('stage'), w = s.clientWidth, h = s.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+
+const views = {angle: [-120, -165, 95], front: [0, -210, 22], side: [210, 0, 22], under: [-40, -80, -150]};
+function setView() {
+  const v = views[state.view];
+  camera.position.set(...v);
+  controls.target.set(0, -4, state.view === 'under' ? 8 : 16);
+  controls.update();
+}
+
+function buildParts(buf) {
+  const mats = {
+    shroud: new THREE.MeshStandardMaterial({color: 0x8d52e6, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide}),
+    fan: new THREE.MeshStandardMaterial({color: 0x2b2d31, roughness: 0.7}),
+    sock: new THREE.MeshStandardMaterial({color: 0x5d5f63, roughness: 0.8}),
+    hot: new THREE.MeshStandardMaterial({color: 0xb9bcc2, roughness: 0.35, metalness: 0.6}),
+    body: new THREE.MeshStandardMaterial({color: 0x9da2a8, roughness: 0.6, metalness: 0.1, transparent: true, opacity: 0.35, depthWrite: false}),
+  };
+  for (const p of data.parts) {
+    const v = new Int16Array(buf, p.v[0], p.v[1] * 3), f = new Uint32Array(buf, p.f[0], p.f[1] * 3);
+    const g = new THREE.BufferGeometry();
+    const pos = new Float32Array(v.length); for (let i = 0; i < v.length; i++) pos[i] = v[i] / Q;
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setIndex(new THREE.BufferAttribute(f, 1));
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, mats[p.group]);
+    (groups[p.group] ||= new THREE.Group()).add(m);
+  }
+  Object.values(groups).forEach(g => scene.add(g));
+  groups.mats = mats;
+}
+
+function parsePaths(buf) {
+  const dv = new DataView(buf); let o = 0;
+  const pos = [], tt = [], src = [], seed = [];
+  let k = 0;
+  while (o < buf.byteLength) {
+    const s = dv.getUint16(o, true), n = dv.getUint16(o + 2, true); o += 4;
+    const P = []; for (let i = 0; i < n * 3; i++) P.push(dv.getInt16(o + 2 * i, true) / Q);
+    o += n * 6; if (n % 2) o += 2;
+    const T = []; for (let i = 0; i < n; i++) T.push(dv.getUint16(o + 2 * i, true) / 100);
+    o += n * 2; if (n % 2) o += 2;
+    const sd = (k++ * 0.6180339) % 1;
+    for (let i = 0; i < n - 1; i++) {
+      pos.push(P[3 * i], P[3 * i + 1], P[3 * i + 2], P[3 * i + 3], P[3 * i + 4], P[3 * i + 5]);
+      tt.push(T[i], T[i + 1]); src.push(s, s); seed.push(sd, sd);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('t', new THREE.Float32BufferAttribute(tt, 1));
+  g.setAttribute('src', new THREE.Float32BufferAttribute(src, 1));
+  g.setAttribute('seed', new THREE.Float32BufferAttribute(seed, 1));
+  return g;
+}
+
+function pathMaterial() {
+  uniforms = {time: {value: 0}, show: {value: new THREE.Vector3(1, 1, 1)}, dim: {value: 0}};
+  return new THREE.ShaderMaterial({
+    uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `attribute float t; attribute float src; attribute float seed; varying float vt; varying float vs; varying float vd;
+      void main(){ vt=t; vs=src; vd=seed; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `uniform float time; uniform vec3 show; uniform float dim; varying float vt; varying float vs; varying float vd;
+      void main(){
+        float on = vs<.5 ? show.x : vs<1.5 ? show.y : show.z; if(on<.5) discard;
+        vec3 c = vs<.5 ? vec3(.16,.99,.8) : vs<1.5 ? vec3(.36,.61,1.) : vec3(1.,.63,.23);
+        float ph = fract((vt - time)/6. + vd);
+        float head = smoothstep(.86,1.,ph);
+        float a = (.16 + .84*head) * (1. - .7*dim);
+        gl_FragColor = vec4(mix(c, vec3(1.), head*.55), a);
+      }`,
+  });
+}
+
+async function showCase() {
+  const key = state.variant + '_' + state.duty;
+  const c = data.cases.find(x => x.key === key);
+  if (!cache[key]) cache[key] = parsePaths(await load('paths_' + key + '.b64.txt', 'streamlines'));
+  if (!pathObj) { pathObj = new THREE.LineSegments(cache[key], pathMaterial()); scene.add(pathObj); }
+  else pathObj.geometry = cache[key];
+  groups.sock.visible = state.variant === 'sock';
+  showSlice();
+  readouts(c);
+  $('status').textContent = '';
+}
+
+const texLoader = new THREE.TextureLoader();
+function showSlice() {
+  if (sliceObj) { scene.remove(sliceObj); sliceObj.material.map.dispose(); sliceObj.material.dispose(); sliceObj = null; }
+  $('scale').style.display = state.cut === 'none' ? 'none' : 'flex';
+  uniforms && (uniforms.dim.value = state.cut === 'none' ? 0 : 1);
+  if (state.cut === 'none') return;
+  const key = state.variant + '_' + state.duty, c = data.cases.find(x => x.key === key), s = c.slices[state.cut];
+  $('smax').textContent = (state.cut === 'print' ? 8 : 12) + ' m/s';
+  const tex = texLoader.load('slice_' + key + '_' + state.cut + '.png');
+  tex.magFilter = THREE.LinearFilter;
+  const w = s.a[1] - s.a[0], h = s.b[1] - s.b[0];
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false}));
+  const ca = (s.a[0] + s.a[1]) / 2, cb = (s.b[0] + s.b[1]) / 2;
+  const V = THREE.Vector3, M = new THREE.Matrix4();
+  if (s.axis === 2) { M.makeBasis(new V(1, 0, 0), new V(0, 1, 0), new V(0, 0, 1)); M.setPosition(ca, cb, s.val); }
+  if (s.axis === 0) { M.makeBasis(new V(0, 1, 0), new V(0, 0, 1), new V(1, 0, 0)); M.setPosition(s.val, ca, cb); }
+  if (s.axis === 1) { M.makeBasis(new V(1, 0, 0), new V(0, 0, 1), new V(0, -1, 0)); M.setPosition(ca, s.val, cb); }
+  m.applyMatrix4(M); m.renderOrder = 2;
+  sliceObj = m; scene.add(m);
+}
+
+function readouts(c) {
+  $('fFlow').textContent = c.flow.toFixed(1);
+  $('fRing').innerHTML = c.ring.toFixed(1) + '<small>' + c.ringMin.toFixed(1) + '–' + c.ringMax.toFixed(1) + '</small>';
+  $('fP').textContent = Math.round(c.pressure);
+  const max = Math.max(...data.cases.map(x => x.ring));
+  $('cmp').innerHTML = data.cases.map(x => `<div class="row${x.key === c.key ? ' on' : ''}"><span>${x.label.replace('C3 with stock sock', 'With sock')} ${x.duty}%</span><div class="track"><div class="fill" style="width:${(100 * x.ring / max).toFixed(1)}%"></div></div><span>${x.ring.toFixed(1)} m/s</span></div>`).join('');
+  $('caseNote').textContent = `${c.label}, ${c.duty}% fan. Mean of the speed over the last ${c.duty === 80 ? 300 : 200} iterations, ${c.mesh === 'fine' ? '4.4 M' : '1.6 M'} cell mesh. ${c.paths} paths reach the print area.`;
+  // sector rose: angle 0 = +X (right), counter-clockwise seen from above; front is -Y, drawn at the bottom
+  const smax = 9, R = 105, r0 = 22;
+  let svg = `<circle r="${R}" fill="none" stroke="#2a2d31"/><circle r="${r0 + (R - r0) * 4 / smax}" fill="none" stroke="#1d2024" stroke-dasharray="3 4"/>`;
+  names.forEach((n, i) => {
+    const v = c.sectors[n], a0 = (i * 45 - 22.5 + 2) * Math.PI / 180, a1 = (i * 45 + 22.5 - 2) * Math.PI / 180, rr = r0 + (R - r0) * Math.min(v, smax) / smax;
+    const P = (a, r) => `${(r * Math.cos(a)).toFixed(1)},${(-r * Math.sin(a)).toFixed(1)}`;
+    svg += `<path d="M${P(a0, r0)} L${P(a0, rr)} A${rr} ${rr} 0 0 0 ${P(a1, rr)} L${P(a1, r0)} A${r0} ${r0} 0 0 1 ${P(a0, r0)}Z" fill="${v === Math.max(...Object.values(c.sectors)) ? '#29fdcc' : '#5d6168'}"/>`;
+    const am = i * 45 * Math.PI / 180, lr = R + 14;
+    svg += `<text x="${(lr * Math.cos(am)).toFixed(1)}" y="${(-lr * Math.sin(am) + 4).toFixed(1)}" fill="#c9ccd1" font-size="11" text-anchor="middle">${v.toFixed(1)}</text>`;
+  });
+  svg += `<text y="4" fill="#8c9096" font-size="10" text-anchor="middle">nozzle</text><text y="${R - 6}" fill="#8c9096" font-size="9" text-anchor="middle">front</text><text y="${-R + 12}" fill="#8c9096" font-size="9" text-anchor="middle">rear</text>`;
+  $('rose').innerHTML = svg;
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(60, now - last); last = now;
+  if (state.playing && uniforms && !matchMedia('(prefers-reduced-motion: reduce)').matches) uniforms.time.value += dt * 0.0014 * 6 / 6;
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+async function start() {
+  try {
+    data = await load('data.json', 'index'); Q = data.quant;
+    init(); setView();
+    buildParts(await load('geometry.b64.txt', 'geometry'));
+    setGhost();
+    await showCase();
+    requestAnimationFrame(frame);
+  } catch (e) { $('status').textContent = 'Could not load the viewer data: ' + e.message; }
+}
+function setGhost() {
+  const m = groups.mats.shroud;
+  m.transparent = state.ghost; m.opacity = state.ghost ? 0.14 : 1; m.depthWrite = !state.ghost; m.needsUpdate = true;
+}
+seg('case', 'variant', showCase); seg('duty', 'duty', showCase); seg('cut', 'cut', showSlice); seg('view', 'view', setView);
+$('play').addEventListener('click', () => { state.playing = !state.playing; $('play').setAttribute('aria-pressed', state.playing); $('play').textContent = state.playing ? 'Playing' : 'Paused'; });
+$('ghost').addEventListener('click', () => { state.ghost = !state.ghost; $('ghost').setAttribute('aria-pressed', state.ghost); $('ghost').textContent = state.ghost ? 'Ghost shroud' : 'Solid shroud'; setGhost(); });
+['s0', 's1', 's2'].forEach((id, i) => $(id).addEventListener('change', e => {
+  state.src[i] = e.target.checked; e.target.parentElement.style.opacity = e.target.checked ? 1 : .35;
+  uniforms && uniforms.show.value.set(...state.src.map(Number));
+}));
+start();
+}
+</script>
+</body>
+</html>
